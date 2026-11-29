@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Operação | Candeia Tec</title>
+  <link rel="stylesheet" href="operacao.css">
+  <script src="operacao.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div><strong>Candeia Tec</strong><a href="https://candeiatec.com.br/hub/">Hub Candeia Tec</a></div>
+    <nav aria-label="Operação">
+      <a href="#hoje">Hoje</a><a href="#agenda">Agenda e histórico</a>
+      <a href="#perfis">Perfis</a><a href="#videos">Vídeos</a>
+      <a href="#metricas">Métricas</a><a href="#campanhas">Campanhas</a>
+    </nav>
+  </header>
+  <main>
+    <section id="hoje">
+      <div class="heading">
+        <div><h1>Operação</h1><p id="data-hoje"></p></div>
+        <div class="data-actions">
+          <label>Importar leitura <input id="importar" type="file" accept=".json,application/json"></label>
+          <button id="atualizar" type="button" hidden>Atualizar</button>
+          <a id="exportar" href="/api/operacao" download="candeia-operacao.json" hidden>Baixar leitura</a>
+        </div>
+      </div>
+      <p id="aviso" role="status">Consultando as fontes locais…</p>
+      <div class="today-board">
+        <div class="card">
+          <h2>Ver primeiro</h2>
+          <div id="alertas-hoje"></div>
+          <h3>Depende de você</h3>
+          <div id="decisoes-hoje"></div>
+        </div>
+        <div class="card">
+          <h2>Ferramentas de trabalho</h2>
+          <dl class="tool-links">
+            <dt><a href="https://app.upload-post.com/" target="_blank" rel="noopener noreferrer">Upload-Post</a></dt><dd>Fila, conexões e histórico de publicação</dd>
+            <dt><a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=382745975868770" target="_blank" rel="noopener noreferrer">Meta Ads</a></dt><dd>Campanhas, orçamento e entrega</dd>
+            <dt><a href="#fontes">Planilha do time</a></dt><dd>Financeiro, métricas e calendário</dd>
+            <dt><a href="https://candeiatec.com.br/hub/?view=crm">CRM do Hub</a></dt><dd>Leads e Funil do Planner</dd>
+          </dl>
+          <a href="https://candeiatec.com.br/hub/?view=ferramentas">Ver catálogo de ferramentas</a>
+        </div>
+      </div>
+      <h2>Vendas e agenda</h2>
+      <div id="resumo" class="grid"></div>
+      <h2>Produtos e canais</h2>
+      <div id="produtos" class="grid"></div>
+    </section>
+    <section id="agenda">
+      <div class="heading"><div><h2>Agenda e histórico</h2><p>Horário de Brasília · Upload-Post</p></div>
+        <label>Perfil <select id="perfil-filtro"><option value="">Todos</option></select></label>
+      </div>
+      <div class="split">
+        <div><h3>Agendados</h3><div id="agenda-lista"></div></div>
+        <div><h3>Envios recentes</h3><div id="historico-lista"></div></div>
+      </div>
+    </section>
+    <section id="perfis"><h2>Perfis e conexões</h2><div id="perfis-lista" class="grid"></div></section>
+    <section id="videos">
+      <div class="heading"><div><h2>Biblioteca de vídeos</h2><p>Arquivos selecionados nas pastas de saída do Estúdio e da Clara.</p></div>
+        <label>Buscar vídeo <input type="search" id="video-filtro" placeholder="Projeto ou nome do arquivo"></label>
+      </div>
+      <div id="video-lista"></div>
+    </section>
+    <section id="metricas">
+      <div class="heading"><div><h2>Métricas por publicação</h2><p id="metricas-data"></p></div>
+        <label>Canal <select id="metrica-filtro"><option value="">Todos</option></select></label>
+      </div>
+      <div id="metricas-lista"></div>
+    </section>
+    <section id="campanhas">
+      <h2>Campanhas</h2><p id="campanhas-data"></p><div id="campanhas-lista"></div>
+      <p>Gasto do último relatório disponível. Consulte o Gerenciador para ver o status atual, incluindo rascunhos.</p>
+      <a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=382745975868770" target="_blank" rel="noopener noreferrer">Abrir Gerenciador de Anúncios</a>
+    </section>
+    <section id="fontes"><h2>Planilha do time</h2><div id="planilha-links" class="links"></div></section>
+  </main>
+</body>
+</html>

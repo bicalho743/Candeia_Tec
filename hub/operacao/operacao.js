@@ -1,0 +1,283 @@
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const number = new Intl.NumberFormat("pt-BR");
+const reais = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL"});
+const teamSheet = "https://docs.google.com/spreadsheets/d/1qfFkpP9ACuzrqQV232LqdaUsPi6kgR15tx0Gjqqcx8Y/edit";
+const tabs = {
+  "Calendário editorial": 587194263, Publicações: 587194264, Campanhas: 1506200755,
+  Métricas: 1800137104, Financeiro: 350922962,
+};
+const plan = ["organizacaoquevende", "comecarcomoorganizer", "meustudioemdia", "@vidaemmetodo01",
+  "organizerquelucra", "plannerorganiza", "freimiguellucero", "tamaracavalcante"];
+let data;
+let live = false;
+const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+
+function element(tag, label, className) {
+  const node = document.createElement(tag);
+  if (label != null) node.textContent = label;
+  if (className) node.className = className;
+  return node;
+}
+
+function externalLink(url, label) {
+  if (typeof url !== "string" || !url.startsWith("https://")) return element("span", "—");
+  try {
+    const parsed = new URL(url);
+    if (!parsed.hostname || parsed.protocol !== "https:") return element("span", "—");
+    const a = element("a", label);
+    a.href = parsed.href;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  } catch {
+    return element("span", "—");
+  }
+}
+
+function card(title, lines) {
+  const box = element("article", null, "card");
+  box.append(element("strong", title), ...lines.filter(Boolean).map(line => element("small", line)));
+  return box;
+}
+
+function table(id, headings, rows, empty = "Nenhum registro para este filtro.") {
+  const target = byId(id);
+  if (!rows?.length) {
+    target.replaceChildren(element("p", rows ? empty : "Fonte indisponível."));
+    return;
+  }
+  const wrap = element("div", null, "box");
+  const table = element("table");
+  const head = table.createTHead().insertRow();
+  for (const label of headings) {
+    const cell = element("th", label);
+    cell.scope = "col";
+    head.append(cell);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const line = body.insertRow();
+    for (const value of row) {
+      const cell = line.insertCell();
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value ?? "—";
+    }
+  }
+  wrap.append(table);
+  target.replaceChildren(wrap);
+}
+
+function options(id, items) {
+  const select = byId(id);
+  const previous = select.value;
+  select.replaceChildren(new Option("Todos", ""), ...[...new Set(items)].sort().map(name => new Option(name, name)));
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+}
+
+function dateLabel(value) {
+  if (!value || value === "?") return "—";
+  const [date, time] = value.slice(0, 16).replace("T", " ").split(" ");
+  const [year, month, day] = date.split("-");
+  if (!year || !month || !day) return value;
+  return time ? `${day}/${month} ${time}` : `${day}/${month}/${year}`;
+}
+
+function renderAgenda() {
+  const selected = byId("perfil-filtro").value;
+  const byProfile = row => !selected || selected === row.profile;
+  table("agenda-lista", ["Horário", "Perfil · rede", "Formato", "Arquivo"],
+    data.agenda?.filter(byProfile).map(row => [dateLabel(row.at), `${row.profile} · ${row.network}`, row.media, row.file]));
+  table("historico-lista", ["Horário", "Perfil · rede", "Status", "Link"],
+    data.history?.filter(byProfile).map(row => [
+      dateLabel(row.at), `${row.profile} · ${row.network}`,
+      row.error ? `${row.status} · ${row.error}` : row.status, externalLink(row.url, "Abrir post"),
+    ]));
+}
+
+function renderVideos() {
+  const filter = byId("video-filtro").value.trim().toLocaleLowerCase("pt-BR");
+  const rows = data.videos.filter(row => `${row.brand} ${row.name}`.toLocaleLowerCase("pt-BR").includes(filter));
+  table("video-lista", ["Arquivo", "Projeto", "Modificado", ...(live ? ["Prévia"] : [])], rows.map(row => {
+    const columns = [row.name, row.brand, dateLabel(row.date)];
+    if (!live) return columns;
+    const link = element("a", "Abrir vídeo");
+    link.href = `/video/${encodeURIComponent(row.id)}`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return [...columns, link];
+  }));
+}
+
+function renderMetrics() {
+  const selected = byId("metrica-filtro").value;
+  const value = (v) => v == null ? "—" : number.format(v);
+  const rows = data.metrics.filter(row => !selected || row.perfil === selected);
+  table("metricas-lista", ["Data", "Perfil · rede", "Publicação", "Views", "Alcance", "Compart.", "Amostra"],
+    rows.map(row => [dateLabel(row.publicado_brt), `${row.perfil} · ${row.rede}`,
+      externalLink(row.url, row.titulo || "Abrir post"), value(row.views),
+      row.alcance_base === "reach" ? value(row.alcance) : "—", value(row.compartilhamentos), row.classe]),
+    "Sem métricas disponíveis para este canal no arquivo.");
+}
+
+function priorityList(items) {
+  const list = element("ul", null, "priority-list");
+  list.append(...items.map(item => element("li", item)));
+  return list;
+}
+
+function renderPriorities(scheduled, sent, complete) {
+  const alerts = [];
+  if (!scheduled || !sent) alerts.push("A cobertura de hoje ainda não pôde ser conferida.");
+  const failures = sent?.filter(row => row.status === "Falhou") ?? [];
+  for (const failure of failures) alerts.push(`Falha de publicação: ${failure.profile} · ${failure.network} · ${dateLabel(failure.at)}`);
+  if (scheduled && sent && complete.length < plan.length) {
+    const missing = plan.filter(profile => !complete.includes(profile));
+    alerts.push(`Conferir post ou Story de hoje em ${missing.join(", ")}.`);
+  }
+  byId("alertas-hoje").replaceChildren(alerts.length ? priorityList(alerts) : element("p", "Nenhuma falha ou lacuna de publicação detectada hoje."));
+
+  const decisions = byId("decisoes-hoje");
+  if (!data.decisions) {
+    decisions.replaceChildren(element("p", "Lista de decisões indisponível."));
+    return;
+  }
+  const {items, updated} = data.decisions;
+  decisions.replaceChildren(items.length ? priorityList(items.slice(0, 3)) : element("p", "Nenhuma decisão em aberto na lista."));
+  if (items.length > 3) {
+    const more = element("details");
+    more.append(element("summary", `Ver mais ${items.length - 3}`), priorityList(items.slice(3)));
+    decisions.append(more);
+  }
+  decisions.append(element("small", `Lista da Direção consultada em ${dateLabel(data.generated)} · arquivo atualizado em ${dateLabel(updated)}`));
+}
+
+function render() {
+  const date = data.generated.slice(0, 10);
+  byId("data-hoje").textContent = `${live ? "" : "Leitura de "}${dateLabel(data.generated)} · Brasília`;
+  const scheduled = data.agenda?.filter(row => row.at.startsWith(date));
+  const sent = data.history?.filter(row => row.at.startsWith(date));
+  const coverage = new Map();
+  for (const row of scheduled ?? []) {
+    const key = row.profile.toLowerCase();
+    let counts = coverage.get(key) ?? {post: false, story: false};
+    if (/stor/i.test(row.media)) counts.story = true;
+    else counts.post = true;
+    coverage.set(key, counts);
+  }
+  for (const row of sent ?? []) {
+    if (row.status !== "Publicado") continue;
+    const key = row.profile.toLowerCase();
+    let counts = coverage.get(key) ?? {post: false, story: false};
+    if (/stor/i.test(row.media) || row.url.includes("/stories/")) counts.story = true;
+    else counts.post = true;
+    coverage.set(key, counts);
+  }
+  const complete = plan.filter(profile => {
+    const counts = coverage.get(profile);
+    return counts?.post && counts?.story;
+  });
+  renderPriorities(scheduled, sent, complete);
+  const sales = Object.entries(data.sales).map(([name, total]) =>
+    `${name === "kiwify" ? "Kiwify" : "Stripe"}: ${typeof total === "number" ? reais.format(total) : "sem valor"}`);
+  byId("resumo").replaceChildren(
+    card("Vendas nas fontes conectadas", [
+      ...(sales.length ? sales : ["Sem informação disponível"]),
+      data.moneyDate ? `Relatório de ${dateLabel(data.moneyDate)} · lojas sem integração` : null,
+    ]),
+    card("Cobertura do dia", [scheduled && sent ? `${complete.length} de ${plan.length} perfis com post e Story` : "Consulta incompleta"]),
+    card("Agendados hoje", [scheduled ? `${scheduled.length} envios na fila` : "Fonte indisponível"]),
+    card("Histórico de hoje", [sent ? `${sent.filter(row => row.status === "Publicado").length} envios publicados` : "Fonte indisponível"]),
+  );
+  byId("produtos").replaceChildren(
+    ...data.products.map(app => card(app.nome, [
+      app.nome === "Enxoval em Dia" ? "Pré-lançamento · pausado" : app.status,
+      app.playStatus ? `Google Play: ${app.playStatus}` : null,
+      app.appleStatus ? `App Store: ${app.appleStatus}` : null,
+      `Catálogo de ${dateLabel(data.catalogDate)} · métricas do app sem integração na prévia`,
+    ])),
+    card("Frei Miguel Lucero", ["Canal de crescimento · vídeos UGC", "Ver publicações e métricas por rede."]),
+    card("Tâmara Organiza", ["Serviços de organização · agenda, métricas e campanhas"]),
+  );
+  byId("perfis-lista").replaceChildren(...(data.profiles ?? []).map(({profile, networks}) => {
+    const lines = Object.entries(networks).map(([name, account]) => `${name}: ${account}`);
+    return card(profile, lines.length ? lines : ["Nenhuma rede conectada"]);
+  }));
+  options("perfil-filtro", [...(data.profiles ?? []).map(row => row.profile), ...(data.history ?? []).map(row => row.profile)]);
+  options("metrica-filtro", data.metrics.map(row => row.perfil).filter(Boolean));
+  byId("metricas-data").textContent = data.metricsDate ? `Leitura de ${dateLabel(data.metricsDate)} · Analista da Candeia Tec` : "Fonte indisponível";
+  byId("campanhas-data").textContent = data.moneyDate ? `Meta Ads · último relatório de ${dateLabel(data.moneyDate)}` : "Fonte indisponível";
+  table("campanhas-lista", ["Campanha", "Gasto registrado no mês"], Object.entries(data.campaigns)
+    .sort((a, b) => b[1] - a[1]).map(([name, amount]) => [name, reais.format(amount)]));
+  renderAgenda();
+  renderVideos();
+  renderMetrics();
+}
+
+function applyReading(reading, liveSource) {
+  const arrays = ["profiles", "agenda", "history", "videos", "metrics", "products", "unavailable"];
+  if (!reading || typeof reading.generated !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(reading.generated) ||
+      !arrays.every(key => Array.isArray(reading[key]) || reading[key] === null) ||
+      !["videos", "metrics", "products", "unavailable"].every(key => Array.isArray(reading[key])) ||
+      !reading.sales || !reading.campaigns ||
+      (reading.decisions && !Array.isArray(reading.decisions.items))) {
+    throw new Error("Leitura inválida");
+  }
+  const previous = {data, live};
+  data = reading;
+  live = liveSource;
+  try {
+    render();
+  } catch (error) {
+    ({data, live} = previous);
+    if (data) render();
+    throw error;
+  }
+  const source = live ? "Consulta local" : "Leitura importada nesta aba · sem acesso aos vídeos locais";
+  const unavailable = data.unavailable.length ? ` · Fontes indisponíveis: ${data.unavailable.join(", ")}` : "";
+  byId("aviso").textContent = `${source}${unavailable}.`;
+}
+
+async function refresh() {
+  byId("atualizar").disabled = true;
+  byId("aviso").textContent = "Consultando as fontes locais…";
+  try {
+    const response = await fetch("/api/operacao", {cache: "no-store"});
+    if (!response.ok) throw new Error("Fonte indisponível");
+    applyReading(await response.json(), true);
+  } catch {
+    byId("aviso").textContent = data
+      ? "A atualização falhou. A última consulta continua visível."
+      : "As fontes da operação ainda não estão ligadas aqui. Abra a prévia local para consultar os dados.";
+  } finally {
+    byId("atualizar").disabled = false;
+  }
+}
+
+byId("importar").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 8 * 1024 * 1024) throw new Error("Arquivo grande demais");
+    applyReading(JSON.parse(await file.text()), false);
+  } catch {
+    byId("aviso").textContent = "Não foi possível abrir o arquivo. Use o JSON baixado da prévia local.";
+  } finally {
+    event.target.value = "";
+  }
+});
+
+byId("planilha-links").replaceChildren(...Object.entries(tabs).map(([name, gid]) => externalLink(`${teamSheet}#gid=${gid}`, name)));
+byId("atualizar").addEventListener("click", refresh);
+byId("perfil-filtro").addEventListener("change", () => data && renderAgenda());
+byId("video-filtro").addEventListener("input", () => data && renderVideos());
+byId("metrica-filtro").addEventListener("change", () => data && renderMetrics());
+if (local) {
+  byId("atualizar").hidden = false;
+  byId("exportar").hidden = false;
+  refresh();
+} else {
+  byId("aviso").textContent = "Importe o JSON baixado da prévia local para ver a agenda, as pendências e as métricas. O arquivo fica apenas nesta aba.";
+}
