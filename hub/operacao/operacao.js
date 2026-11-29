@@ -13,6 +13,7 @@ const plan = ["organizacaoquevende", "comecarcomoorganizer", "meustudioemdia", "
 let data;
 let live = false;
 const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+const readingUrl = "https://zottntimhhsgwsgtvguz.supabase.co/functions/v1/hub-operacao";
 
 function element(tag, label, className) {
   const node = document.createElement(tag);
@@ -215,7 +216,7 @@ function render() {
   renderMetrics();
 }
 
-function applyReading(reading, liveSource) {
+function applyReading(reading, source) {
   const arrays = ["profiles", "agenda", "history", "videos", "metrics", "products", "unavailable"];
   if (!reading || typeof reading.generated !== "string" ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(reading.generated) ||
@@ -227,7 +228,7 @@ function applyReading(reading, liveSource) {
   }
   const previous = {data, live};
   data = reading;
-  live = liveSource;
+  live = source === "Consulta local";
   try {
     render();
   } catch (error) {
@@ -235,18 +236,19 @@ function applyReading(reading, liveSource) {
     if (data) render();
     throw error;
   }
-  const source = live ? "Consulta local" : "Leitura importada nesta aba · sem acesso aos vídeos locais";
   const unavailable = data.unavailable.length ? ` · Fontes indisponíveis: ${data.unavailable.join(", ")}` : "";
-  byId("aviso").textContent = `${source}${unavailable}.`;
+  const brasiliaDate = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/Sao_Paulo"}).format(new Date());
+  const stale = data.generated.slice(0, 10) < brasiliaDate ? " · Coleta de outro dia. A agenda pode ter mudado" : "";
+  byId("aviso").textContent = `${source}${unavailable}${stale}.`;
 }
 
-async function refresh() {
+async function refreshLocal() {
   byId("atualizar").disabled = true;
   byId("aviso").textContent = "Consultando as fontes locais…";
   try {
     const response = await fetch("/api/operacao", {cache: "no-store"});
     if (!response.ok) throw new Error("Fonte indisponível");
-    applyReading(await response.json(), true);
+    applyReading(await response.json(), "Consulta local");
   } catch {
     byId("aviso").textContent = data
       ? "A atualização falhou. A última consulta continua visível."
@@ -261,7 +263,7 @@ byId("importar").addEventListener("change", async event => {
   if (!file) return;
   try {
     if (file.size > 8 * 1024 * 1024) throw new Error("Arquivo grande demais");
-    applyReading(JSON.parse(await file.text()), false);
+    applyReading(JSON.parse(await file.text()), "Leitura importada nesta aba");
   } catch {
     byId("aviso").textContent = "Não foi possível abrir o arquivo. Use o JSON baixado da prévia local.";
   } finally {
@@ -270,14 +272,77 @@ byId("importar").addEventListener("change", async event => {
 });
 
 byId("planilha-links").replaceChildren(...Object.entries(tabs).map(([name, gid]) => externalLink(`${teamSheet}#gid=${gid}`, name)));
-byId("atualizar").addEventListener("click", refresh);
 byId("perfil-filtro").addEventListener("change", () => data && renderAgenda());
 byId("video-filtro").addEventListener("input", () => data && renderVideos());
 byId("metrica-filtro").addEventListener("change", () => data && renderMetrics());
 if (local) {
+  byId("importar").closest("label").hidden = false;
   byId("atualizar").hidden = false;
   byId("exportar").hidden = false;
-  refresh();
+  byId("atualizar").addEventListener("click", refreshLocal);
+  refreshLocal();
 } else {
-  byId("aviso").textContent = "Importe o JSON baixado da prévia local para ver a agenda, as pendências e as métricas. O arquivo fica apenas nesta aba.";
+  connectHub();
+}
+
+function connectHub() {
+  const status = byId("aviso");
+  const button = byId("atualizar");
+  if (!window.firebase) {
+    status.textContent = "Não foi possível carregar o login do Hub.";
+    return;
+  }
+  const auth = firebase.initializeApp({
+    apiKey: "AIzaSyAdBDAmVvLfr0ng6LdiSW1yelUVYFbZB_E",
+    authDomain: "corujalabs-hub.firebaseapp.com",
+    projectId: "corujalabs-hub",
+    appId: "1:577213021883:web:1827050ab02e4d4b58739e",
+  }).auth();
+
+  async function refreshHub(user) {
+    button.disabled = true;
+    status.textContent = "Carregando a última coleta da operação…";
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch(readingUrl, {
+        headers: {Authorization: `Bearer ${token}`}, cache: "no-store", signal: AbortSignal.timeout(15000),
+      });
+      if (auth.currentUser !== user) return;
+      if (response.status === 401 || response.status === 403) {
+        if (data) { location.reload(); return; }
+        status.textContent = "Acesso restrito. Entre no Hub com sua conta autorizada.";
+      } else if (response.status === 404) {
+        status.textContent = "A operação ainda aguarda a primeira coleta.";
+      } else if (!response.ok) {
+        throw new Error("Leitura indisponível");
+      } else {
+        const reading = await response.json();
+        if (auth.currentUser === user) applyReading(reading, "Coleta da operação");
+      }
+    } catch {
+      if (auth.currentUser === user) status.textContent = data
+        ? "A atualização falhou. A última coleta continua visível."
+        : "Não foi possível carregar a operação. Tente novamente.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  button.addEventListener("click", () => auth.currentUser && refreshHub(auth.currentUser));
+  auth.onAuthStateChanged(user => {
+    if (data) { location.reload(); return; }
+    button.hidden = !user;
+    if (user) refreshHub(user);
+    else {
+      const login = element("a", "Abrir login do Hub");
+      login.href = "../";
+      status.replaceChildren("Entre no Hub para ver os dados da operação. ", login);
+    }
+  });
+  window.addEventListener("pagehide", event => {
+    if (event.persisted && data) document.querySelector("main").hidden = true;
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) location.reload();
+  });
 }

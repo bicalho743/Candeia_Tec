@@ -6,7 +6,9 @@
   <meta name="robots" content="noindex">
   <title>Operação | Candeia Tec</title>
   <link rel="stylesheet" href="operacao.css">
-  <script src="operacao.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
+  <script src="operacao.js?v=2" defer></script>
 </head>
 <body>
   <header class="top">
@@ -22,12 +24,12 @@
       <div class="heading">
         <div><h1>Operação</h1><p id="data-hoje"></p></div>
         <div class="data-actions">
-          <label>Importar leitura <input id="importar" type="file" accept=".json,application/json"></label>
+          <label hidden>Importar leitura <input id="importar" type="file" accept=".json,application/json"></label>
           <button id="atualizar" type="button" hidden>Atualizar</button>
           <a id="exportar" href="/api/operacao" download="candeia-operacao.json" hidden>Baixar leitura</a>
         </div>
       </div>
-      <p id="aviso" role="status">Consultando as fontes locais…</p>
+      <p id="aviso" role="status">Verificando o acesso…</p>
       <div class="today-board">
         <div class="card">
           <h2>Ver primeiro</h2>
