@@ -30,9 +30,10 @@ C:\PROJETOS DIGITAIS\
   06-MINHA DIARIA\      APP_Minha_Diaria
   07-CASA EM ORDEM\     casa em ordem  (repo Casa_em_Ordem)
   08-TAMARA\            tamara-site, Kit_marca_Tamara_Cavalcante, Design_Tamara, tamara-whatsapp-bot, Tamara_bot
-  09-CRM\               (usa Candeia_Tec: crm/, hub/, supabase/)
-  10-OPENBOT\           (automações; Candeia_Tec/automacoes/)
-  11-MARKETING\         (ainda "CONTEÚDO POSTAGENS REDE SOCIAL": pasta estava em uso; Drive: Meu Drive/Apps/<app>/)
+  09-CRM\               Candeia_Tec (clone próprio; usar crm/, hub/, supabase/)
+  10-OPENBOT\           Candeia_Tec (clone próprio; usar automacoes/)
+  11-MARKETING\         Casa em Ordem, Frei Miguel, Meu studio em dia, Multiplicamente (sem repo; Drive: Meu Drive/Apps/<app>/)
+                        "Planner Organiza" ainda em "CONTEÚDO POSTAGENS REDE SOCIAL": pasta estava em uso
   12-FINANCEIRO\        Financeiro_Solano, LIVRO_CAIXA_TAMARA
   13-FREI MIGUEL\       Landingpage_freimiguellucero_jornada, Landingpage_freimiguel_jornada, padre-video-merge-api,
                         Padre Miguel Bot (repo Padre_Miguel_bot), Frei Miguel Bot, Conselhos do padre Miguel,

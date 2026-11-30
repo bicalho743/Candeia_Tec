@@ -36,11 +36,14 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
-## Onde paramos (30/11/2026)
-- **Pastas do PC reorganizadas no padrão do MAPA.md** (01 a 13). Faltam duas, que estavam em uso por outro programa:
-  `APPS-UTILIDADE\meu-studio-em-dia` → `01-MEU STUDIO\` e `CONTEÚDO POSTAGENS REDE SOCIAL` → renomear para `11-MARKETING`.
-  Depois de mover, as sessões "Meu Studio em Dia - Sessão 01" e "Stories faltantes..." precisam ser reabertas na pasta nova.
-  Quem mudou de lugar precisa de sessões abertas nas pastas novas (o caminho antigo não existe mais).
+## Onde paramos (30/11/2026, noite)
+- **Pastas do PC 00 a 13 criadas.** `09-CRM` e `10-OPENBOT` têm cada uma um clone do Candeia_Tec (cuidado: 3 cópias do
+  mesmo repo no PC; sempre `git pull` antes e `git push` depois). `11-MARKETING` recebeu Casa em Ordem, Frei Miguel,
+  Meu studio em dia e Multiplicamente.
+- **Ainda presos por outro programa (2ª tentativa falhou):** `APPS-UTILIDADE\meu-studio-em-dia` → `01-MEU STUDIO\` e
+  `CONTEÚDO POSTAGENS REDE SOCIAL\Planner Organiza` → `11-MARKETING\`. Fechar as sessões/programas abertos nessas pastas
+  (provavelmente "Meu Studio em Dia - Sessão 01" e "Stories faltantes...") e mover; depois apagar a pasta antiga vazia
+  e reabrir essas sessões no caminho novo.
 
 ## Onde paramos (26/11/2026)
 - **Pronto e publicado:** telas Leads (CRM), Funil do Planner e Campanhas no Hub; fluxos do n8n Kiwify → CRM,
