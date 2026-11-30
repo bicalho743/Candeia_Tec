@@ -42,10 +42,10 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   Meu studio em dia e Multiplicamente.
 - **`meu-studio-em-dia` agora está em `01-MEU STUDIO\`** (as 3 sessões antigas foram arquivadas). Abrir uma sessão
   nova "01 - Meu Studio em Dia" nessa pasta.
-- **Ainda preso:** `CONTEÚDO POSTAGENS REDE SOCIAL\Planner Organiza` → `11-MARKETING\`. A sessão "Stories faltantes
-  para postagem de 15 dias" está aberta nela, com Remote Control iniciado pelo celular/claude.ai (só sai encerrando a
-  sessão por lá ou arquivando pela barra lateral). Depois: mover, apagar a pasta antiga vazia e reabrir a sessão em
-  `11-MARKETING\Planner Organiza`.
+- **`Planner Organiza` (conteúdo de redes) agora está em `11-MARKETING\`**; a pasta antiga "CONTEÚDO POSTAGENS REDE
+  SOCIAL" foi apagada (estava vazia). A sessão "Stories faltantes para postagem de 15 dias" foi arquivada: abrir uma
+  sessão nova "11 - Marketing e redes" em `11-MARKETING\` (os stories do Planner continuam pendentes lá).
+- **Reorganização das pastas 00 a 13 concluída.**
 
 ## Onde paramos (26/11/2026)
 - **Pronto e publicado:** telas Leads (CRM), Funil do Planner e Campanhas no Hub; fluxos do n8n Kiwify → CRM,

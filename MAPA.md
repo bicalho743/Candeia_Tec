@@ -32,8 +32,8 @@ C:\PROJETOS DIGITAIS\
   08-TAMARA\            tamara-site, Kit_marca_Tamara_Cavalcante, Design_Tamara, tamara-whatsapp-bot, Tamara_bot
   09-CRM\               Candeia_Tec (clone próprio; usar crm/, hub/, supabase/)
   10-OPENBOT\           Candeia_Tec (clone próprio; usar automacoes/)
-  11-MARKETING\         Casa em Ordem, Frei Miguel, Meu studio em dia, Multiplicamente (sem repo; Drive: Meu Drive/Apps/<app>/)
-                        "Planner Organiza" ainda em "CONTEÚDO POSTAGENS REDE SOCIAL": pasta estava em uso
+  11-MARKETING\         Casa em Ordem, Frei Miguel, Meu studio em dia, Multiplicamente, Planner Organiza
+                        (sem repo; Drive: Meu Drive/Apps/<app>/)
   12-FINANCEIRO\        Financeiro_Solano, LIVRO_CAIXA_TAMARA
   13-FREI MIGUEL\       Landingpage_freimiguellucero_jornada, Landingpage_freimiguel_jornada, padre-video-merge-api,
                         Padre Miguel Bot (repo Padre_Miguel_bot), Frei Miguel Bot, Conselhos do padre Miguel,
