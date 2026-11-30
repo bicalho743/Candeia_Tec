@@ -36,6 +36,15 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — sessão 09 CRM e Hub (30/11/2026, noite)
+- **Conferido no ar:** `plannerorganiza-api.onrender.com/admin/funil` já existe (responde 401 sem chave). Falta só o
+  Solano salvar `PLANNER_FUNIL_CHAVE` nos Secrets do Supabase (Candeia CRM → Edge Functions → Secrets), com o mesmo
+  valor configurado no Render do Planner. Até lá a tela "Funil do Planner" mostra o aviso de chave faltando
+  (`cache_externo` vazio, nenhuma chamada a `hub-funil` nas últimas 24 h).
+- **CRM:** 402 contatos e 13 eventos; **nenhum evento da Kiwify ainda** → conferir a primeira venda real quando chegar.
+- Demais pendências sem mudança: YCloud #3912, Brevo para candeiatec.com.br, token só leitura do Meta (opcional),
+  assinatura da Kiwify antes de mensagem automática de carrinho, decisões do Hub (menu de 7 itens) e UTM.
+
 ## Onde paramos (30/11/2026, noite)
 - **Pastas do PC 00 a 13 criadas.** `09-CRM` e `10-OPENBOT` têm cada uma um clone do Candeia_Tec (cuidado: 3 cópias do
   mesmo repo no PC; sempre `git pull` antes e `git push` depois). `11-MARKETING` recebeu Casa em Ordem, Frei Miguel,
