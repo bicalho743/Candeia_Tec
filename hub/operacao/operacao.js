@@ -360,6 +360,62 @@ byId("importar").addEventListener("change", async event => {
   }
 });
 
+// Pastas no PC: no Hub online mostra o caminho para copiar; na prévia local abre a pasta no Explorador.
+async function renderPastas() {
+  const target = byId("pastas-lista");
+  let config, counts = {};
+  try {
+    const response = await fetch("pastas.json?v=4", {cache: "no-store"});
+    if (!response.ok) throw new Error("sem lista");
+    config = await response.json();
+    if (local) {
+      const extra = await fetch("/api/pastas", {cache: "no-store"});
+      if (extra.ok) counts = await extra.json();
+    }
+  } catch {
+    target.replaceChildren(element("p", "Lista de pastas indisponível."));
+    return;
+  }
+  byId("pastas-ajuda").textContent = local
+    ? "Clique em Abrir pasta para ver os arquivos no Explorador."
+    : "Os arquivos ficam no PC. Copie o caminho e cole na barra do Explorador de Arquivos (Win+E).";
+  const groups = config.grupos.map(group => {
+    const box = element("div");
+    box.append(element("h3", group.nome));
+    const list = element("div", null, "grid");
+    for (const folder of group.pastas) {
+      const path = `${config.base}\\${folder.caminho}`;
+      const info = counts[folder.id];
+      const lines = [path];
+      if (info) lines.push(info.existe ? `${number.format(info.arquivos)} arquivos · último em ${info.ultimo ? dateLabel(info.ultimo) : "—"}` : "Pasta não encontrada");
+      const item = card(folder.nome, lines);
+      const action = element("button", local ? "Abrir pasta" : "Copiar caminho");
+      action.type = "button";
+      action.addEventListener("click", async () => {
+        try {
+          if (local) {
+            const response = await fetch(`/abrir-pasta/${encodeURIComponent(folder.id)}`, {method: "POST"});
+            if (!response.ok) throw new Error("falhou");
+            action.textContent = "Aberta no Explorador";
+          } else {
+            await navigator.clipboard.writeText(path);
+            action.textContent = "Caminho copiado";
+          }
+        } catch {
+          action.textContent = local ? "Não abriu" : "Copie manualmente";
+        }
+        setTimeout(() => { action.textContent = local ? "Abrir pasta" : "Copiar caminho"; }, 2500);
+      });
+      item.append(action);
+      list.append(item);
+    }
+    box.append(list);
+    return box;
+  });
+  target.replaceChildren(...groups);
+}
+renderPastas();
+
 byId("planilha-links").replaceChildren(...Object.entries(tabs).map(([name, gid]) => externalLink(`${teamSheet}#gid=${gid}`, name)));
 byId("perfil-filtro").addEventListener("change", () => data && renderAgenda());
 byId("agenda-atualizar").addEventListener("click", () => {

@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Operação | Candeia Tec</title>
-  <link rel="stylesheet" href="operacao.css?v=3">
+  <link rel="stylesheet" href="operacao.css?v=4">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
-  <script src="operacao.js?v=3" defer></script>
+  <script src="operacao.js?v=4" defer></script>
 </head>
 <body>
   <header class="top">
     <div><strong>Candeia Tec</strong><a href="https://candeiatec.com.br/hub/">Hub Candeia Tec</a></div>
     <nav aria-label="Operação">
       <a href="#hoje">Hoje</a><a href="#agenda">Agenda e histórico</a>
-      <a href="#perfis">Perfis</a><a href="#videos">Vídeos</a>
+      <a href="#pastas">Pastas</a><a href="#perfis">Perfis</a><a href="#videos">Vídeos</a>
       <a href="#metricas">Métricas</a><a href="#campanhas">Campanhas</a>
     </nav>
   </header>
@@ -70,6 +70,10 @@
         <h3 id="previa-titulo">Prévia</h3>
         <div id="previa-corpo"></div>
       </dialog>
+    </section>
+    <section id="pastas">
+      <div class="heading"><div><h2>Pastas no PC</h2><p id="pastas-ajuda">Os arquivos ficam no computador da operação.</p></div></div>
+      <div id="pastas-lista"></div>
     </section>
     <section id="perfis"><h2>Perfis e conexões</h2><div id="perfis-lista" class="grid"></div></section>
     <section id="videos">

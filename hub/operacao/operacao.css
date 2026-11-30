@@ -54,3 +54,5 @@ tr.clicavel:hover,tr.clicavel:focus-visible{background:#f0f6f3;outline:none}
 #post-previa dt{color:var(--muted)}
 #post-previa dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){.split,.today-board{grid-template-columns:1fr}}
+#pastas-lista small{overflow-wrap:anywhere}
+#pastas-lista .card button{margin-top:.6rem;align-self:flex-start}

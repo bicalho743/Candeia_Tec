@@ -1,0 +1,25 @@
+{
+  "base": "%USERPROFILE%\\OpenBot\\Shared",
+  "grupos": [
+    {
+      "nome": "Conteúdo a conferir",
+      "pastas": [
+        {"id": "planner-videos", "nome": "Planner Organiza · vídeos prontos", "caminho": "estudio-animado\\projetos\\planner-organiza\\videos-prontos"},
+        {"id": "planner-carrosseis", "nome": "Planner Organiza · carrosséis", "caminho": "estudio-animado\\projetos\\planner-organiza\\carrosseis"},
+        {"id": "clara-out", "nome": "Clara Organiza · vídeos finais", "caminho": "candeia-tec\\clara-organiza\\out"},
+        {"id": "studio-videos", "nome": "Meu Studio em Dia · vídeos prontos", "caminho": "estudio-animado\\projetos\\meu-studio-em-dia\\videos-prontos"},
+        {"id": "multiplica-videos", "nome": "MultiplicaMente · vídeos prontos", "caminho": "estudio-animado\\projetos\\multiplicamente\\videos-prontos"},
+        {"id": "frei-videos", "nome": "Frei Miguel Lucero · vídeos prontos", "caminho": "estudio-animado\\projetos\\frei-miguel-lucero\\videos-prontos"},
+        {"id": "enxoval-videos", "nome": "Enxoval em Dia · vídeos prontos", "caminho": "estudio-animado\\projetos\\enxoval-em-dia\\videos-prontos"}
+      ]
+    },
+    {
+      "nome": "Criativos de campanha",
+      "pastas": [
+        {"id": "criativos-pecas", "nome": "Peças de anúncio", "caminho": "candeia-tec\\criativos\\pecas"},
+        {"id": "criativos-video", "nome": "Vídeo de anúncio (saída)", "caminho": "candeia-tec\\criativos\\video-a-v6\\saida"},
+        {"id": "criativos", "nome": "Todos os criativos", "caminho": "candeia-tec\\criativos"}
+      ]
+    }
+  ]
+}

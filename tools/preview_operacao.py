@@ -26,7 +26,7 @@ PROJECTS = {
     "multiplicamente": "MultiplicaMente",
     "frei-miguel-lucero": "Frei Miguel Lucero",
 }
-STATIC = {"index.html", "operacao.css", "operacao.js"}
+STATIC = {"index.html", "operacao.css", "operacao.js", "pastas.json"}
 
 
 def read_json(path):
@@ -162,6 +162,30 @@ class LocalSources:
             "updated": updated.isoformat(timespec="minutes"),
         }
 
+    def folders(self):
+        """Pastas de hub/operacao/pastas.json, só dentro de Shared: {id: Path}."""
+        found = {}
+        for group in read_json(PAGE / "pastas.json").get("grupos", []):
+            for item in group.get("pastas", []):
+                path = (self.shared / item["caminho"].replace("\\", "/")).resolve()
+                if path.is_relative_to(self.shared):
+                    found[item["id"]] = path
+        return found
+
+    def folder_counts(self):
+        counts = {}
+        for key, path in self.folders().items():
+            if not path.is_dir():
+                counts[key] = {"existe": False}
+                continue
+            files = [item for item in path.rglob("*") if item.is_file() and "__pycache__" not in item.parts]
+            newest = max((item.stat().st_mtime for item in files), default=None)
+            counts[key] = {
+                "existe": True, "arquivos": len(files),
+                "ultimo": datetime.fromtimestamp(newest, BRT).isoformat(timespec="minutes") if newest else None,
+            }
+        return counts
+
     def saved_agenda(self, now):
         """agenda.json da rotina, se tiver até 60 min. Senão, a prévia consulta o Upload-Post na hora."""
         try:
@@ -249,6 +273,15 @@ class PreviewHandler(BaseHTTPRequestHandler):
             self.respond(200, "application/json; charset=utf-8", len(body))
             self.wfile.write(body)
             return
+        if path == "/api/pastas":
+            try:
+                body = json.dumps(self.server.sources.folder_counts(), ensure_ascii=False).encode("utf-8")
+            except (OSError, ValueError, KeyError):
+                self.send_error(503, "Pastas indisponiveis")
+                return
+            self.respond(200, "application/json; charset=utf-8", len(body))
+            self.wfile.write(body)
+            return
         name = path.removeprefix("/")
         if not name or name in STATIC:
             file = PAGE / (name or "index.html")
@@ -262,6 +295,23 @@ class PreviewHandler(BaseHTTPRequestHandler):
             if file and file.is_file():
                 with file.open("rb") as stream:
                     self.send_video(stream, file.stat().st_size)
+                return
+        self.send_error(404)
+
+    def do_POST(self):
+        # Só a própria prévia pode pedir: mesmo Host e mesma Origin (bloqueia outros sites).
+        own = f"127.0.0.1:{self.server.server_port}"
+        if self.headers.get("Host") != own or self.headers.get("Origin") != f"http://{own}":
+            self.send_error(403)
+            return
+        path = urlsplit(self.path).path
+        if path.startswith("/abrir-pasta/"):
+            folder = self.server.sources.folders().get(path.removeprefix("/abrir-pasta/"))
+            if folder and folder.is_dir() and hasattr(os, "startfile"):
+                os.startfile(folder)
+                body = b'{"ok": true}'
+                self.respond(200, "application/json; charset=utf-8", len(body))
+                self.wfile.write(body)
                 return
         self.send_error(404)
 
