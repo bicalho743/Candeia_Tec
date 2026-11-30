@@ -22,20 +22,27 @@ chaves, senhas ou e-mails de clientes.
 ```
 C:\PROJETOS DIGITAIS\
   00-CANDEIA TEC\       Candeia_Tec
-  01-MEU STUDIO\        meu-studio-em-dia
-  02-PLANNER\           planner-app, PlannerOrganizer, LandingPage_Planner
-  03-ENXOVAL\           meu-enxoval-em-dia
+  01-MEU STUDIO\        testes-meu-studio  (meu-studio-em-dia ainda em APPS-UTILIDADE: pasta estava em uso)
+  02-PLANNER\           planner-app, PlannerOrganizer, LandingPage_Planner, Conteúdo  Redes social, Imagens Aplicativos, _backup
+  03-ENXOVAL\           meu-enxoval-em-dia, testes-meu-enxoval-em-dia
   04-AGENDA MEI\        APP_Agenda_MEI
-  05-MULTIPLICAMENTE\   Multiplicamente
+  05-MULTIPLICAMENTE\   MultiplicaMente
   06-MINHA DIARIA\      APP_Minha_Diaria
-  07-CASA EM ORDEM\     Casa_em_Ordem
-  08-TAMARA\            tamara-site, Kit_marca_Tamara_Cavalcante, Design_Tamara, tamara-whatsapp-bot
+  07-CASA EM ORDEM\     casa em ordem  (repo Casa_em_Ordem)
+  08-TAMARA\            tamara-site, Kit_marca_Tamara_Cavalcante, Design_Tamara, tamara-whatsapp-bot, Tamara_bot
   09-CRM\               (usa Candeia_Tec: crm/, hub/, supabase/)
   10-OPENBOT\           (automações; Candeia_Tec/automacoes/)
-  11-MARKETING\         (Drive sincronizado: Meu Drive/Apps/<app>/)
+  11-MARKETING\         (ainda "CONTEÚDO POSTAGENS REDE SOCIAL": pasta estava em uso; Drive: Meu Drive/Apps/<app>/)
   12-FINANCEIRO\        Financeiro_Solano, LIVRO_CAIXA_TAMARA
-  13-FREI MIGUEL\       Landingpage_freimiguellucero_jornada, Padre_Miguel_bot, padre-miguel-automation
+  13-FREI MIGUEL\       Landingpage_freimiguellucero_jornada, Landingpage_freimiguel_jornada, padre-video-merge-api,
+                        Padre Miguel Bot (repo Padre_Miguel_bot), Frei Miguel Bot, Conselhos do padre Miguel,
+                        kling-token-api (repo padre-miguel-automation)
 ```
+
+Pastas fora das áreas (ficaram como estavam, 30/11/2026): `APPS-UTILIDADE` (apps menores: calculadora, carro, contrato,
+etanol, fipe, rea, simulador), `BOTS` (lucas-bot, organize-se-bot, Whatspp_engine), `INFRA` (corujalabs, corujalabs-hub,
+garimpo, garmin_mcp, ui-ux-pro-max-skill, landingpage-produto, CorujaLabs-AI), `MARKETING-OPS`, `PERSONAGENS`,
+`TRÁFEGO PAGO AUTOMATIZADO`, `WHISPER`, `Chaves Privadas`, `CAMPANHAS, DICAS, COPY, TAMARA`.
 
 **Cada repositório dentro da pasta é um `git clone` ligado ao GitHub.** O GitHub é o cofre e a ponte: o PC faz `git pull`
 ao começar e `git push` ao terminar; assim nada se perde se o PC quebrar, e uma sessão na nuvem ou no celular vê o mesmo código.

@@ -36,6 +36,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos (30/11/2026)
+- **Pastas do PC reorganizadas no padrão do MAPA.md** (01 a 13). Faltam duas, que estavam em uso por outro programa:
+  `APPS-UTILIDADE\meu-studio-em-dia` → `01-MEU STUDIO\` e `CONTEÚDO POSTAGENS REDE SOCIAL` → renomear para `11-MARKETING`.
+  Depois de mover, as sessões "Meu Studio em Dia - Sessão 01" e "Stories faltantes..." precisam ser reabertas na pasta nova.
+  Quem mudou de lugar precisa de sessões abertas nas pastas novas (o caminho antigo não existe mais).
+
 ## Onde paramos (26/11/2026)
 - **Pronto e publicado:** telas Leads (CRM), Funil do Planner e Campanhas no Hub; fluxos do n8n Kiwify → CRM,
   Espelho da aba Leads, Brevo lista 7 → CRM e Gasto das campanhas (aba Métricas). Fluxo "Meta Ads — Budget FDS
