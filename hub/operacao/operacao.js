@@ -365,7 +365,7 @@ async function renderPastas() {
   const target = byId("pastas-lista");
   let config, counts = {};
   try {
-    const response = await fetch("pastas.json?v=4", {cache: "no-store"});
+    const response = await fetch("pastas.json?v=5", {cache: "no-store"});
     if (!response.ok) throw new Error("sem lista");
     config = await response.json();
     if (local) {
@@ -384,10 +384,11 @@ async function renderPastas() {
     box.append(element("h3", group.nome));
     const list = element("div", null, "grid");
     for (const folder of group.pastas) {
-      const path = `${config.base}\\${folder.caminho}`;
+      const path = folder.absoluto || `${config.base}\\${folder.caminho}`;
       const info = counts[folder.id];
-      const lines = [path];
+      const lines = [path, folder.nota];
       if (info) lines.push(info.existe ? `${number.format(info.arquivos)} arquivos · último em ${info.ultimo ? dateLabel(info.ultimo) : "—"}` : "Pasta não encontrada");
+      if (info?.partes?.length) lines.push(info.partes.map(part => `${part.rotulo}: ${number.format(part.arquivos)}`).join(" · "));
       const item = card(folder.nome, lines);
       const action = element("button", local ? "Abrir pasta" : "Copiar caminho");
       action.type = "button";

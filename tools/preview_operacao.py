@@ -164,17 +164,22 @@ class LocalSources:
 
     def folders(self):
         """Pastas de hub/operacao/pastas.json, só dentro de Shared: {id: Path}."""
+        # "absoluto" vale só para pastas escritas no próprio pastas.json do repositório.
         found = {}
         for group in read_json(PAGE / "pastas.json").get("grupos", []):
             for item in group.get("pastas", []):
-                path = (self.shared / item["caminho"].replace("\\", "/")).resolve()
-                if path.is_relative_to(self.shared):
-                    found[item["id"]] = path
+                if item.get("absoluto"):
+                    path = Path(item["absoluto"]).resolve()
+                else:
+                    path = (self.shared / item["caminho"].replace("\\", "/")).resolve()
+                    if not path.is_relative_to(self.shared):
+                        continue
+                found[item["id"]] = (path, item.get("contar", []))
         return found
 
     def folder_counts(self):
         counts = {}
-        for key, path in self.folders().items():
+        for key, (path, patterns) in self.folders().items():
             if not path.is_dir():
                 counts[key] = {"existe": False}
                 continue
@@ -183,6 +188,10 @@ class LocalSources:
             counts[key] = {
                 "existe": True, "arquivos": len(files),
                 "ultimo": datetime.fromtimestamp(newest, BRT).isoformat(timespec="minutes") if newest else None,
+                "partes": [
+                    {"rotulo": rule["rotulo"], "arquivos": sum(1 for item in path.glob(rule["padrao"]) if item.is_file())}
+                    for rule in patterns
+                ],
             }
         return counts
 
@@ -306,7 +315,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return
         path = urlsplit(self.path).path
         if path.startswith("/abrir-pasta/"):
-            folder = self.server.sources.folders().get(path.removeprefix("/abrir-pasta/"))
+            folder = self.server.sources.folders().get(path.removeprefix("/abrir-pasta/"), (None,))[0]
             if folder and folder.is_dir() and hasattr(os, "startfile"):
                 os.startfile(folder)
                 body = b'{"ok": true}'
