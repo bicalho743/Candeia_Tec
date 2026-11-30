@@ -7,13 +7,25 @@
         {"id": "planner-videos", "nome": "Planner Organiza · vídeos prontos", "caminho": "estudio-animado\\projetos\\planner-organiza\\videos-prontos"},
         {"id": "planner-carrosseis", "nome": "Planner Organiza · carrosséis", "caminho": "estudio-animado\\projetos\\planner-organiza\\carrosseis"},
         {"id": "stories-planner-tamara", "nome": "Stories Planner e Tâmara (série Dia 5 a 15)", "absoluto": "C:\\PROJETOS DIGITAIS\\PLANNER\\planner-app\\marketing\\video\\anuncios\\out",
-         "nota": "Story-DiaNN-N = Planner Organiza · Tamara-DiaNN-N = Tâmara (com @tamaraorganiza no final). PrecoCerto, AdeusCaderno e NuncaEsqueca são anúncios, fora da série.",
+         "nota": "Produzidos, ainda NÃO agendados no formato novo: o envio depende da sua aprovação. Story-DiaNN-N = Planner Organiza (Dias 5 e 6 já saíram na versão antiga) · Tamara-DiaNN-N = Tâmara, com @tamaraorganiza no final (Dias 8 e 9 já saíram na versão antiga). PrecoCerto, AdeusCaderno e NuncaEsqueca são anúncios, fora da série. Roteiro e cenas: src/stories.ts.",
          "contar": [{"rotulo": "Planner", "padrao": "Story-Dia*.mp4"}, {"rotulo": "Tâmara", "padrao": "Tamara-Dia*.mp4"}]},
         {"id": "clara-out", "nome": "Clara Organiza · vídeos finais", "caminho": "candeia-tec\\clara-organiza\\out"},
         {"id": "studio-videos", "nome": "Meu Studio em Dia · vídeos prontos", "caminho": "estudio-animado\\projetos\\meu-studio-em-dia\\videos-prontos"},
         {"id": "multiplica-videos", "nome": "MultiplicaMente · vídeos prontos", "caminho": "estudio-animado\\projetos\\multiplicamente\\videos-prontos"},
         {"id": "frei-videos", "nome": "Frei Miguel Lucero · vídeos prontos", "caminho": "estudio-animado\\projetos\\frei-miguel-lucero\\videos-prontos"},
         {"id": "enxoval-videos", "nome": "Enxoval em Dia · vídeos prontos", "caminho": "estudio-animado\\projetos\\enxoval-em-dia\\videos-prontos"}
+      ]
+    },
+    {
+      "nome": "Conteúdo na nuvem e agendado",
+      "pastas": [
+        {"id": "tamara-previa", "nome": "Posts de feed da Tâmara · prévia", "url": "https://claude.ai/artifact/2RZaUHZH83eb4HQPvnV8Fw",
+         "nota": "Feitos pela tarefa agendada \"Posts da semana @tamaraorganiza\" (roda na nuvem, os arquivos não ficam no PC)."},
+        {"id": "tamara-plano", "nome": "Plano de 10 dias · @tamaraorganiza", "url": "https://claude.ai/artifact/MHDXCmmNHSYfNbAvbZmWvx"},
+        {"id": "tamara-banco", "nome": "Tâmara · Banco aprovado (Google Drive)", "url": "https://drive.google.com/drive/folders/1ZGl3fOl4SgkpB88v_8SkFbuwt-zBNMKg",
+         "nota": "Material de origem dos posts de feed."},
+        {"id": "agendados", "nome": "Agendados no Upload-Post", "url": "https://app.upload-post.com/",
+         "nota": "Tâmara: feed às 19h de 30/11 a 10/12. Stories às 20h na versão antiga: Planner Dia 7 a 15 (30/11 a 08/12) e Tâmara Dia 10 a 15 (30/11 a 05/12). Lista completa na seção Agenda e histórico."}
       ]
     },
     {

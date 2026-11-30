@@ -170,6 +170,8 @@ class LocalSources:
             for item in group.get("pastas", []):
                 if item.get("absoluto"):
                     path = Path(item["absoluto"]).resolve()
+                elif not item.get("caminho"):
+                    continue   # link externo (url), não é pasta
                 else:
                     path = (self.shared / item["caminho"].replace("\\", "/")).resolve()
                     if not path.is_relative_to(self.shared):

@@ -365,7 +365,7 @@ async function renderPastas() {
   const target = byId("pastas-lista");
   let config, counts = {};
   try {
-    const response = await fetch("pastas.json?v=5", {cache: "no-store"});
+    const response = await fetch("pastas.json?v=6", {cache: "no-store"});
     if (!response.ok) throw new Error("sem lista");
     config = await response.json();
     if (local) {
@@ -384,6 +384,15 @@ async function renderPastas() {
     box.append(element("h3", group.nome));
     const list = element("div", null, "grid");
     for (const folder of group.pastas) {
+      if (folder.url) {   // conteúdo na nuvem: só o link
+        const item = card(folder.nome, [folder.nota]);
+        const open = externalLink(folder.url, "Abrir");
+        open.style.display = "inline-block";
+        open.style.marginTop = ".6rem";
+        item.append(open);
+        list.append(item);
+        continue;
+      }
       const path = folder.absoluto || `${config.base}\\${folder.caminho}`;
       const info = counts[folder.id];
       const lines = [path, folder.nota];
