@@ -66,7 +66,7 @@ Windows: Energia → nunca suspender.
 | **07** | **07 - Casa em Ordem** | `Casa_em_Ordem` | Upload-Post | `CLAUDE.md` do repo |
 | **08** | **08 - Tâmara Cavalcante (marca)** | `tamara-site`, `Kit_marca_Tamara_Cavalcante`, `Design_Tamara`, `tamara-whatsapp-bot` | Upload-Post (perfil Tamaracavalcante) | `CLAUDE.md` de cada repo |
 | **09** | **09 - CRM e Hub** | `Candeia_Tec` (`crm/`, `hub/`, `supabase/`) | Supabase "Candeia CRM" `zottntimhhsgwsgtvguz`, n8n (Railway), planilha do time, YCloud (WhatsApp) | `crm/LEIA-ME.md` e `crm/PLANO.md` |
-| **10** | **10 - OpenBot e automações** | `Candeia_Tec/automacoes/` (a criar) | Executor (app.executor.sh), n8n, Meta Ads `act_382745975868770` | a criar: `automacoes/LEIA-ME.md` |
+| **10** | **10 - OpenBot e automações** | `Candeia_Tec/automacoes/` | Executor (app.executor.sh), n8n, Meta Ads `act_382745975868770`, OpenBot (PC) | `automacoes/LEIA-ME.md` |
 | **11** | **11 - Marketing e redes** | Drive "Meu Drive/Apps/<app>/" + `marketing/` de cada app | Upload-Post, Kairogen, Canva, Unsplash | `marketing/INDICE.md` de cada app |
 | **12** | **12 - Financeiro** | `Financeiro_Solano`, `LIVRO_CAIXA_TAMARA`, `PlannerOrganizer/docs/candeia-tec/` (planilha de serviços e custos) | Stripe, RevenueCat (receita das lojas), banco | `CLAUDE.md` de cada repo |
 | **13** | **13 - Frei Miguel** | `Landingpage_freimiguellucero_jornada`, `Padre_Miguel_bot`, `padre-miguel-automation` | — | `CLAUDE.md` de cada repo |
