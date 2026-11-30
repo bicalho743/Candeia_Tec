@@ -3343,7 +3343,7 @@ function renderCampanhas(){
   if(!d){body.innerHTML='<tr><td colspan="9" class="ld-vazio">—</td></tr>';}
   else if(!grupos.length){body.innerHTML='<tr><td colspan="9" class="ld-vazio">Ainda não há gasto nem vendas com etiqueta de campanha (UTM) no período.</td></tr>';}
   else body.innerHTML=grupos.map(g=>cpLinha(g,false)+(g.variantes.length>1||g.variantes[0]?.variante?g.variantes.sort((a,b)=>b.gasto-a.gasto).map(v=>cpLinha(v,true)).join(''):'')).join('');
-  document.getElementById('cp-foot').textContent=d?(d.gasto_ate?`Gasto do Meta Ads atualizado até ${new Date(d.gasto_ate+'T12:00').toLocaleDateString('pt-BR')}.`:'O gasto do Meta Ads ainda não está ligado: por enquanto só aparecem as vendas com etiqueta.'):'';
+  document.getElementById('cp-foot').textContent=d?(d.gasto_ate?`Gasto do Meta Ads, todas as campanhas da conta${d.lido_em?` · lido em ${new Date(d.lido_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}`:''} · último dia com gasto: ${new Date(d.gasto_ate+'T12:00').toLocaleDateString('pt-BR')}.`:'O gasto do Meta Ads ainda não está ligado: por enquanto só aparecem as vendas com etiqueta.'):'';
 }
 
 // ── FIREBASE AUTH + FIRESTORE SYNC ─────────────────────────────────────────

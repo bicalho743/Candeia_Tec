@@ -22,9 +22,10 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
-  const [linhas, ultimo] = await Promise.all([
+  const [linhas, ultimo, leitura] = await Promise.all([
     sb.rpc("campanhas_resumo", { p_dias: dias }),
     sb.from("gastos_campanha").select("dia,atualizado_em").order("dia", { ascending: false }).limit(1).maybeSingle(),
+    sb.from("gastos_campanha").select("atualizado_em").order("atualizado_em", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (linhas.error) {
     console.error("hub-campanhas", linhas.error);
@@ -34,6 +35,7 @@ Deno.serve(async (req) => {
     dias,
     gerado_em: new Date().toISOString(),
     gasto_ate: ultimo.data?.dia || null,
+    lido_em: leitura.data?.atualizado_em || null,
     linhas: linhas.data,
   }, 200, origin);
 });
