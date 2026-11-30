@@ -10,11 +10,39 @@ chaves, senhas ou e-mails de clientes.
    sessão para outra, a primeira escreve o "Onde paramos" e para.
 2. **Cada repositório tem um `CLAUDE.md` que começa por "Onde paramos — LER PRIMEIRO"**: o que está em andamento, o que
    depende do Solano, o que não pode ser feito sem perguntar.
-3. **Nuvem** para código, builds, lojas e servidores (funciona do celular). **PC** só para o que precisa de arquivo local,
-   Drive sincronizado ou programa instalado.
+3. **Base no PC** (sempre ligado, acesso de qualquer lugar pelo Remote Control do app Claude). Cada sessão abre a **pasta da
+   área** em `C:\PROJETOS DIGITAIS\NN-AREA\` (ver abaixo). A nuvem fica para o que precisa rodar com o PC desligado
+   (checagens agendadas, builds longos).
 4. **Toda segunda (15 min), na sessão 00:** ler o "Onde paramos" de cada área, atualizar este mapa e listar no Hub o que
    depende do Solano (aprovações, chaves, decisões).
 5. Chaves e senhas: só nos cofres (Render, Supabase Secrets, EAS, Codemagic, Executor). Nunca no chat nem no git.
+
+## Pastas no PC (uma por sessão)
+
+```
+C:\PROJETOS DIGITAIS\
+  00-CANDEIA TEC\       Candeia_Tec
+  01-MEU STUDIO\        meu-studio-em-dia
+  02-PLANNER\           planner-app, PlannerOrganizer, LandingPage_Planner
+  03-ENXOVAL\           meu-enxoval-em-dia
+  04-AGENDA MEI\        APP_Agenda_MEI
+  05-MULTIPLICAMENTE\   Multiplicamente
+  06-MINHA DIARIA\      APP_Minha_Diaria
+  07-CASA EM ORDEM\     Casa_em_Ordem
+  08-TAMARA\            tamara-site, Kit_marca_Tamara_Cavalcante, Design_Tamara, tamara-whatsapp-bot
+  09-CRM\               (usa Candeia_Tec: crm/, hub/, supabase/)
+  10-OPENBOT\           (automações; Candeia_Tec/automacoes/)
+  11-MARKETING\         (Drive sincronizado: Meu Drive/Apps/<app>/)
+  12-FINANCEIRO\        Financeiro_Solano, LIVRO_CAIXA_TAMARA
+  13-FREI MIGUEL\       Landingpage_freimiguellucero_jornada, Padre_Miguel_bot, padre-miguel-automation
+```
+
+**Cada repositório dentro da pasta é um `git clone` ligado ao GitHub.** O GitHub é o cofre e a ponte: o PC faz `git pull`
+ao começar e `git push` ao terminar; assim nada se perde se o PC quebrar, e uma sessão na nuvem ou no celular vê o mesmo código.
+Uma vez no PC: instalar o Git (com o Git Credential Manager) e entrar na conta do GitHub no primeiro `git push`.
+
+Para abrir a pasta pelo celular: app Claude do PC → Configurações → Claude Code → Remote Control → acrescentar a pasta.
+Windows: Energia → nunca suspender.
 
 ## Sessões
 
@@ -57,10 +85,15 @@ Sessões antigas arquivadas ficam como estão (o histórico continua no GitHub).
 
 Cole na conversa nova (troque o número e o repositório):
 
+No app Claude do PC: **Este computador** → pasta da área (ex.: `C:\PROJETOS DIGITAIS\02-PLANNER`) → cole:
+
 ```
-Você é a sessão 02 - Planner Organiza. Leia MAPA.md no repositório Candeia_Tec e depois o CLAUDE.md
-do planner-app, começando por "Onde paramos — LER PRIMEIRO". Me diga em 5 linhas o que está pendente e o que depende de mim.
+Você é a sessão 02 - Planner Organiza. Se faltar algum repositório desta área (ver MAPA.md no Candeia_Tec), clone do
+GitHub bicalho743. Faça git pull em cada um, leia o CLAUDE.md começando por "Onde paramos — LER PRIMEIRO" e me diga
+em 5 linhas o que está pendente e o que depende de mim. Ao terminar qualquer trabalho: commit, push e atualize o "Onde paramos".
 ```
+
+Depois renomeie a conversa com o número e o nome da sessão.
 
 ## Pendências gerais (atualizar toda segunda)
 
