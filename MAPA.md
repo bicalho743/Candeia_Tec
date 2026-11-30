@@ -22,7 +22,7 @@ chaves, senhas ou e-mails de clientes.
 ```
 C:\PROJETOS DIGITAIS\
   00-CANDEIA TEC\       Candeia_Tec
-  01-MEU STUDIO\        testes-meu-studio  (meu-studio-em-dia ainda em APPS-UTILIDADE: pasta estava em uso)
+  01-MEU STUDIO\        meu-studio-em-dia, testes-meu-studio
   02-PLANNER\           planner-app, PlannerOrganizer, LandingPage_Planner, Conteúdo  Redes social, Imagens Aplicativos, _backup
   03-ENXOVAL\           meu-enxoval-em-dia, testes-meu-enxoval-em-dia
   04-AGENDA MEI\        APP_Agenda_MEI

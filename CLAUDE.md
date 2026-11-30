@@ -40,10 +40,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - **Pastas do PC 00 a 13 criadas.** `09-CRM` e `10-OPENBOT` têm cada uma um clone do Candeia_Tec (cuidado: 3 cópias do
   mesmo repo no PC; sempre `git pull` antes e `git push` depois). `11-MARKETING` recebeu Casa em Ordem, Frei Miguel,
   Meu studio em dia e Multiplicamente.
-- **Ainda presos por outro programa (2ª tentativa falhou):** `APPS-UTILIDADE\meu-studio-em-dia` → `01-MEU STUDIO\` e
-  `CONTEÚDO POSTAGENS REDE SOCIAL\Planner Organiza` → `11-MARKETING\`. Fechar as sessões/programas abertos nessas pastas
-  (provavelmente "Meu Studio em Dia - Sessão 01" e "Stories faltantes...") e mover; depois apagar a pasta antiga vazia
-  e reabrir essas sessões no caminho novo.
+- **`meu-studio-em-dia` agora está em `01-MEU STUDIO\`** (as 3 sessões antigas foram arquivadas). Abrir uma sessão
+  nova "01 - Meu Studio em Dia" nessa pasta.
+- **Ainda preso:** `CONTEÚDO POSTAGENS REDE SOCIAL\Planner Organiza` → `11-MARKETING\`. A sessão "Stories faltantes
+  para postagem de 15 dias" está aberta nela, com Remote Control iniciado pelo celular/claude.ai (só sai encerrando a
+  sessão por lá ou arquivando pela barra lateral). Depois: mover, apagar a pasta antiga vazia e reabrir a sessão em
+  `11-MARKETING\Planner Organiza`.
 
 ## Onde paramos (26/11/2026)
 - **Pronto e publicado:** telas Leads (CRM), Funil do Planner e Campanhas no Hub; fluxos do n8n Kiwify → CRM,
