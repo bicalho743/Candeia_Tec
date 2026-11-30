@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Operação | Candeia Tec</title>
-  <link rel="stylesheet" href="operacao.css">
+  <link rel="stylesheet" href="operacao.css?v=3">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
-  <script src="operacao.js?v=2" defer></script>
+  <script src="operacao.js?v=3" defer></script>
 </head>
 <body>
   <header class="top">
@@ -54,13 +54,22 @@
       <div id="produtos" class="grid"></div>
     </section>
     <section id="agenda">
-      <div class="heading"><div><h2>Agenda e histórico</h2><p>Horário de Brasília · Upload-Post</p></div>
-        <label>Perfil <select id="perfil-filtro"><option value="">Todos</option></select></label>
+      <div class="heading"><div><h2>Agenda e histórico</h2><p>Horário de Brasília · Upload-Post · <strong id="agenda-lida">Última leitura: —</strong></p></div>
+        <div class="data-actions">
+          <label>Perfil <select id="perfil-filtro"><option value="">Todos</option></select></label>
+          <button id="agenda-atualizar" type="button">Atualizar</button>
+        </div>
       </div>
+      <p class="hint">A leitura é feita a cada 15 minutos, das 06h às 23h. Clique num post para ver a prévia.</p>
       <div class="split">
         <div><h3>Agendados</h3><div id="agenda-lista"></div></div>
-        <div><h3>Envios recentes</h3><div id="historico-lista"></div></div>
+        <div><h3>Histórico <span id="historico-horas"></span></h3><div id="historico-lista"></div></div>
       </div>
+      <dialog id="post-previa" aria-labelledby="previa-titulo">
+        <form method="dialog"><button type="submit" class="fechar" aria-label="Fechar prévia">×</button></form>
+        <h3 id="previa-titulo">Prévia</h3>
+        <div id="previa-corpo"></div>
+      </dialog>
     </section>
     <section id="perfis"><h2>Perfis e conexões</h2><div id="perfis-lista" class="grid"></div></section>
     <section id="videos">

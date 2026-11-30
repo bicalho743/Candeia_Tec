@@ -162,21 +162,38 @@ class LocalSources:
             "updated": updated.isoformat(timespec="minutes"),
         }
 
+    def saved_agenda(self, now):
+        """agenda.json da rotina, se tiver até 60 min. Senão, a prévia consulta o Upload-Post na hora."""
+        try:
+            saved = read_json(self.shared / "direcao-geral" / "agenda" / "agenda.json")
+            age = now - datetime.fromisoformat(saved["agendaGenerated"])
+            if timedelta(0) <= age <= timedelta(minutes=60) and isinstance(saved.get("agenda"), list) \
+                    and isinstance(saved.get("history"), list):
+                return saved
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        return None
+
     def snapshot(self):
         with self.lock:
             if self.cached and time.monotonic() - self.cached_at < 120:
                 return self.cached
             now = datetime.now(BRT)
             errors = []
+            # Agenda e histórico: arquivo gravado a cada 15 min pela rotina (agenda_upload_post.py).
+            saved = self.saved_agenda(now)
             with ThreadPoolExecutor(max_workers=3) as pool:
                 profiles = pool.submit(self.run, "uploadpost_perfis.py")
-                agenda = pool.submit(self.run, "uploadpost_agendados.py")
-                history = pool.submit(self.run, "uploadpost_historico.py", ("--detalhe", "60"))
                 profile_rows = self.parse_source(profiles, "Perfis no", read_profiles, errors, "Perfis")
-                agenda_rows = self.parse_source(agenda, "Agendados no", read_schedule, errors, "Agenda")
-                history_rows = self.parse_source(
-                    history, "Histórico do", lambda data: read_history(data, now.date()), errors, "Histórico"
-                )
+                if saved:
+                    agenda_rows, history_rows = saved["agenda"], saved["history"]
+                else:
+                    agenda = pool.submit(self.run, "uploadpost_agendados.py")
+                    history = pool.submit(self.run, "uploadpost_historico.py", ("--detalhe", "60"))
+                    agenda_rows = self.parse_source(agenda, "Agendados no", read_schedule, errors, "Agenda")
+                    history_rows = self.parse_source(
+                        history, "Histórico do", lambda data: read_history(data, now.date()), errors, "Histórico"
+                    )
             metric = self.recent_file(
                 self.company / "analista" / "metricas", "????-??-??.json", errors, "Métricas de posts"
             )
@@ -200,6 +217,8 @@ class LocalSources:
             self.cached = {
                 "generated": now.isoformat(timespec="minutes"),
                 "profiles": profile_rows, "agenda": agenda_rows, "history": history_rows,
+                "agendaGenerated": saved["agendaGenerated"] if saved else now.isoformat(timespec="minutes"),
+                "historyHours": saved.get("historyHours") if saved else None,
                 "videos": self.inventory(), "metrics": metrics, "metricsDate": metric.get("data"),
                 "products": products, "catalogDate": catalog.get("atualizado"),
                 "decisions": self.owner_decisions(errors),

@@ -43,7 +43,7 @@ function card(title, lines) {
   return box;
 }
 
-function table(id, headings, rows, empty = "Nenhum registro para este filtro.") {
+function table(id, headings, rows, empty = "Nenhum registro para este filtro.", onOpen = null) {
   const target = byId(id);
   if (!rows?.length) {
     target.replaceChildren(element("p", rows ? empty : "Fonte indisponível."));
@@ -58,14 +58,22 @@ function table(id, headings, rows, empty = "Nenhum registro para este filtro.") 
     head.append(cell);
   }
   const body = table.createTBody();
-  for (const row of rows) {
+  rows.forEach((row, index) => {
     const line = body.insertRow();
+    if (onOpen) {
+      line.className = "clicavel";
+      line.tabIndex = 0;
+      line.addEventListener("click", event => { if (!event.target.closest("a")) onOpen(index); });
+      line.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(index); }
+      });
+    }
     for (const value of row) {
       const cell = line.insertCell();
       if (value instanceof Node) cell.append(value);
       else cell.textContent = value ?? "—";
     }
-  }
+  });
   wrap.append(table);
   target.replaceChildren(wrap);
 }
@@ -85,16 +93,97 @@ function dateLabel(value) {
   return time ? `${day}/${month} ${time}` : `${day}/${month}/${year}`;
 }
 
+function brasiliaNow() {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit",
+  }).format(new Date()).replace("T", " ");
+}
+
+function clip(text, size = 80) {
+  const value = String(text ?? "").replace(/\s+/g, " ").trim();
+  return value.length > size ? `${value.slice(0, size - 1)}…` : value;
+}
+
+function tag(label, className = "") {
+  return element("span", label, `tag ${className}`.trim());
+}
+
+function showPost(row, kind) {
+  const body = byId("previa-corpo");
+  const parts = [];
+  if (typeof row.thumb === "string" && row.thumb.startsWith("https://")) {
+    const img = element("img");
+    img.src = row.thumb;
+    img.alt = "Miniatura do post";
+    img.referrerPolicy = "no-referrer";
+    img.loading = "lazy";
+    img.addEventListener("error", () => img.replaceWith(element("p", "A miniatura venceu. Ela volta na próxima leitura.")));
+    parts.push(img);
+  } else {
+    parts.push(element("p", kind === "agenda"
+      ? "Sem miniatura no Upload-Post para este post."
+      : "O Upload-Post não guarda miniatura de posts já publicados. Use o link do post."));
+  }
+  const list = element("dl");
+  const add = (label, value) => {
+    if (value == null || value === "") return;
+    list.append(element("dt", label));
+    const cell = element("dd");
+    if (value instanceof Node) cell.append(value); else cell.textContent = value;
+    list.append(cell);
+  };
+  add("Horário", dateLabel(row.at));
+  add("Perfil", row.profile);
+  add("Rede", row.network);
+  add("Formato", row.media);
+  add("Situação", kind === "agenda" ? row.state || "Agendado" : row.status);
+  add("Erro", row.error);
+  add("Arquivo", row.file);
+  add("Legenda", row.title);
+  if (row.url) add("Link", externalLink(row.url, "Abrir post"));
+  parts.push(list);
+  body.replaceChildren(...parts);
+  byId("previa-titulo").textContent = kind === "agenda" ? "Post agendado" : "Post do histórico";
+  const dialog = byId("post-previa");
+  if (typeof dialog.showModal === "function") dialog.showModal(); else dialog.setAttribute("open", "");
+}
+
+function renderAgendaStamp() {
+  const stamp = data.agendaGenerated || data.generated;
+  const label = byId("agenda-lida");
+  label.className = "";
+  if (!stamp) { label.textContent = "Última leitura: —"; return; }
+  const minutes = (Date.now() - Date.parse(stamp)) / 60000;
+  label.textContent = `Última leitura: ${dateLabel(stamp)}`;
+  if (Number.isFinite(minutes) && minutes > 40) {
+    label.textContent += " · desatualizada";
+    label.className = "stale";
+  }
+  byId("historico-horas").textContent = data.historyHours ? `(últimas ${data.historyHours} h)` : "";
+}
+
 function renderAgenda() {
   const selected = byId("perfil-filtro").value;
   const byProfile = row => !selected || selected === row.profile;
-  table("agenda-lista", ["Horário", "Perfil · rede", "Formato", "Arquivo"],
-    data.agenda?.filter(byProfile).map(row => [dateLabel(row.at), `${row.profile} · ${row.network}`, row.media, row.file]));
-  table("historico-lista", ["Horário", "Perfil · rede", "Status", "Link"],
-    data.history?.filter(byProfile).map(row => [
+  const now = brasiliaNow();
+  renderAgendaStamp();
+  const scheduled = data.agenda?.filter(byProfile);
+  table("agenda-lista", ["Horário", "Perfil · rede", "Situação", "Post"],
+    scheduled?.map(row => {
+      const late = row.at < now && (row.state ?? "Agendado") === "Agendado";
+      return [dateLabel(row.at), `${row.profile} · ${row.network}`,
+        late ? tag("Atrasado", "atrasado") : tag(row.state || "Agendado"),
+        clip(row.title || row.file || row.media)];
+    }),
+    "Nenhum post agendado para este filtro.", index => showPost(scheduled[index], "agenda"));
+  const history = data.history?.filter(byProfile);
+  table("historico-lista", ["Horário", "Perfil · rede", "Status", "Detalhe"],
+    history?.map(row => [
       dateLabel(row.at), `${row.profile} · ${row.network}`,
-      row.error ? `${row.status} · ${row.error}` : row.status, externalLink(row.url, "Abrir post"),
-    ]));
+      tag(row.status, row.status === "Falhou" ? "falhou" : ""),
+      row.error ? clip(row.error, 120) : row.title ? clip(row.title) : externalLink(row.url, "Abrir post"),
+    ]),
+    "Nenhum envio nesse período para este filtro.", index => showPost(history[index], "history"));
 }
 
 function renderVideos() {
@@ -273,6 +362,10 @@ byId("importar").addEventListener("change", async event => {
 
 byId("planilha-links").replaceChildren(...Object.entries(tabs).map(([name, gid]) => externalLink(`${teamSheet}#gid=${gid}`, name)));
 byId("perfil-filtro").addEventListener("change", () => data && renderAgenda());
+byId("agenda-atualizar").addEventListener("click", () => {
+  if (local) refreshLocal();
+  else byId("atualizar").click();
+});
 byId("video-filtro").addEventListener("input", () => data && renderVideos());
 byId("metrica-filtro").addEventListener("change", () => data && renderMetrics());
 if (local) {
