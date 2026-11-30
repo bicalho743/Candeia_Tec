@@ -915,6 +915,7 @@ window.db   = firebase.firestore();
     <div><div class="pt">Leads (CRM)</div><div class="ps">Contatos do Candeia CRM: Kiwify, sites e WhatsApp, por marca</div></div>
     <div class="pa ld-pa">
       <input id="ld-busca" type="search" placeholder="Buscar nome, e-mail ou telefone" oninput="renderLeads()" class="ld-in">
+      <select id="ld-tipo" onchange="renderLeads()" class="ld-in" aria-label="Tipo de contato"><option value="leads">Leads</option><option value="prospects">Prospects (prospecção)</option><option value="">Leads e prospects</option></select>
       <select id="ld-marca" onchange="renderLeads()" class="ld-in"><option value="">Todas as marcas</option></select>
       <select id="ld-etapa" onchange="renderLeads()" class="ld-in"><option value="">Todas as etapas</option></select>
       <button class="btn btn-p btn-sm" onclick="loadLeads(true)">Atualizar</button>
@@ -3210,7 +3211,10 @@ function ldFiltros(){
 }
 function renderLeads(){
   const body=document.getElementById('ld-body');if(!body)return;
-  const all=(LD&&LD.leads)||[];
+  // Prospect = achado na prospecção (tag "prospect") e que ainda não gerou nenhum evento. Respondeu ou comprou, vira lead.
+  const ldProspect=l=>(l.tags||[]).includes('prospect')&&!l.ultimo_evento;
+  const ft=document.getElementById('ld-tipo').value;
+  const all=((LD&&LD.leads)||[]).filter(l=>!ft||(ft==='prospects'?ldProspect(l):!ldProspect(l)));
   const q=(document.getElementById('ld-busca').value||'').trim().toLowerCase();
   const fm=document.getElementById('ld-marca').value, fe=document.getElementById('ld-etapa').value;
   const rows=all.filter(l=>(!fm||(l.marcas||[]).includes(fm))&&(!fe||l.etapa===fe)&&(!q||[l.nome,l.email,l.telefone].some(x=>String(x||'').toLowerCase().includes(q))));
@@ -3224,7 +3228,7 @@ function renderLeads(){
   if(!LD){body.innerHTML='<tr><td colspan="6" class="ld-vazio">—</td></tr>';}
   else if(!rows.length){body.innerHTML=`<tr><td colspan="6" class="ld-vazio">${all.length?'Nenhum contato com esse filtro.':'Ainda não há contatos no CRM. Eles aparecem aqui quando chegar a primeira venda ou lead.'}</td></tr>`;}
   else body.innerHTML=rows.map(l=>`<tr>
-    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([l.email,l.telefone].filter(Boolean).join(' · '))}</div></td>
+    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([l.email,l.telefone].filter(Boolean).join(' · '))}</div>${ldProspect(l)?`<div class="ld-sub">prospect · ${safeText((l.tags||[]).filter(t=>t!=='prospect').join(', '))}</div>`:''}</td>
     <td>${(l.marcas||[]).map(m=>`<span class="ld-pill">${safeText(ldNome(LD_MARCAS,m))}</span>`).join('')||'—'}</td>
     <td><span class="ld-pill e-${safeText(l.etapa)}">${safeText(ldNome(LD_ETAPAS,l.etapa))}</span>${l.nao_perturbe?'<div class="ld-sub">não perturbe</div>':''}</td>
     <td>${l.ultimo_evento?safeText(ldNome(LD_EVENTOS,l.ultimo_evento)):'—'}<div class="ld-sub">${safeText(l.ultimo_produto||'')} ${l.ultimo_evento_em?'· '+ldData(l.ultimo_evento_em):''}</div></td>
