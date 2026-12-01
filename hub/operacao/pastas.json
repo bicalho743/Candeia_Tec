@@ -6,7 +6,7 @@
       "pastas": [
         {"id": "planner-videos", "nome": "Planner Organiza · vídeos prontos", "caminho": "estudio-animado\\projetos\\planner-organiza\\videos-prontos"},
         {"id": "planner-carrosseis", "nome": "Planner Organiza · carrosséis", "caminho": "estudio-animado\\projetos\\planner-organiza\\carrosseis"},
-        {"id": "stories-planner-tamara", "nome": "Stories Planner e Tâmara (série Dia 5 a 15)", "absoluto": "C:\\PROJETOS DIGITAIS\\PLANNER\\planner-app\\marketing\\video\\anuncios\\out",
+        {"id": "stories-planner-tamara", "nome": "Stories Planner e Tâmara (série Dia 5 a 15)", "absoluto": "C:\\PROJETOS DIGITAIS\\02-PLANNER\\planner-app\\marketing\\video\\anuncios\\out",
          "nota": "Produzidos, ainda NÃO agendados no formato novo: o envio depende da sua aprovação. Story-DiaNN-N = Planner Organiza (Dias 5 e 6 já saíram na versão antiga) · Tamara-DiaNN-N = Tâmara, com @tamaraorganiza no final (Dias 8 e 9 já saíram na versão antiga). PrecoCerto, AdeusCaderno e NuncaEsqueca são anúncios, fora da série. Roteiro e cenas: src/stories.ts.",
          "contar": [{"rotulo": "Planner", "padrao": "Story-Dia*.mp4"}, {"rotulo": "Tâmara", "padrao": "Tamara-Dia*.mp4"}]},
         {"id": "clara-out", "nome": "Clara Organiza · vídeos finais", "caminho": "candeia-tec\\clara-organiza\\out"},
