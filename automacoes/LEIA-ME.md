@@ -15,6 +15,13 @@ de cada um. Levantamento de 30/11/2026.
      publicam ou gastam (Gestor de Anúncios, Produção, Arte) passam a pedir aprovação.
   3. Token só leitura do Meta (`ads_read`) para ligar o fluxo do n8n "CRM — Gasto diário do Meta Ads".
   4. Gestor de Anúncios adotar o padrão de UTM das campanhas novas (ver `crm/LEIA-ME.md`).
+  5. **WhatsApp de vendas e atendimento (decidido em 30/11/2026: número novo).** O 31 98742-8641 segue travado no
+     YCloud (#3912: a conta `1007475751983855` já tem forma de pagamento). O robô vai usar um **chip novo, numa conta
+     de WhatsApp nova** criada pela YCloud, só pela API (sem app no celular), atendido pelo Chatwoot. Passos do Solano:
+     comprar o chip (número que nunca teve WhatsApp, ou apagar a conta antes), entrar na YCloud pelo Facebook, escolher
+     a empresa tamaraorganiza, **criar nova conta do WhatsApp**, nome de exibição "Candeia Tec", confirmar o código por
+     SMS ou ligação, colocar crédito na YCloud. Depois a sessão 10 liga o Chatwoot e o n8n e submete os modelos de
+     mensagem para a Meta aprovar. Nada sai para cliente antes de o Solano aprovar os textos.
 - **Pendente (sessão 10 pode fazer):** limpar agentes duplicados no OpenBot (há dois de Revisão, Produção, Arte,
   Coordenação e INSTALADOR) — só depois de o Solano dizer quais ficam.
 - **Não fazer sem perguntar:** ligar fluxo, apagar fluxo/credencial/agente, ativar campanha ou mexer em verba no Meta.
