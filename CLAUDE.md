@@ -36,6 +36,37 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — operação, prospecção e campanhas (30/11/2026, 19h30)
+- **Hub → Campanhas:** mostra **todas as 34 campanhas** da conta Meta (inclusive sem gasto), com coluna **Situação**
+  (Veiculando / Ativa sem veicular / Pausada / Concluída) e filtros (busca, situação, com ou sem gasto). Dados: tabela
+  `campanhas_meta` + função `campanhas_todas` (migração `20261130_campanhas_meta.sql`), `hub-campanhas` v8.
+  A lista é atualizada pela tarefa agendada do Claude **"Atualizar lista de campanhas Meta no Hub"** (todo dia 07:30,
+  Meta só leitura pelo Executor). Ela ainda não rodou: na primeira vez pode pedir permissão (clicar "Executar agora").
+  O gasto diário continua vindo do n8n. Nomes repetidos foram diferenciados no CRM com (A)/(B) ou data.
+- **Hub → menu:** item "Prontos" retirado (a página continua no código).
+- **Instagram → CRM:** comentários/DMs com "planner" nos 5 perfis entram pela função `crm-instagram` (webhook do
+  Upload-Post). Automação "comente PLANNER" ligada nos 3 perfis de nicho e na Tâmara.
+- **Prospecção (fora deste repo):** Garimpo em `C:\PROJETOS DIGITAIS\INFRA\garimpo` (painel localhost:3000), WhatsApp
+  Business atual conectado por QR (Baileys), Rastro ligado. **327 personal organizers** importadas do CRM (tag
+  `prospect`). Disparador `scripts/disparador-candeia.mjs`: 1ª mensagem aprovada ("Aqui é a Clara, do Planner
+  Organiza…"), **5 por dia útil, 9h–18h, 10–25 min de intervalo**. IA "Clara" no Gemini 2.5 Flash (grátis) em modo
+  **automático**, instruções em `dados/instrucoes-clara.txt`. 30/11: 3 enviadas, 1 resposta (número era de uma
+  saboaria → `numero_errado` + não perturbe no CRM). **Tudo roda só com o PC ligado e o processo aberto** (Garimpo,
+  WhatsApp, Rastro e disparador foram iniciados por uma sessão do Claude Code: se ela fechar, param).
+- **Resumo diário da prospecção:** tarefa agendada "Resumo diário do Garimpo" (seg–sex 18:15) manda e-mail do Gmail
+  do Solano para `contato@candeiatec.com.br` (cópia chega no candeiatec.app, lido pelo agente E-mail do OpenBot).
+- **Meu Studio em Dia:** 62 salões/studios de BH já estão no CRM como prospect, **mas não contatar** até o app estar
+  público na Play (hoje dá 404).
+- **OpenBot / Diretor:** o Codex ficou sem limite; o Solano decidiu usar **Claude Opus 5.5 com Acesso completo,
+  temporariamente** (controle de tela desligado; bloqueios do `.claude/settings.json` conferidos). Voltar para Codex
+  (GPT-6.2 Sol, alto, Somente o espaço de trabalho) quando o limite renovar. O OpenBot 0.80 não roda o Claude pelo
+  WSL2 (Instalador conferiu); registro em `OpenBot\Shared\direcao-geral\pedido-instalador-diretor-claude-wsl2-2026-11-30.md`.
+- **WhatsApp Business:** capa com centro livre e foto de perfil novas em
+  `02-PLANNER\planner-app\marketing\whatsapp\` (falta o Solano trocar no celular).
+- **Pendências:** campanha TAMARA_DIRECT_AB_REELS veiculando até 06/12 (acompanhar); CEO-Vendas-Round01 está "ativa
+  sem conjunto ativo"; trocar as bios pelos links de `OpenBot\Shared\candeia-tec\utm\links-utm.md`; depois, ligar as
+  respostas do Garimpo ao CRM automaticamente (hoje é à mão).
+
 ## Onde paramos — sessão 09 CRM e Hub (30/11/2026, noite)
 - **Conferido no ar:** `plannerorganiza-api.onrender.com/admin/funil` já existe (responde 401 sem chave). Falta só o
   Solano salvar `PLANNER_FUNIL_CHAVE` nos Secrets do Supabase (Candeia CRM → Edge Functions → Secrets), com o mesmo
