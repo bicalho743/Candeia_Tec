@@ -143,8 +143,10 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .fn-grp{padding:6px 0 10px;border-bottom:1px dashed var(--border)}
 .fn-grp:last-child{border-bottom:none}
 .fn-grp-t{font-weight:700;font-size:14px;padding:4px 0}
-.fn-c{text-align:center}
-.fn-ok{color:var(--green-tx);font-weight:800}
+#fn-dia th.ld-num{text-align:right}
+.fn-sit{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 20px;padding:10px 0}
+.fn-sit b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.fn-sit span{font-size:12.5px;color:var(--tx2)}
 .cp-var td{background:var(--bg2);font-size:12.5px}
 .cp-alerta>td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 .cp-flag{font-size:11.5px;color:var(--red-tx);font-weight:700}
@@ -157,6 +159,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .cp-sit-sub{font-size:11px;color:var(--tx3);margin-top:3px;white-space:nowrap}
 .ld-foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;word-break:break-all}
 @media(max-width:900px){.fn-2col{grid-template-columns:1fr}.fn-head,.fn-row{grid-template-columns:minmax(90px,1fr) 1fr 44px 56px 64px;gap:8px}.fn-head span:nth-child(2){visibility:hidden}}
+@media(max-width:600px){.fn-2col>div{min-width:0}.fn-head,.fn-row,.fn-comp .fn-row{grid-template-columns:minmax(0,1fr) 40px 52px 58px;gap:8px}.fn-track,.fn-head span:nth-child(2){display:none}.fn-head{font-size:9px;letter-spacing:0;align-items:end}.fn-tag{margin-left:0}}
 
 /* BADGES */
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
@@ -946,7 +949,7 @@ window.db   = firebase.firestore();
       <button class="btn btn-p btn-sm" onclick="loadFunil(true)">Atualizar</button>
     </div>
   </div>
-  <div class="ld-msg info">“PDF” e “Viu planos” são medidos desde 24/11/2026. Antes disso aparecem vazios.</div>
+  <div class="ld-msg info">Cada conta entra no dia em que foi criada e mostra a situação de hoje. “PDF” e “Viu os planos” são medidos desde 24/11/2026; “voltou em outro dia”, desde 30/11/2026.</div>
   <div id="fn-msg" class="ld-msg" hidden></div>
   <p class="fn-resumo" id="fn-resumo"></p>
   <div class="ld-card fn-card"><div class="fn-head"><span>Etapa</span><span></span><span class="ld-num">Contas</span><span class="ld-num">% do total</span><span class="ld-num">% da anterior</span></div><div id="fn-geral"></div></div>
@@ -954,8 +957,10 @@ window.db   = firebase.firestore();
     <div><p class="ld-sect">Por canal</p><div class="ld-card fn-card" id="fn-canal"></div></div>
     <div><p class="ld-sect">Por origem</p><div class="ld-card fn-card" id="fn-origem"></div></div>
   </div>
-  <p class="ld-sect">Contas do período</p>
-  <div class="ld-card" id="fn-contas"></div>
+  <p class="ld-sect">Situação das contas</p>
+  <div class="ld-card fn-card" id="fn-sit"></div>
+  <p class="ld-sect">Por dia de cadastro</p>
+  <div class="ld-card" id="fn-dia"></div>
   <p class="ld-foot" id="fn-foot"></p>
 </div>
 
@@ -3273,25 +3278,35 @@ function hubMsg(id,t,tipo){const el=document.getElementById(id);if(!el)return;el
 
 // ---------- Funil do Planner ----------
 let FN={}, fnLoading=false;
-function fnEtapas(o){if(!o)return[];if(Array.isArray(o))return o;return o.etapas||[];}
-function fnGargalo(et){let gi=-1,gv=101;et.forEach((e,i)=>{if(i===0)return;const prev=et[i-1];if(!prev||!prev.n)return;const p=Number(e.pct_anterior);if(!isNaN(p)&&p<gv){gv=p;gi=i;}});return gi;}
+// O Planner manda só totais (versão 2 do /admin/funil): aqui eles viram as etapas da tela.
+function fnEtapas(o){
+  if(!o) return [];
+  const a=o.ativacao||o, p=o.teste_e_pagamento||o;
+  const et=[['Criou a conta',o.cadastros],['Salvou a precificação',a.precificacao_salva],['1º cliente',a.primeiro_cliente],['1ª proposta',a.primeira_proposta],
+    ['1º PDF da proposta',a.primeiro_pdf_proposta],['Viu os planos',p.viram_planos],['Assinando hoje',p.assinaram]].filter(e=>e[1]!=null);
+  const tot=Number(o.cadastros)||0;
+  return tot?et.map(([rotulo,n],i)=>({rotulo,n,pct_total:n/tot*100,pct_anterior:i&&et[i-1][1]?n/et[i-1][1]*100:null})):[];
+}
+function fnGargalo(et){let gi=-1,gv=101;et.forEach((e,i)=>{if(i===0)return;const prev=et[i-1];if(!prev||!prev.n)return;const p=Number(e.pct_anterior);if(!isNaN(p)&&p<100&&p<gv){gv=p;gi=i;}});return gi;}
 function fnBarras(et,compacto){
   if(!et.length) return '<div class="ld-vazio">Sem dados no período.</div>';
-  const max=Math.max(...et.map(e=>Number(e.n)||0),1), g=fnGargalo(et);
+  const max=compacto||Math.max(...et.map(e=>Number(e.n)||0),1), g=compacto?-1:fnGargalo(et);   // compacto = total de contas do grupo
   return '<div class="fn-bars'+(compacto?' fn-comp':'')+'">'+et.map((e,i)=>`<div class="fn-row${i===g?' fn-gargalo':''}">
-    <div class="fn-lb">${safeText(e.rotulo||e.chave)}${i===g?' <span class="fn-tag">maior queda</span>':''}</div>
+    <div class="fn-lb">${safeText(e.rotulo)}${i===g?' <span class="fn-tag">maior queda</span>':''}</div>
     <div class="fn-track"><div class="fn-fill" style="width:${Math.max(2,(Number(e.n)||0)/max*100)}%"></div></div>
     <div class="fn-n">${hubNum(e.n)}</div>
     <div class="fn-p" title="% do total">${fmtPct(e.pct_total)}</div>
     <div class="fn-p fn-pa" title="% da etapa anterior">${i===0?'—':fmtPct(e.pct_anterior)}</div>
   </div>`).join('')+'</div>';
 }
-function fnGrupo(obj){
-  const ents=Object.entries(obj||{}).map(([k,v])=>[k,fnEtapas(v)]).filter(([,et])=>et.length);
-  ents.sort((a,b)=>(Number(b[1][0]?.n)||0)-(Number(a[1][0]?.n)||0));
+function fnGrupo(lista){
+  const ents=lista.map(([k,v])=>[k,fnEtapas(v)]).filter(([,et])=>et.length).sort((a,b)=>b[1][0].n-a[1][0].n);
   if(!ents.length) return '<div class="ld-vazio">Sem dados.</div>';
-  return ents.map(([k,et])=>`<div class="fn-grp"><div class="fn-grp-t">${safeText(k==='?'?'sem registro (antes de 24/11)':k)} <span class="ld-sub">${hubNum(et[0]?.n)} contas</span></div>${fnBarras(et,true)}</div>`).join('');
+  return ents.map(([k,et])=>`<div class="fn-grp"><div class="fn-grp-t">${safeText(k)} <span class="ld-sub">${hubNum(et[0].n)} conta${et[0].n===1?'':'s'}</span></div>${fnBarras(et.slice(1),et[0].n)}</div>`).join('');
 }
+const fnDia=iso=>iso?String(iso).split('-').reverse().join('/'):'';
+const fnHoras=m=>!m||m.valor==null?'—':m.valor<1?Math.round(m.valor*60)+' min':hubNum(m.valor)+' h';
+const FN_NOMES={app:'App',site:'Site',desconhecido:'Sem registro',stripe:'site',google:'Google Play',apple:'App Store',outra:'outra origem',sem_registro:'plano sem registro'};
 async function loadFunil(force){
   const dias=document.getElementById('fn-dias').value;
   if(fnLoading) return;
@@ -3304,16 +3319,29 @@ async function loadFunil(force){
 function renderFunil(){
   const d=FN[document.getElementById('fn-dias').value];
   const set=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h;};
-  if(!d){['fn-geral','fn-canal','fn-origem','fn-contas'].forEach(id=>set(id,'<div class="ld-vazio">—</div>'));set('fn-resumo','');return;}
-  const et=fnEtapas(d), ass=et.find(e=>e.chave==='assinou');
-  set('fn-resumo',`<b>${hubNum(d.total)}</b> contas criadas de ${safeText(d.desde||'')} a ${safeText(d.ate||'')}${ass?` · <b>${hubNum(ass.n)}</b> assinaram (${fmtPct(ass.pct_total)})`:''}`);
-  set('fn-geral',fnBarras(et));
-  set('fn-canal',fnGrupo(d.por_canal));
-  set('fn-origem',fnGrupo(d.por_origem));
-  const cols=['onboarding','cliente','proposta','pdf','planos','assinou'];
-  const contas=d.contas||[];
-  set('fn-contas',contas.length?`<div class="ld-wrap"><table class="ld-table"><thead><tr><th>Cadastro</th><th>Conta</th><th>Canal</th><th>Origem</th>${cols.map(c=>`<th class="fn-c">${({onboarding:'Questionário',cliente:'1º cliente',proposta:'1ª proposta',pdf:'PDF',planos:'Viu planos',assinou:'Assinou'})[c]}</th>`).join('')}</tr></thead><tbody>${
-    contas.map(c=>`<tr><td>${safeText(c.data_cadastro||'')}</td><td class="ld-sub">${safeText(c.email_mascarado||'')}</td><td>${safeText(c.canal||'')}</td><td>${safeText(c.origem||'')}</td>${cols.map(k=>`<td class="fn-c">${c[k]?'<span class="fn-ok">✓</span>':'<span class="ld-sub">–</span>'}</td>`).join('')}</tr>`).join('')
+  const t=d&&d.total, valido=t&&typeof t==='object'&&t.cadastros!=null;
+  if(!valido){
+    ['fn-geral','fn-canal','fn-origem','fn-sit','fn-dia'].forEach(id=>set(id,'<div class="ld-vazio">—</div>'));set('fn-resumo','');set('fn-foot','');
+    if(d) hubMsg('fn-msg','O Planner respondeu num formato que esta tela não conhece. Avise a sessão do Hub.');
+    return;
+  }
+  const a=t.ativacao||{}, p=t.teste_e_pagamento||{}, m=t.mediana_horas||{}, per=d.periodo||{};
+  set('fn-resumo',`<b>${hubNum(t.cadastros)}</b> contas criadas de ${fnDia(per.de)} a ${fnDia(per.ate)} · <b>${hubNum(p.assinaram)}</b> assinando hoje${t.cadastros?` (${fmtPct(p.assinaram/t.cadastros*100)})`:''}`);
+  set('fn-geral',fnBarras(fnEtapas(t)));
+  set('fn-canal',fnGrupo(Object.entries(d.por_canal||{}).map(([k,v])=>[FN_NOMES[k]||k,v])));
+  set('fn-origem',fnGrupo((d.por_origem||[]).map(o=>[o.sem_origem?'Sem etiqueta de origem':[o.utm_source,o.utm_medium,o.utm_campaign,o.utm_content].filter(Boolean).join(' · '),o])));
+  const lista=o=>Object.entries(o||{}).filter(([,n])=>n).map(([k,n])=>`${n} ${safeText(FN_NOMES[k]||k)}`).join(', ');
+  set('fn-sit','<div class="fn-sit">'+[
+    [hubNum(p.em_teste),'em teste'],[hubNum(p.teste_terminado_sem_assinar),'teste terminado ou Plano Grátis, sem assinar'],
+    [hubNum(p.assinaram),'assinando hoje'+([lista(p.assinaram_por_origem),lista(p.assinaram_por_plano)].filter(Boolean).map(x=>' · '+x).join(''))],
+    [hubNum(p.cancelaram),'cancelaram'],[hubNum(p.estornaram),'com estorno'],
+    [`${hubNum(a.voltou_em_outro_dia_ate_7_dias)} de ${hubNum(a.contas_medidas_para_voltar)}`,'voltaram em outro dia, até 7 dias depois'],
+    [fnHoras(m.ate_1a_precificacao),`até salvar a precificação: metade levou até isso (${hubNum(m.ate_1a_precificacao?.contas_com_dado)} contas)`],
+    [fnHoras(m.ate_1o_pdf_proposta),`até o 1º PDF: metade levou até isso (${hubNum(m.ate_1o_pdf_proposta?.contas_com_dado)} contas)`],
+  ].map(([n,r])=>`<div><b>${n}</b><span>${r}</span></div>`).join('')+'</div>');
+  const dias=(d.por_dia||[]).filter(x=>x.cadastros).reverse();
+  set('fn-dia',dias.length?`<div class="ld-wrap"><table class="ld-table"><thead><tr><th>Dia</th>${['Contas','Precificação','1º cliente','1ª proposta','PDF','Viu os planos','Assinando'].map(c=>`<th class="ld-num">${c}</th>`).join('')}</tr></thead><tbody>${
+    dias.map(x=>{const b=x.ativacao||{},q=x.teste_e_pagamento||{};return `<tr><td>${fnDia(x.data)}</td>${[x.cadastros,b.precificacao_salva,b.primeiro_cliente,b.primeira_proposta,b.primeiro_pdf_proposta,q.viram_planos,q.assinaram].map(n=>`<td class="ld-num">${n?hubNum(n):'<span class="ld-sub">–</span>'}</td>`).join('')}</tr>`;}).join('')
   }</tbody></table></div>`:'<div class="ld-vazio">Nenhuma conta no período.</div>');
   const c=d._cache;set('fn-foot',c?`Leitura de ${ldData(c.em)}${c.fresco?'':' (antiga)'}. Os números são calculados pelo Planner; o CRM só mostra.`:'');
 }

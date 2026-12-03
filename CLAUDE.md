@@ -36,6 +36,11 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Funil do Planner no Hub (03/12/2026)
+- `PLANNER_FUNIL_CHAVE` certa nos três lugares (Render do Planner, Secrets do Supabase e cofre do OpenBot): se trocar, trocar nos três.
+- A tela **Funil do Planner** lia um formato antigo e aparecia vazia ("NaN contas"). Agora lê a versão 2 do `/admin/funil`: só totais,
+  com etapas, canal, origem, situação das contas e dias de cadastro. O Planner não manda lista de contas (sem dado pessoal), então ela saiu da tela.
+
 ## Onde paramos — operação, prospecção e campanhas (30/11/2026, 19h30)
 - **Hub → Campanhas:** mostra **todas as 34 campanhas** da conta Meta (inclusive sem gasto), com coluna **Situação**
   (Veiculando / Ativa sem veicular / Pausada / Concluída) e filtros (busca, situação, com ou sem gasto). Dados: tabela
