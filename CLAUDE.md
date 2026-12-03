@@ -36,6 +36,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Operação com o visual da Coruja (03/12/2026)
+- `hub/operacao/` usa o visual da antiga Coruja Labs a pedido do Solano: fundo preto, cartões grafite, verde `#22C55E`, coruja no menu
+  lateral. O nome continua Candeia Tec. Só esta página mudou; o resto do Hub segue com o visual anterior.
+- Uma tela por vez pelo menu (`#hoje`, `#agenda`, `#videos`, `#pastas`, `#perfis`, `#metricas`, `#campanhas`, `#fontes`); os links do Hub
+  continuam valendo. Sem login, as áreas sem dados ficam escondidas (classe `sem-dados` no body).
+
 ## Onde paramos — Funil do Planner no Hub (03/12/2026)
 - `PLANNER_FUNIL_CHAVE` certa nos três lugares (Render do Planner, Secrets do Supabase e cofre do OpenBot): se trocar, trocar nos três.
 - A tela **Funil do Planner** lia um formato antigo e aparecia vazia ("NaN contas"). Agora lê a versão 2 do `/admin/funil`: só totais,

@@ -325,6 +325,7 @@ function applyReading(reading, source) {
     if (data) render();
     throw error;
   }
+  document.body.classList.remove("sem-dados");
   const unavailable = data.unavailable.length ? ` · Fontes indisponíveis: ${data.unavailable.join(", ")}` : "";
   const brasiliaDate = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/Sao_Paulo"}).format(new Date());
   const stale = data.generated.slice(0, 10) < brasiliaDate ? " · Coleta de outro dia. A agenda pode ter mudado" : "";
@@ -359,6 +360,20 @@ byId("importar").addEventListener("change", async event => {
     event.target.value = "";
   }
 });
+
+// Uma tela por vez, escolhida pelo menu (#agenda, #videos…). Os links do Hub usam os mesmos endereços.
+function showView() {
+  const sections = [...document.querySelectorAll("main > section")];
+  const current = sections.find(section => `#${section.id}` === location.hash) ?? byId("hoje");
+  for (const section of sections) section.hidden = section !== current;
+  for (const link of document.querySelectorAll(".top nav a")) {
+    if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showView);
+showView();
 
 // Pastas no PC: no Hub online mostra o caminho para copiar; na prévia local abre a pasta no Explorador.
 async function renderPastas() {
