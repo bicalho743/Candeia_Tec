@@ -2448,6 +2448,7 @@ const TOOL_META = {
   'meta business': {desc:'Gestão de anúncios e pixel do Facebook/Instagram.'},
   'google groups': {desc:'Grupo usado para testes no Google Play.'},
   'loja amazon': {desc:'Loja de produtos na Amazon.'},
+  'mercado livre afiliados': {cat:'Monetização', desc:'Links de afiliado e comissões do Mercado Livre.'},
   'kiwify': {desc:'Venda de produtos digitais (ebooks, cursos).'},
   'google sheets': {desc:'Planilha usada para captura de dados.'},
   'airtable': {desc:'Banco de dados/planilha para automações.'},
@@ -3474,6 +3475,7 @@ async function fsLoad(uid){
       if(saved.accounts)   D.accounts   = saved.accounts;
       if(saved.identities) D.identities = saved.identities;
       if(saved.portfolio)  D.portfolio  = saved.portfolio; else needsSave = true;
+      D.seeds = saved.seeds || [];
       if(Array.isArray(saved.costs)){
         D.costs = saved.costs.map(c=>({...c, date: c.date||''}));
       } else {
@@ -3492,6 +3494,7 @@ async function fsLoad(uid){
     const rdoc = await db.collection('receita').doc(uid).get();
     if(rdoc.exists) receitaData = rdoc.data();
     migrateOldEmail(uid);
+    seedTools();
   }catch(e){console.warn('fsLoad error',e);}
 }
 
@@ -3502,7 +3505,7 @@ function fsSave(uid){
     try{
       await db.collection('hubs').doc(uid).set({
         projects:D.projects,tools:D.tools,profiles:D.profiles||[],costs:D.costs,
-        ideias:D.ideias,logs:D.logs,monthly:D.monthly||[],accounts:D.accounts||[],identities:D.identities||[],portfolio:D.portfolio||null,updatedAt:new Date().toISOString()
+        ideias:D.ideias,logs:D.logs,monthly:D.monthly||[],accounts:D.accounts||[],identities:D.identities||[],portfolio:D.portfolio||null,seeds:D.seeds||[],updatedAt:new Date().toISOString()
       });
       const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
       const sts=document.getElementById('sts');
@@ -3531,6 +3534,22 @@ function migrateOldEmail(uid){
   if(has(emailRows)){emailRows=fix(emailRows);db.collection('emails').doc(uid).set({rows:emailRows}).catch(e=>console.warn(e));}
   if(has(CTX)){CTX=fix(CTX);db.collection('ctx').doc(uid).set({ctx:CTX}).catch(e=>console.warn(e));}
   try{localStorage.setItem(SK,JSON.stringify(D));localStorage.setItem(EK,JSON.stringify(emailRows));localStorage.setItem(CTX_KEY,CTX);}catch(e){}
+}
+
+// Ferramentas novas para quem já tem dados salvos. Cada uma entra uma única vez (D.seeds guarda quais já entraram):
+// se for apagada ou editada na tela, não volta.
+const TOOL_SEEDS=[
+  {id:'ml-afiliados',name:'Mercado Livre Afiliados',cat:'Monetização',email:'',url:'www.mercadolivre.com.br/afiliados',notes:'Painel de afiliado: gerar links e ver comissões. Entrar com a conta do Mercado Livre.'},
+];
+function seedTools(){
+  const done=D.seeds||[];
+  const novas=TOOL_SEEDS.filter(t=>!done.includes(t.id));
+  if(!novas.length) return;
+  const tools=D.tools||[];
+  D.tools=tools.concat(novas.filter(t=>!tools.some(x=>(x.name||'').toLowerCase()===t.name.toLowerCase())).map(t=>({...t})));
+  D.seeds=done.concat(novas.map(t=>t.id));
+  needsSave=true;
+  try{localStorage.setItem(SK,JSON.stringify(D));}catch(e){}
 }
 
 let _popupInFlight = false;

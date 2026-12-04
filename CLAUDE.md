@@ -36,6 +36,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Mercado Livre Afiliados no Hub (04/12/2026)
+- Hub → Ferramentas tem **Mercado Livre Afiliados** (Monetização), com atalho para o painel. Entra sozinho, uma única vez, no próximo login.
+- Ferramenta nova para quem já tem dados salvos: acrescentar em `TOOL_SEEDS` (`hub/index.html`); mudar só o padrão `tools` não aparece.
+- **Depende do Solano:** preencher o e-mail da conta na tela do Hub (não no código, o repositório é público). Vitrine pública com links
+  de afiliado no site não foi pedida.
+
 ## Onde paramos — Operação com a marca Candeia Tec (03/12/2026)
 - `hub/operacao/` usa a marca **Candeia Tec** (vela, creme `#FAF7F2`, âmbar `#C97D12`, Plus Jakarta Sans), as mesmas cores de
   `assets/theme-light.css` e `theme.css`, e segue o tema claro/escuro escolhido no Hub. **Não usar a identidade da antiga Coruja Labs.**
