@@ -36,9 +36,9 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
-## Onde paramos — Operação com o visual da Coruja (03/12/2026)
-- `hub/operacao/` usa o visual da antiga Coruja Labs a pedido do Solano: fundo preto, cartões grafite, verde `#22C55E`, coruja no menu
-  lateral. O nome continua Candeia Tec. Só esta página mudou; o resto do Hub segue com o visual anterior.
+## Onde paramos — Operação com a marca Candeia Tec (03/12/2026)
+- `hub/operacao/` usa a marca **Candeia Tec** (vela, creme `#FAF7F2`, âmbar `#C97D12`, Plus Jakarta Sans), as mesmas cores de
+  `assets/theme-light.css` e `theme.css`, e segue o tema claro/escuro escolhido no Hub. **Não usar a identidade da antiga Coruja Labs.**
 - Uma tela por vez pelo menu (`#hoje`, `#agenda`, `#videos`, `#pastas`, `#perfis`, `#metricas`, `#campanhas`, `#fontes`); os links do Hub
   continuam valendo. Sem login, as áreas sem dados ficam escondidas (classe `sem-dados` no body).
 
