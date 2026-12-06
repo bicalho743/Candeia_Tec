@@ -140,6 +140,9 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .fn-n{font-weight:700}
 .fn-comp .fn-row{grid-template-columns:minmax(100px,150px) 1fr 44px 60px 70px;font-size:12.5px;padding:5px 0}
 .fn-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.at-card{padding:18px 20px}.at-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.at-nome{font-size:18px;font-weight:700}.at-marca{font-size:13px;color:var(--tx3)}
+.at-st{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg2,var(--blue-bg));color:var(--tx2,var(--blue-tx));white-space:nowrap}.at-st.ok{background:var(--green-bg);color:var(--green-tx)}.at-st.warn{background:var(--amber-bg);color:var(--amber-tx)}.at-st.off{background:var(--red-bg);color:var(--red-tx)}
+.at-num{font-size:13px;margin:10px 0 0;color:var(--tx2,inherit)}.at-lista{margin:12px 0;padding-left:18px;font-size:14px;line-height:1.6}.at-acoes{display:flex;gap:8px;flex-wrap:wrap}
 .fn-grp{padding:6px 0 10px;border-bottom:1px dashed var(--border)}
 .fn-grp:last-child{border-bottom:none}
 .fn-grp-t{font-weight:700;font-size:14px;padding:4px 0}
@@ -793,6 +796,10 @@ window.db   = firebase.firestore();
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>
       <span>Campanhas</span>
     </div>
+    <div class="ni" onclick="go('atendimento')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1121 11.5z"/></svg>
+      <span>Atendimento</span>
+    </div>
     <details class="hub-nav-group"><summary class="ni" title="Financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H7"/></svg><span>Financeiro</span></summary><div class="hub-nav-sub">
       <div class="ni" onclick="go('financeiro')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -937,6 +944,48 @@ window.db   = firebase.firestore();
   <p class="ld-sect">Últimos eventos</p>
   <div class="ld-card"><div id="ld-eventos" class="ld-ev"></div></div>
   <p class="ld-foot" id="ld-foot"></p>
+</div>
+
+<!-- ATENDIMENTO (assistentes de WhatsApp) -->
+<div class="page" id="page-atendimento">
+  <div class="ph">
+    <div><div class="pt">Atendimento</div><div class="ps">As assistentes virtuais de WhatsApp: Clara (Planner) e Lívia (Tâmara)</div></div>
+    <div class="pa ld-pa"><button class="btn btn-p btn-sm" onclick="loadAtendimento()">Atualizar</button></div>
+  </div>
+  <div class="ld-msg info">Área exclusiva. As duas assistentes rodam no PC do Solano: o status e os botões só funcionam abertos nesse computador. Nenhuma conversa ou número de cliente fica aqui.</div>
+  <div class="fn-2col">
+    <div class="ld-card at-card">
+      <div class="at-top"><div><div class="at-nome">Lívia</div><div class="at-marca">Tâmara Cavalcante · Personal Organizer</div></div><span class="at-st" id="at-livia-st">verificando…</span></div>
+      <div class="at-num" id="at-livia-num"></div>
+      <ul class="at-lista">
+        <li>WhatsApp da campanha do Google Ads: (31) 99204-1112</li>
+        <li>Modo rascunho: ela escreve, você aprova e envia</li>
+        <li>Só responde contatos novos; nunca grupos; se a Tâmara digitar, ela se cala</li>
+        <li>Orçamento por encontro online ou vídeos; visita presencial (R$ 150, descontada) só se perguntarem</li>
+      </ul>
+      <div class="at-acoes"><a class="btn btn-p btn-sm" href="http://127.0.0.1:4321" target="_blank" rel="noopener">Abrir painel da Lívia</a></div>
+      <p class="ld-foot">Bíblia: 08-TAMARA/livia-whatsapp/biblia-livia.md · Liga sozinha com o Windows. Para desligar: botão Desconectar no painel, ou no celular da Tâmara em Aparelhos conectados.</p>
+    </div>
+    <div class="ld-card at-card">
+      <div class="at-top"><div><div class="at-nome">Clara Organiza</div><div class="at-marca">Planner Organiza · dentro do Garimpo</div></div><span class="at-st" id="at-clara-st">verificando…</span></div>
+      <div class="at-num" id="at-clara-num"></div>
+      <ul class="at-lista">
+        <li>Atendimento e prospecção do Planner Organiza</li>
+        <li>Faz parte do Garimpo, que também roda a prospecção no Brasil</li>
+        <li>Diz que é assistente virtual e que ninguém vai ligar</li>
+        <li>Contatos e bíblia separados da Lívia</li>
+      </ul>
+      <div class="at-acoes"><a class="btn btn-p btn-sm" href="http://127.0.0.1:3000/atendimento" target="_blank" rel="noopener">Abrir atendimento</a><a class="btn btn-g btn-sm" href="http://127.0.0.1:3000" target="_blank" rel="noopener">Abrir Garimpo</a></div>
+      <p class="ld-foot">Configuração no próprio Garimpo (INFRA/garimpo). Para desligar: pausar o atendimento no painel do Garimpo.</p>
+    </div>
+  </div>
+  <p class="ld-sect">Regras das duas</p>
+  <div class="ld-card at-card"><ul class="at-lista">
+    <li>Sempre se apresentam como assistente virtual</li>
+    <li>Nunca falam preço nem confirmam horário sozinhas</li>
+    <li>Cada uma com seu número, sua bíblia e seus contatos; nada se mistura</li>
+    <li>O agente “Supervisor de Atendimento” do OpenBot só lê e resume; não envia nada</li>
+  </ul></div>
 </div>
 
 <!-- FUNIL DO PLANNER -->
@@ -1778,7 +1827,25 @@ function go(p){
   }
   if(p==='leads') loadLeads(false);
   if(p==='funil') loadFunil(false);
-  if(p==='campanhas') loadCampanhas(false);
+  if(p==='atendimento') loadAtendimento();
+}
+
+// Atendimento: status das assistentes que rodam no PC do Solano
+function atSt(id,txt,cls){const e=document.getElementById(id); if(!e) return; e.textContent=txt; e.className='at-st '+cls;}
+async function loadAtendimento(){
+  atSt('at-livia-st','verificando…',''); atSt('at-clara-st','verificando…','');
+  document.getElementById('at-livia-num').textContent='';
+  try{
+    const r=await fetch('http://127.0.0.1:4321/estado',{cache:'no-store'});
+    const d=await r.json();
+    const ok=d.estado==='conectado';
+    atSt('at-livia-st',ok?'conectada':(d.estado||'desconectada'),ok?'ok':'warn');
+    document.getElementById('at-livia-num').textContent=`Modo ${d.modo} · ${d.rascunhos} rascunho(s) esperando · ${d.cadastros} cadastro(s) · ${d.paradas} conversa(s) com a Tâmara · ${d.rascunhosHoje} resposta(s) hoje`;
+  }catch(e){ atSt('at-livia-st','fora do ar ou outro PC','off'); }
+  try{
+    await fetch('http://127.0.0.1:3000/',{mode:'no-cors',cache:'no-store'});
+    atSt('at-clara-st','Garimpo no ar','ok');
+  }catch(e){ atSt('at-clara-st','fora do ar ou outro PC','off'); }
 }
 
 // Tema claro / escuro
@@ -1804,6 +1871,7 @@ const PAGE_COLORS={
   prontos:['#22C55E','#14B8A6'], contas:['#E1306C','#8134AF'], ideias:['#F59E0B','#F97316'], ferramentas:['#0EA5E9','#64748B'],
   custos:['#EF4444','#F59E0B'], mensal:['#6366F1','#EC4899'], financeiro:['#14B8A6','#22C55E'],
   log:['#6366F1','#EC4899'], add:['#4F6EF7','#22C55E'],
+  atendimento:['#22C55E','#0EA5E9'],
 };
 function applyPageColors(){
   Object.entries(PAGE_COLORS).forEach(([k,[c1,c2]])=>{
