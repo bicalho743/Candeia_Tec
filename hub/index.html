@@ -3307,7 +3307,7 @@ function fnGrupo(lista){
 }
 const fnDia=iso=>iso?String(iso).split('-').reverse().join('/'):'';
 const fnHoras=m=>!m||m.valor==null?'—':m.valor<1?Math.round(m.valor*60)+' min':hubNum(m.valor)+' h';
-const FN_NOMES={app:'App',site:'Site',desconhecido:'Sem registro',stripe:'site',google:'Google Play',apple:'App Store',outra:'outra origem',sem_registro:'plano sem registro'};
+const FN_NOMES={app:'App',site:'Site',desconhecido:'Sem registro',stripe:'site',google:'Google Play',apple:'App Store',outra:'liberada à mão, sem pagamento',sem_registro:'plano sem registro'};
 async function loadFunil(force){
   const dias=document.getElementById('fn-dias').value;
   if(fnLoading) return;
@@ -3334,7 +3334,7 @@ function renderFunil(){
   const lista=o=>Object.entries(o||{}).filter(([,n])=>n).map(([k,n])=>`${n} ${safeText(FN_NOMES[k]||k)}`).join(', ');
   set('fn-sit','<div class="fn-sit">'+[
     [hubNum(p.em_teste),'em teste'],[hubNum(p.teste_terminado_sem_assinar),'teste terminado ou Plano Grátis, sem assinar'],
-    [hubNum(p.assinaram),'assinando hoje'+([lista(p.assinaram_por_origem),lista(p.assinaram_por_plano)].filter(Boolean).map(x=>' · '+x).join(''))],
+    [hubNum(p.assinaram),'assinando hoje'+([lista(p.assinaram_por_origem),lista(Object.fromEntries(Object.entries(p.assinaram_por_plano||{}).filter(([k])=>k!=='sem_registro')))].filter(Boolean).map(x=>' · '+x).join(''))],
     [hubNum(p.cancelaram),'cancelaram'],[hubNum(p.estornaram),'com estorno'],
     [`${hubNum(a.voltou_em_outro_dia_ate_7_dias)} de ${hubNum(a.contas_medidas_para_voltar)}`,'voltaram em outro dia, até 7 dias depois'],
     [fnHoras(m.ate_1a_precificacao),`até salvar a precificação: metade levou até isso (${hubNum(m.ate_1a_precificacao?.contas_com_dado)} contas)`],

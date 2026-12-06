@@ -36,6 +36,11 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Funil do Planner: "Assinando hoje" (06/12/2026)
+- "Outra origem" no Funil = plano Pro ligado à mão, sem pagamento (sem Stripe, Google ou Apple). A tela agora diz
+  "liberada à mão, sem pagamento". Em 06/12 a única conta assim era de teste da família; a RevenueCat tinha 0 assinaturas ativas.
+- Telefones de quem se cadastra no Planner ficam só no banco do Planner (Render, `perfis.telefone`); não chegam ao CRM nem ao Hub.
+
 ## Onde paramos — Mercado Livre Afiliados no Hub (04/12/2026)
 - Hub → Ferramentas tem **Mercado Livre Afiliados** (Monetização), com atalho para o painel. Entra sozinho, uma única vez, no próximo login.
 - Ferramenta nova para quem já tem dados salvos: acrescentar em `TOOL_SEEDS` (`hub/index.html`); mudar só o padrão `tools` não aparece.
