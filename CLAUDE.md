@@ -49,7 +49,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 ## Onde paramos — Funil do Planner: "Assinando hoje" (06/12/2026)
 - "Outra origem" no Funil = plano Pro ligado à mão, sem pagamento (sem Stripe, Google ou Apple). A tela agora diz
   "liberada à mão, sem pagamento". Em 06/12 a única conta assim era de teste da família; a RevenueCat tinha 0 assinaturas ativas.
-- Telefones de quem se cadastra no Planner ficam só no banco do Planner (Render, `perfis.telefone`); não chegam ao CRM nem ao Hub.
+- Telefones de quem se cadastra no Planner ficam só no banco do Planner (Render, `perfis.telefone`); desde 07/12 chegam ao CRM (ver acima).
 
 ## Onde paramos — Mercado Livre Afiliados no Hub (04/12/2026)
 - Hub → Ferramentas tem **Mercado Livre Afiliados** (Monetização), com atalho para o painel. Entra sozinho, uma única vez, no próximo login.
