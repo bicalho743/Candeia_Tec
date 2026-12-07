@@ -36,6 +36,16 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Cadastros dos apps no CRM e Resumo de vendas (07/12/2026)
+- **Cadastros → CRM:** função `crm-cadastros` (pg_cron a cada 15 min) traz quem cria conta nos apps para Hub → Leads, com nome,
+  e-mail, telefone, UTM e "aceitou WhatsApp". **Planner ligado:** 70 contas importadas (25 com telefone). Não dispara mensagem.
+- **Depende do Solano:** salvar nos Secrets do Supabase do CRM `ENXOVAL_SERVICE_ROLE_KEY` (projeto `rppwcoofmfsxcyfqpctl`) e
+  `STUDIO_SERVICE_ROLE_KEY` (`tfcuhpwgwogiwgoemeqc`). O conector daqui não acessa esses dois projetos. O Enxoval não pede telefone
+  (só nome e e-mail); o Studio usa o WhatsApp da página de agendamento.
+- **Hub → Campanhas** ganhou no topo o **Resumo de vendas e anúncios** (faturamento, gasto, ROAS, ROI, ticket, custo por venda e por
+  cadastro, checkout → compra, reembolsos, retorno de cada anúncio, ritmo por dia, por origem). Dados: `vendas_resumo` via `hub-campanhas` v13.
+  Os cadastros do Planner com UTM agora também contam como leads das campanhas.
+
 ## Onde paramos — Funil do Planner: "Assinando hoje" (06/12/2026)
 - "Outra origem" no Funil = plano Pro ligado à mão, sem pagamento (sem Stripe, Google ou Apple). A tela agora diz
   "liberada à mão, sem pagamento". Em 06/12 a única conta assim era de teste da família; a RevenueCat tinha 0 assinaturas ativas.

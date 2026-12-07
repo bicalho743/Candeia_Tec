@@ -29,6 +29,7 @@ assinatura_ativa, assinatura_renovada, assinatura_cancelada, comentario_instagra
 | `upsert_contato(...)` | Cria ou atualiza o contato; junta telefone e e-mail que estavam separados |
 | `mesclar_contatos(p_manter, p_remover)` | Junta dois contatos com todo o histórico |
 | `normalizar_telefone(p)` | Deixa só dígitos com 55 |
+| `vendas_resumo(p_dias)` | Totais e ritmo por dia de vendas, cadastros, leads, gasto e reembolsos; cadastros por app; por origem (Resumo em Hub → Campanhas) |
 | `campanhas_resumo(p_dias)` | Gasto × leads × checkouts × vendas × receita por campanha e variante (tela Campanhas) |
 | gatilhos `tg_evento_aplicar`, `tg_atualizado_em` | Mudam a etapa do contato a cada evento; compra, reembolso ou chargeback cancelam lembretes pendentes |
 

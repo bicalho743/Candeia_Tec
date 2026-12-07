@@ -159,6 +159,23 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .cp-sit{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;background:var(--bg2);color:var(--tx2)}
 .cp-sit.on{background:#DCFCE7;color:#166534}
 .cp-sit.warn{background:#FEF3C7;color:#92400E}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.rs-grid .sc{padding:14px 16px}.rs-grid .sv{font-size:24px}
+.rs-big .sv{font-size:34px}.rs-big{grid-column:span 2}
+.rs-pos{color:#15803D}.rs-neg{color:var(--red-tx)}
+.rs-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+@media(max-width:900px){.rs-2col{grid-template-columns:1fr}.rs-big{grid-column:span 1}}
+.rs-bars{padding:12px 16px}
+.rs-row{display:grid;grid-template-columns:minmax(90px,160px) 1fr 70px;gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.rs-row .fn-fill.ok{background:#22C55E}.rs-row .fn-fill.meio{background:#F59E0B}.rs-row .fn-fill.ruim{background:var(--red)}
+.rs-dias{display:flex;align-items:flex-end;gap:3px;height:150px;padding:14px 16px 4px}
+.rs-dia{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative;min-width:4px}
+.rs-dia .g{background:var(--bg3);border-radius:3px 3px 0 0}
+.rs-dia .c{position:absolute;left:25%;right:25%;bottom:0;background:var(--acc);border-radius:2px;opacity:.85}
+.rs-dia .v{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:#22C55E}
+.rs-eixo{display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);padding:0 16px 10px}
+.rs-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx2);padding:10px 16px 0}
+.rs-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .cp-sit-sub{font-size:11px;color:var(--tx3);margin-top:3px;white-space:nowrap}
 .ld-foot code{font-family:var(--mono);font-size:11px;background:var(--bg3);padding:2px 6px;border-radius:5px;word-break:break-all}
 @media(max-width:900px){.fn-2col{grid-template-columns:1fr}.fn-head,.fn-row{grid-template-columns:minmax(90px,1fr) 1fr 44px 56px 64px;gap:8px}.fn-head span:nth-child(2){visibility:hidden}}
@@ -1016,12 +1033,14 @@ window.db   = firebase.firestore();
 <!-- CAMPANHAS -->
 <div class="page" id="page-campanhas">
   <div class="ph">
-    <div><div class="pt">Campanhas</div><div class="ps">Gasto, leads e vendas por campanha e por variante (teste A/B)</div></div>
+    <div><div class="pt">Campanhas</div><div class="ps">Resumo de vendas e anúncios, e o resultado de cada campanha e variante (teste A/B)</div></div>
     <div class="pa ld-pa">
       <select id="cp-dias" class="ld-in" onchange="loadCampanhas(false)"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option><option value="90">90 dias</option></select>
       <button class="btn btn-p btn-sm" onclick="loadCampanhas(true)">Atualizar</button>
     </div>
   </div>
+  <div id="cp-resumo"></div>
+  <p class="ld-sect">Por campanha</p>
   <div class="stats" id="cp-stats"></div>
   <div class="cp-filtros">
     <input id="cp-busca" class="ld-in" type="search" placeholder="Buscar campanha" oninput="renderCampanhas()" aria-label="Buscar campanha">
@@ -3463,9 +3482,54 @@ function cpFiltra(grupos){
   const sit=document.getElementById('cp-sit')?.value||'', gas=document.getElementById('cp-gasto')?.value||'';
   return grupos.filter(g=>(!q||g.campanha.toLowerCase().includes(q))&&(!sit||g.veiculacao===sit)&&(!gas||(gas==='com'?g.gasto>0:!(g.gasto>0))));
 }
+// Resumo de vendas e anúncios (função vendas_resumo do CRM): todas as vendas e cadastros, com ou sem etiqueta.
+const RS_APPS={planner:'Planner',enxoval:'Enxoval',studio:'Studio'};
+function rsNum(v,c){return v==null||!isFinite(v)?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:c??1});}
+function renderResumo(d){
+  const box=document.getElementById('cp-resumo');if(!box)return;
+  const R=d&&d.resumo;
+  if(!R||!R.totais){box.innerHTML=d?'<div class="ld-msg">O resumo de vendas ainda não está disponível.</div>':'';return;}
+  const t=R.totais, gasto=+t.gasto||0, rec=+t.receita||0, liq=rec-(+t.valor_reembolsado||0), vendas=+t.compras||0, cad=+t.cadastros||0;
+  const roas=gasto?rec/gasto:null, roi=gasto?(liq-gasto)/gasto*100:null;
+  const apps=Object.entries(R.cadastros_por_app||{}).map(([k,n])=>`${n} ${RS_APPS[k]||k}`).join(' · ');
+  const card=(c,l,v,s,extra)=>`<div class="sc ${c}${extra||''}"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${safeText(s||'')}</div></div>`;
+  const roiTxt=roi==null?'—':`<span class="${roi>=0?'rs-pos':'rs-neg'}">${roi>=0?'+':''}${rsNum(roi,0)}%</span>`;
+  let h='<div class="rs-grid">'+[
+    card('c2','Faturamento',ldBRL(rec),`${rsNum(vendas,0)} venda${vendas===1?'':'s'} · líquido de reembolsos ${ldBRL(liq)}`,' rs-big'),
+    card('c4','Gasto em anúncios',ldBRL(gasto),`${rsNum(t.cliques,0)} cliques`),
+    card('c3','Retorno (ROAS)',roas==null?'—':rsNum(roas,2)+'x','vendido ÷ gasto'),
+    card('c1','Lucro sobre o anúncio (ROI)',roiTxt,'(líquido − gasto) ÷ gasto'),
+    card('c2','Ticket médio',vendas?ldBRL(rec/vendas):'—','por venda'),
+    card('c4','Custo por venda',vendas&&gasto?ldBRL(gasto/vendas):'—','gasto ÷ vendas'),
+    card('c1','Cadastros nos apps',rsNum(cad,0),apps||'contas novas'),
+    card('c3','Custo por cadastro',cad&&gasto?ldBRL(gasto/cad):'—','gasto ÷ cadastros'),
+    card('c2','Checkout → compra',t.checkouts?rsNum(vendas/t.checkouts*100)+'%':'—',`${rsNum(t.checkouts,0)} abriram o pagamento`),
+    card('c4','Reembolsos',rsNum(t.reembolsos,0),ldBRL(t.valor_reembolsado)),
+  ].join('')+'</div>';
+  // Ranking dos anúncios (variantes) com gasto: retorno de cada um
+  const vars=((d.linhas)||[]).filter(l=>+l.gasto>0).map(l=>({n:(l.variante||l.campanha||'(sem nome)'),camp:l.campanha,g:+l.gasto,r:+l.receita||0,leads:+l.leads||0}))
+    .sort((a,b)=>(b.r/b.g)-(a.r/a.g)||a.g/(a.leads||1e-9)-b.g/(b.leads||1e-9)).slice(0,15);
+  const maxR=Math.max(2,...vars.map(v=>v.r/v.g));
+  const ranking=vars.length?vars.map(v=>{const x=v.r/v.g, cls=x>=2?'ok':x>=1?'meio':'ruim';
+    return `<div class="rs-row" title="${safeText(v.camp||'')} · gasto ${ldBRL(v.g)} · ${v.leads} leads"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${safeText(v.n)}</div><div class="fn-track"><div class="fn-fill ${cls}" style="width:${Math.max(2,x/maxR*100)}%"></div></div><div class="ld-num">${rsNum(x,1)}x${v.leads?`<div class="ld-sub">${ldBRL(v.g/v.leads)}/lead</div>`:''}</div></div>`;}).join('')
+    :'<div class="ld-vazio">Nenhum anúncio com gasto no período.</div>';
+  // Ritmo por dia
+  const D=R.dias||[], mg=Math.max(1,...D.map(x=>+x.gasto||0)), mc=Math.max(1,...D.map(x=>+x.cadastros+ +x.leads||0));
+  const dd=s=>s?String(s).slice(8,10)+'/'+String(s).slice(5,7):'';
+  const ritmo=`<div class="rs-leg"><span><i style="background:var(--bg3)"></i>Gasto</span><span><i style="background:var(--acc)"></i>Cadastros + leads</span><span><i style="background:#22C55E"></i>Dia com venda</span></div>
+    <div class="rs-dias">${D.map(x=>{const cl=(+x.cadastros)+(+x.leads);return `<div class="rs-dia" title="${dd(x.dia)} · gasto ${ldBRL(x.gasto)} · ${x.cadastros} cadastros · ${x.leads} leads · ${x.compras} vendas · ${ldBRL(x.receita)}"><div class="g" style="height:${(+x.gasto||0)/mg*100}%"></div><div class="c" style="height:${cl/mc*100}%"></div>${+x.compras?'<div class="v" style="bottom:calc(100% + 2px)"></div>':''}</div>`;}).join('')}</div>
+    <div class="rs-eixo"><span>${dd(D[0]?.dia)}</span><span>${dd(D[Math.floor(D.length/2)]?.dia)}</span><span>${dd(D[D.length-1]?.dia)}</span></div>`;
+  const orig=(R.por_origem||[]).filter(o=>o.cadastros||o.leads||o.compras);
+  const origem=orig.length?`<div class="ld-wrap"><table class="ld-table"><thead><tr><th>Origem</th><th class="ld-num">Cadastros</th><th class="ld-num">Leads</th><th class="ld-num">Vendas</th><th class="ld-num">Vendido</th></tr></thead><tbody>${orig.map(o=>`<tr><td>${safeText(o.origem)}</td><td class="ld-num">${hubNum(o.cadastros)}</td><td class="ld-num">${hubNum(o.leads)}</td><td class="ld-num">${hubNum(o.compras)}</td><td class="ld-num">${ldBRL(o.receita)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="ld-vazio">Sem cadastros nem vendas no período.</div>';
+  h+=`<div class="rs-2col"><div><p class="ld-sect">Anúncios: retorno de cada um</p><div class="ld-card rs-bars">${ranking}</div></div>
+    <div><p class="ld-sect">Ritmo por dia</p><div class="ld-card">${ritmo}</div></div></div>
+    <p class="ld-sect">Por origem (etiqueta utm_source)</p><div class="ld-card">${origem}</div>`;
+  box.innerHTML=h;
+}
 function renderCampanhas(){
   const d=CP[document.getElementById('cp-dias').value];
   const body=document.getElementById('cp-body');if(!body)return;
+  renderResumo(d);
   const linhas=(d&&d.linhas)||[], todos=cpAgrupa(linhas), grupos=cpFiltra(todos);
   const tot=grupos.reduce((a,g)=>{['gasto','leads','compras','receita'].forEach(f=>a[f]+=g[f]);return a;},{gasto:0,leads:0,compras:0,receita:0});
   document.getElementById('cp-stats').innerHTML=[

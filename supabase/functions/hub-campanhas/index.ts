@@ -2,6 +2,7 @@
 // Junta o gasto (tabela gastos_campanha, vinda do Meta Ads) com os eventos do CRM que
 // chegaram com utm_campaign / utm_content e com a lista de todas as campanhas da conta
 // (tabela campanhas_meta), inclusive as sem gasto (função campanhas_todas).
+// "resumo": totais e ritmo por dia de todas as vendas, cadastros e gasto (função vendas_resumo).
 // Deploy com verify_jwt = false: o login é conferido em auth.ts (token do Firebase).
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -23,12 +24,14 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
-  const [linhas, ultimo, leitura, lista] = await Promise.all([
+  const [linhas, ultimo, leitura, lista, resumo] = await Promise.all([
     sb.rpc("campanhas_todas", { p_dias: dias }),
     sb.from("gastos_campanha").select("dia,atualizado_em").order("dia", { ascending: false }).limit(1).maybeSingle(),
     sb.from("gastos_campanha").select("atualizado_em").order("atualizado_em", { ascending: false }).limit(1).maybeSingle(),
     sb.from("campanhas_meta").select("atualizado_em").order("atualizado_em", { ascending: false }).limit(1).maybeSingle(),
+    sb.rpc("vendas_resumo", { p_dias: dias }),
   ]);
+  if (resumo.error) console.error("hub-campanhas resumo", resumo.error);
   if (linhas.error) {
     console.error("hub-campanhas", linhas.error);
     return json({ erro: "falha ao ler o CRM" }, 500, origin);
@@ -40,5 +43,6 @@ Deno.serve(async (req) => {
     lido_em: leitura.data?.atualizado_em || null,
     lista_em: lista.data?.atualizado_em || null,
     linhas: linhas.data,
+    resumo: resumo.data || null,
   }, 200, origin);
 });
