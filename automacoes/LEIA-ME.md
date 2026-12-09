@@ -88,7 +88,7 @@ Só trabalha com o PC ligado. Configuração em `%APPDATA%\OpenBot` (não versio
 
 | Agente | Id | Papel |
 |---|---|---|
-| Diretor Geral - BOSS | `agent-60493246-9ee5-48c2-a050-575506d6ff4e` | Coordena os demais |
+| Diretor Geral - BOSS | `agent-60493246-9ee5-48c2-a050-575506d6ff4e` | Coordena os demais. Desde 09/12 lê o Candeia_Tec (só leitura) e propõe mudanças em `Shared\direcao-geral\propostas-candeia-tec\` |
 | Gestor de Anúncios | `agent-6fe2fa88-aee6-4a83-a502-a9530986722b` | Cria campanhas no Meta (único com o MCP do Executor ligado) |
 | Diretor Analista | `agent-c32e7166-f125-4fcb-a1e3-f03418bf44e6` | Números, abas Campanhas/Métricas/Metas da planilha |
 | Rastreamento | `agent-997b428f-a765-4f52-8094-5d4844ec36c9` | Webhooks Kiwify/Stripe/ManyChat |

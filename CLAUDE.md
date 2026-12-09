@@ -36,6 +36,14 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Diretor BOSS do OpenBot propõe mudanças (09/12/2026)
+- O **Diretor Geral - BOSS** (OpenBot, `agent-60493246…`) agora **lê** este repositório: só esta pasta, sem editar. Ficam
+  bloqueados `Chaves Privadas`, `.git`, `.env` e arquivos de chave. A regra está nas instruções dele (`AGENTS.md`, seção
+  "Propor mudanças no Candeia Tec").
+- Ele escreve propostas em `C:\Users\solan\OpenBot\Shared\direcao-geral\propostas-candeia-tec\` (modelo em `MODELO.md`).
+  **Ao abrir a sessão 00, olhar essa pasta:** listar ao Solano as que estão "aguardando CEO", só executar depois do sim dele e
+  preencher o registro no fim do arquivo. Cópia das configurações antigas do BOSS: `Shared\direcao-geral\backup-leitura-candeia-2026-12-09\`.
+
 ## Onde paramos — Cadastros dos apps no CRM e Resumo de vendas (07/12/2026)
 - **Cadastros → CRM:** função `crm-cadastros` (pg_cron a cada 15 min) traz quem cria conta nos apps para Hub → Leads, com nome,
   e-mail, telefone, UTM e "aceitou WhatsApp". **Planner ligado:** 70 contas importadas (25 com telefone). Não dispara mensagem.
