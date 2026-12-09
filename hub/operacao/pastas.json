@@ -9,6 +9,8 @@
         {"id": "stories-planner-tamara", "nome": "Stories Planner e Tâmara (série Dia 5 a 15)", "absoluto": "C:\\PROJETOS DIGITAIS\\02-PLANNER\\planner-app\\marketing\\video\\anuncios\\out",
          "nota": "Produzidos, ainda NÃO agendados no formato novo: o envio depende da sua aprovação. Story-DiaNN-N = Planner Organiza (Dias 5 e 6 já saíram na versão antiga) · Tamara-DiaNN-N = Tâmara, com @tamaraorganiza no final (Dias 8 e 9 já saíram na versão antiga). PrecoCerto, AdeusCaderno e NuncaEsqueca são anúncios, fora da série. Roteiro e cenas: src/stories.ts.",
          "contar": [{"rotulo": "Planner", "padrao": "Story-Dia*.mp4"}, {"rotulo": "Tâmara", "padrao": "Tamara-Dia*.mp4"}]},
+        {"id": "tamara-videos", "nome": "Tâmara · vídeos prontos (Shorts do YouTube)", "caminho": "estudio-animado\\projetos\\tamara\\videos-prontos",
+         "nota": "Slideshows verticais feitos dos carrosséis do Instagram, já agendados no YouTube (o TikTok recebe as fotos). A data no nome é a da publicação."},
         {"id": "clara-out", "nome": "Clara Organiza · vídeos finais", "caminho": "candeia-tec\\clara-organiza\\out"},
         {"id": "studio-videos", "nome": "Meu Studio em Dia · vídeos prontos", "caminho": "estudio-animado\\projetos\\meu-studio-em-dia\\videos-prontos"},
         {"id": "multiplica-videos", "nome": "MultiplicaMente · vídeos prontos", "caminho": "estudio-animado\\projetos\\multiplicamente\\videos-prontos"},
