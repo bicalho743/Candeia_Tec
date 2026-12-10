@@ -1,12 +1,27 @@
 "use strict";
 
+// As telas da Operação agora abrem dentro do Hub (hub/#agenda, hub/#planilha…). Endereço antigo: leva para o novo.
+const HUB_DA_OPERACAO = {hoje: "operacao", agenda: "agenda", videos: "videos", metricas: "metricas", perfis: "conexoes",
+  campanhas: "gasto-meta", pastas: "pastas", fontes: "planilha"};
+const embutido = document.documentElement.classList.contains("embutido");
+if (!embutido && !["127.0.0.1", "localhost"].includes(location.hostname)) {
+  location.replace(`../#${HUB_DA_OPERACAO[location.hash.slice(1)] || "operacao"}`);
+}
+
 const byId = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat("pt-BR");
 const reais = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL"});
 const teamSheet = "https://docs.google.com/spreadsheets/d/1qfFkpP9ACuzrqQV232LqdaUsPi6kgR15tx0Gjqqcx8Y/edit";
 const tabs = {
   "Calendário editorial": 587194263, Publicações: 587194264, Campanhas: 1506200755,
-  Métricas: 1800137104, Financeiro: 350922962,
+  Métricas: 1800137104, Financeiro: 350922962, Aprendizados: 82629023, Atendimento: 43179791,
+};
+// Prazo de cada aba (dias sem linha nova): até "verde" fica verde, até "amarelo" amarelo, depois vermelho.
+const prazos = {
+  Campanhas: {tipo: "diária", verde: 1, amarelo: 3}, Métricas: {tipo: "diária", verde: 1, amarelo: 3},
+  Publicações: {tipo: "diária", verde: 1, amarelo: 3}, Atendimento: {tipo: "diária", verde: 1, amarelo: 3},
+  Financeiro: {tipo: "semanal", verde: 5, amarelo: 8}, Aprendizados: {tipo: "semanal", verde: 5, amarelo: 8},
+  "Calendário editorial": {tipo: "semanal", verde: 5, amarelo: 8},
 };
 const plan = ["organizacaoquevende", "comecarcomoorganizer", "meustudioemdia", "@vidaemmetodo01",
   "organizerquelucra", "plannerorganiza", "freimiguellucero", "tamaracavalcante"];
@@ -303,6 +318,65 @@ function render() {
   renderAgenda();
   renderVideos();
   renderMetrics();
+  renderPlanilha();
+}
+
+// Saúde da Planilha do time: última data de cada aba (leitura do PC pelo OpenBot) e espaço do Google
+function renderPlanilha() {
+  const leitura = data?.planilha;
+  const hoje = new Intl.DateTimeFormat("sv-SE", {timeZone: "America/Sao_Paulo"}).format(new Date());
+  const dias = iso => Math.round((Date.parse(hoje) - Date.parse(iso)) / 864e5);
+  const lidaHa = leitura?.generated ? (Date.now() - Date.parse(leitura.generated)) / 36e5 : Infinity;
+  const antiga = lidaHa > 24;
+  byId("planilha-lida").textContent = !leitura
+    ? "Ainda sem leitura da planilha. A rotina do PC (OpenBot) envia a data de cada aba."
+    : `Última leitura: ${dateLabel(leitura.generated)}${antiga ? " · leitura com mais de 1 dia, por isso tudo aparece em cinza" : ""}.`;
+
+  const cota = leitura?.cota;
+  const caixa = byId("planilha-cota");
+  if (cota && typeof cota.usadoGB === "number") {
+    const limite = typeof cota.limiteGB === "number" && cota.limiteGB > 0 ? cota.limiteGB : null;
+    const uso = limite ? cota.usadoGB / limite : null;
+    const fmt = v => `${number.format(Math.round(v * 10) / 10)} GB`;
+    caixa.className = `cota${uso != null && uso >= 0.98 ? " alerta" : uso != null && uso >= 0.9 ? " atencao" : ""}`;
+    caixa.textContent = uso != null && uso >= 0.98
+      ? `Google sem espaço: ${fmt(cota.usadoGB)} de ${fmt(limite)}. A planilha não aceita gravação até liberar espaço ou renovar o plano.`
+      : `Espaço no Google: ${fmt(cota.usadoGB)}${limite ? ` de ${fmt(limite)} (${Math.round(uso * 100)}%)` : ""}.`;
+  } else {
+    caixa.className = "cota";
+    caixa.textContent = "Espaço no Google: sem leitura.";
+  }
+  byId("planilha-erro")?.remove();
+  if (leitura?.erro && !antiga) {
+    const aviso = element("p", `Falha na última gravação ou leitura: ${leitura.erro}`, "cota alerta");
+    aviso.id = "planilha-erro";
+    caixa.after(aviso);
+  }
+
+  const lidas = new Map((leitura?.abas ?? []).map(aba => [aba.nome, aba]));
+  const linhas = Object.keys(prazos).map(nome => {
+    const aba = lidas.get(nome);
+    const prazo = prazos[nome];
+    let cor = "cinza", texto = "sem leitura", quando = "—";
+    if (aba && !antiga) {
+      if (aba.erro) { cor = "vermelho"; texto = "falha"; }
+      else if (aba.ultima) {
+        const n = dias(aba.ultima);
+        cor = n <= prazo.verde ? "verde" : n <= prazo.amarelo ? "amarelo" : "vermelho";
+        texto = n <= 0 ? "hoje" : n === 1 ? "há 1 dia" : `há ${n} dias`;
+      } else { cor = "vermelho"; texto = "aba vazia"; }
+    }
+    if (aba?.ultima) quando = dateLabel(aba.ultima);
+    const gid = aba?.gid ?? tabs[nome];
+    return [
+      gid != null ? externalLink(`${teamSheet}#gid=${gid}`, nome) : nome,
+      prazo.tipo,
+      quando,
+      element("span", texto, `sinal ${cor}`),
+      aba?.erro ?? "",
+    ];
+  });
+  table("planilha-saude", ["Aba", "Atualização", "Última linha", "Situação", "Observação"], linhas);
 }
 
 function applyReading(reading, source) {
@@ -374,6 +448,26 @@ function showView() {
 }
 window.addEventListener("hashchange", showView);
 showView();
+if (embutido) {
+  // Avisa o Hub quando a tela muda por um link daqui, para o endereço e o Voltar do Hub acompanharem.
+  window.addEventListener("hashchange", () => { try { parent.hubOpNav?.(location.hash); } catch {} });
+  // Links internos (#fontes…) trocam a tela sem passo extra no Voltar: quem registra o passo é o Hub.
+  document.addEventListener("click", event => {
+    const a = event.target.closest?.('a[href^="#"]');
+    if (!a || a.target || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    location.replace(a.getAttribute("href"));
+  });
+  // Links para o próprio Hub abrem na janela inteira, não dentro do quadro.
+  for (const a of document.querySelectorAll('a[href^="https://candeiatec.com.br/hub"], a[href^="../"]')) a.target = "_top";
+  // Atalho "/" do Hub (Buscar tela) também funciona aqui dentro
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName)) return;
+    try { if (parent.abrirBusca) { event.preventDefault(); parent.abrirBusca(); } } catch {}
+  });
+}
+renderPlanilha();
 
 // Pastas no PC: no Hub online mostra o caminho para copiar; na prévia local abre a pasta no Explorador.
 async function renderPastas() {

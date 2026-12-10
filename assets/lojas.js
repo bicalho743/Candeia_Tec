@@ -133,5 +133,5 @@ function ljCsv(){
 /* renderiza ao abrir a página */
 (function(){
   const orig = go;
-  go = function(p){ orig(p); if(p==='lojas') renderLojas(); };
+  go = function(p, opts){ orig(p, opts); if(p==='lojas') renderLojas(); };
 })();

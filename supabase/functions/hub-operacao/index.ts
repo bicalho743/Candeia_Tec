@@ -25,6 +25,30 @@ function validAgenda(value: unknown): value is AgendaPart {
     (data.historyHours === undefined || (Number.isInteger(data.historyHours) && (data.historyHours as number) <= 168));
 }
 
+// Saúde da Planilha do time: última data de cada aba e espaço do Google (rotina do PC, só leitura da planilha).
+type PlanilhaPart = { parte: "planilha"; generated: string; abas: unknown[]; cota?: unknown; erro?: string };
+
+function validPlanilha(value: unknown): value is PlanilhaPart {
+  if (typeof value !== "object" || value === null) return false;
+  const data = value as Record<string, unknown>;
+  if (data.parte !== "planilha" || typeof data.generated !== "string" || !Number.isFinite(Date.parse(data.generated))) return false;
+  if (!Array.isArray(data.abas) || data.abas.length > 40) return false;
+  const okAba = (a: unknown) => {
+    if (typeof a !== "object" || a === null) return false;
+    const x = a as Record<string, unknown>;
+    return typeof x.nome === "string" && x.nome.length <= 60 &&
+      (x.ultima == null || (typeof x.ultima === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.ultima))) &&
+      (x.gid == null || Number.isInteger(x.gid)) && (x.erro == null || (typeof x.erro === "string" && x.erro.length <= 200));
+  };
+  if (!data.abas.every(okAba)) return false;
+  if (data.cota != null) {
+    if (typeof data.cota !== "object") return false;
+    const c = data.cota as Record<string, unknown>;
+    if (typeof c.usadoGB !== "number" || (c.limiteGB != null && typeof c.limiteGB !== "number")) return false;
+  }
+  return data.erro == null || (typeof data.erro === "string" && data.erro.length <= 300);
+}
+
 async function hasWriterKey(req: Request): Promise<boolean> {
   const key = Deno.env.get("HUB_OPERACAO_WRITER_KEY");
   const provided = req.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
@@ -84,6 +108,14 @@ Deno.serve(async req => {
     });
     if (error) return json({ erro: "não foi possível gravar a agenda" }, 503, origin);
     return json({ gerado_em: reading.generated, atualizada: saved, parte: "agenda" }, 200, origin);
+  }
+  if (validPlanilha(reading)) {
+    const { abas, cota, erro } = reading;
+    const { data: saved, error } = await sb.rpc("hub_operacao_gravar_planilha", {
+      planilha: { abas, cota: cota ?? null, erro: erro ?? null }, gerado_em: reading.generated,
+    });
+    if (error) return json({ erro: "não foi possível gravar a planilha" }, 503, origin);
+    return json({ gerado_em: reading.generated, atualizada: saved, parte: "planilha" }, 200, origin);
   }
   if (!validReading(reading)) return json({ erro: "leitura inválida" }, 400, origin);
   const { data: saved, error } = await sb.rpc("hub_operacao_gravar", { leitura: reading, gerado_em: reading.generated });

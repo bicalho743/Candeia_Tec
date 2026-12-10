@@ -10,10 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>/* mesmo tema escolhido no Hub */try{document.documentElement.dataset.theme=localStorage.getItem('cl_theme')||'light'}catch{}</script>
-  <link rel="stylesheet" href="operacao.css?v=6">
+  <link rel="stylesheet" href="operacao.css?v=7">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" defer></script>
-  <script src="operacao.js?v=7" defer></script>
+  <script>/* dentro do Hub: esconde o menu próprio */if(/[?&]embutido=1/.test(location.search)||window.top!==window)document.documentElement.classList.add("embutido")</script>
+  <script src="operacao.js?v=9" defer></script>
 </head>
 <body class="sem-dados">
   <header class="top">
@@ -108,7 +109,14 @@
       <p>Gasto do último relatório disponível. Consulte o Gerenciador para ver o status atual, incluindo rascunhos.</p>
       <a href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=382745975868770" target="_blank" rel="noopener noreferrer">Abrir Gerenciador de Anúncios</a>
     </section>
-    <section id="fontes"><h2>Planilha do time</h2><div id="planilha-links" class="links"></div></section>
+    <section id="fontes">
+      <div class="heading"><div><h2>Planilha do time</h2><p id="planilha-lida">Saúde de cada aba: data da última linha preenchida.</p></div></div>
+      <div id="planilha-cota"></div>
+      <div id="planilha-saude"></div>
+      <p class="hint">Verde: em dia. Amarelo: atrasando. Vermelho: parada ou com falha de gravação. Cinza: sem leitura. Abas diárias: vermelho depois de 3 dias. Abas semanais: depois de 8 dias. O semáforo mostra a data, não confere se os números estão certos.</p>
+      <h3>Abrir outras abas</h3>
+      <div id="planilha-links" class="links"></div>
+    </section>
   </main>
 </body>
 </html>

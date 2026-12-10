@@ -709,6 +709,54 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .hub-nav-sub .ni{font-size:13px}
 .hub-nav-sub .dash-link{margin:5px 0}
 .crm-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.nav-sp{height:14px;border-bottom:1px solid var(--border);margin:0 8px 14px}
+.hub-main-nav .ni .crm-nb:not([hidden]){display:inline-block;background:var(--amber)!important;color:#fff!important}
+.crm-lista td:first-child{min-width:190px}
+.crm-lista .ld-sub{word-break:normal;overflow-wrap:anywhere}
+.crm-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--bg3);border-radius:var(--r2)}
+.crm-tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;font:600 13.5px var(--sans);color:var(--tx2);cursor:pointer;transition:all .15s}
+.crm-tabs button:hover{color:var(--tx)}
+.crm-tabs button.on{background:var(--bg1);color:var(--tx);box-shadow:var(--shadow)}
+.crm-etapas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:20px}
+.crm-et{display:flex;flex-direction:column;gap:2px;text-align:left;padding:16px 18px;border:0;border-left:1px solid var(--border);background:none;cursor:pointer;font-family:var(--sans);color:var(--tx);transition:background .15s}
+.crm-et:first-child{border-left:0}
+.crm-et:hover:not(:disabled){background:var(--bg2)}
+.crm-et.on{background:var(--acc-bg);box-shadow:inset 0 -3px 0 var(--acc)}
+.crm-et:disabled{cursor:default}
+.crm-et-l{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--tx2)}
+.crm-et-l i{width:7px;height:7px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.crm-et-v{font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+.crm-et-s{font-size:12px;color:var(--tx3);min-height:18px}
+.crm-body{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.crm-body.so-lista{grid-template-columns:minmax(0,1fr)}
+.crm-acoes{padding:16px 18px 6px}
+.crm-acoes-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.crm-acoes-h b{font-size:16px;color:var(--tx)}
+.crm-acoes-h span{font-size:13px;font-weight:700;color:var(--amber-tx)}
+.crm-ac{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.crm-ac-i{flex:0 0 34px;height:34px;border-radius:8px;background:var(--amber-bg);color:var(--amber-tx);display:flex;align-items:center;justify-content:center}
+.crm-ac-i svg{width:17px;height:17px}
+.crm-ac-x{min-width:0}
+.crm-ac-t{font-weight:700;font-size:14px;color:var(--tx);line-height:1.35}
+.crm-ac-d{font-size:12.5px;color:var(--tx2);line-height:1.4;margin-top:2px}
+.crm-ac-a{display:flex;gap:14px;margin-top:5px}
+.crm-ac-a a,.crm-ac-a button,.crm-ac-mais button,.crm-foco button{color:var(--amber-tx);background:none;border:0;padding:0;cursor:pointer;font:700 13px var(--sans);text-decoration:none}
+.crm-ac-a a:hover,.crm-ac-a button:hover,.crm-ac-mais button:hover,.crm-foco button:hover{text-decoration:underline}
+.crm-ac-vazio{padding:16px 0 14px;font-size:14px;color:var(--tx2);border-top:1px solid var(--border)}
+.crm-bar{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);align-items:center}
+.crm-busca{flex:1;min-width:0}
+.crm-filtros{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.crm-filtros[hidden],.crm-foco[hidden],.crm-acoes[hidden]{display:none}
+.crm-foco{display:flex;gap:12px;align-items:center;padding:9px 14px;font-size:13px;font-weight:600;background:var(--amber-bg);color:var(--amber-tx)}
+.crm-passo{font-size:13.5px;color:var(--tx2)}
+.crm-passo.urg{font-weight:700;color:var(--tx)}
+.crm-passo a{margin-left:10px;font-size:12px;font-weight:700;color:var(--green-tx);text-decoration:none;white-space:nowrap}
+.crm-passo a:hover{text-decoration:underline}
+.crm-hist{margin-top:22px}
+.crm-hist summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em;font-family:var(--mono);margin-bottom:12px}
+@media(max-width:1100px){.crm-body{grid-template-columns:1fr}}
+@media(max-width:800px){.crm-etapas{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-et:nth-child(4){border-left:0}.crm-et:nth-child(n+4){border-top:1px solid var(--border)}}
+@media(max-width:520px){.crm-etapas{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-et{border-left:0;border-top:1px solid var(--border)}.crm-et:nth-child(even){border-left:1px solid var(--border)}.crm-et:nth-child(-n+2){border-top:0}.crm-bar{flex-wrap:wrap}.crm-busca{flex-basis:100%}}
 .hub-today-card{margin-bottom:16px}
 .hub-today-order{padding-left:20px;display:grid;gap:10px}
 .hub-today-order small{display:block;color:var(--tx3);margin-top:3px}
@@ -720,6 +768,22 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
   .hub-nav-group .hub-nav-sub .ni{display:flex;justify-content:flex-start;padding:8px}
   .hub-nav-group .hub-nav-sub span{display:inline}
 }
+/* Busca de telas e telas da Operação embutidas */
+.hub-kbd{margin-left:auto;font:600 11px var(--mono);padding:1px 6px;border:1px solid var(--border);border-radius:5px;color:var(--tx3)}
+.hub-busca{border:0;padding:0;background:transparent;max-width:min(520px,calc(100vw - 24px));width:100%;margin:12vh auto 0}
+.hub-busca::backdrop{background:rgba(15,15,25,.35)}
+.hub-busca-box{background:var(--bg1);border:1px solid var(--border);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden}
+.hub-busca-box input{width:100%;border:0;border-bottom:1px solid var(--border);padding:15px 16px;font:500 16px var(--sans);background:transparent;color:var(--tx);outline:none}
+.hub-busca-lista{list-style:none;margin:0;padding:6px;max-height:55vh;overflow:auto}
+.hub-busca-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--tx)}
+.hub-busca-lista li small{color:var(--tx3);font-size:12px}
+.hub-busca-lista li.on,.hub-busca-lista li:hover{background:var(--acc-bg);color:var(--acc)}
+.hub-busca-vazio{padding:12px;color:var(--tx3);font-size:13px}
+.content:has(#page-op.active){max-width:none;padding:0}
+.main:has(#page-op.active){overflow:hidden}
+#page-op.active{display:block;height:100vh}
+#op-frame{width:100%;height:100%;border:0;display:block;background:var(--bg)}
+@media(max-width:700px){.hub-kbd{display:none}}
 </style>
 <script>/* tema: claro por padrão; escolha guardada neste navegador */
 try{document.documentElement.dataset.theme=localStorage.getItem('cl_theme')||'light';}catch(e){document.documentElement.dataset.theme='light';}
@@ -765,6 +829,10 @@ window.db   = firebase.firestore();
   </div>
 </div>
 
+<dialog id="hub-busca" class="hub-busca" aria-label="Buscar tela"><div class="hub-busca-box">
+  <input id="hub-busca-in" type="search" placeholder="Buscar tela: custo, leads, agenda…" autocomplete="off" aria-label="Nome da tela">
+  <ul id="hub-busca-lista" class="hub-busca-lista" role="listbox"></ul>
+</div></dialog>
 <div class="shell" id="app-shell" style="display:none">
 <nav class="sidebar">
   <div class="brand">
@@ -780,114 +848,153 @@ window.db   = firebase.firestore();
     </div>
   </div>
   <div class="nav-sect hub-main-nav" aria-label="Menu principal">
+    <button type="button" class="ni hub-nav-button hub-busca-bt" onclick="abrirBusca()" aria-label="Buscar tela (atalho /)" title="Buscar tela (atalho /)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span>Buscar tela</span><kbd class="hub-kbd">/</kbd>
+    </button>
     <button type="button" class="ni hub-nav-button" onclick="go('hoje')" aria-label="Hoje" title="Hoje">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
       <span>Hoje</span>
     </button>
-    <div class="ni active" onclick="go('portfolio')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
-      <span>Produtos</span><span class="nb" id="nb-pf">0</span>
-    </div>
-    <details class="hub-nav-group"><summary class="ni" title="Conteúdo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>Conteúdo</span></summary><div class="hub-nav-sub">
-      <a class="ni" href="operacao/#agenda" title="Agenda e histórico"><span>Agenda e histórico</span></a>
-      <a class="ni" href="operacao/#videos" title="Biblioteca de vídeos"><span>Biblioteca de vídeos</span></a>
-      <a class="ni" href="operacao/#metricas" title="Métricas de perfis"><span>Métricas de perfis</span></a>
-      <div class="ni" onclick="go('perfis')">
+    <details class="hub-nav-group" data-grupo="Vendas"><summary class="ni" title="Vendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg><span>Vendas</span></summary><div class="hub-nav-sub">
+      <div class="ni" onclick="go('leads')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      <span>Perfis</span><span class="nb" id="nb-profiles">0</span>
-    </div>
-      <div class="ni" onclick="go('pipeline')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      <span>Produção</span>
-    </div>
-      <div class="ni" onclick="go('ideias')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <span>Ideias</span><span class="nb" id="nb-ideas">0</span>
-    </div>
-    </div></details>
-    <div class="ni" onclick="go('leads')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-      <span>CRM</span>
-    </div>
-    <div class="ni" onclick="go('campanhas')">
+      <span>CRM e funil</span><span class="nb crm-nb" id="nb-crm" hidden></span>
+      </div>
+      <div class="ni" onclick="go('campanhas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M18.5 5.5a9 9 0 010 13"/></svg>
       <span>Campanhas</span>
-    </div>
-    <div class="ni" onclick="go('atendimento')">
+      </div>
+      <div class="ni" onclick="go('gasto-meta')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+      <span>Gasto por campanha (PC)</span>
+      </div>
+      <div class="ni" onclick="go('atendimento')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-9 8.4 8.6 8.6 0 01-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1121 11.5z"/></svg>
       <span>Atendimento</span>
-    </div>
-    <details class="hub-nav-group"><summary class="ni" title="Financeiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H7"/></svg><span>Financeiro</span></summary><div class="hub-nav-sub">
+      </div>
+    </div></details>
+    <details class="hub-nav-group" data-grupo="Dinheiro"><summary class="ni" title="Dinheiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H7"/></svg><span>Dinheiro</span></summary><div class="hub-nav-sub">
       <div class="ni" onclick="go('financeiro')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span>Visão financeira</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('custos')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
       <span>Custos</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('mensal')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>Custo mensal</span><span class="nb" id="nb-mensal">0</span>
-    </div>
-    </div></details>
-    <details class="hub-nav-group"><summary class="ni" title="Administração"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg><span>Administração</span></summary><div class="hub-nav-sub">
+      </div>
       <div class="ni" onclick="go('dashboard')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
       <span>Dashboard anterior</span>
-    </div>
+      </div>
+    </div></details>
+    <details class="hub-nav-group" data-grupo="Conteúdo"><summary class="ni" title="Conteúdo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>Conteúdo</span></summary><div class="hub-nav-sub">
+      <div class="ni" onclick="go('operacao')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+      <span>Alertas da operação</span>
+      </div>
+      <div class="ni" onclick="go('agenda')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      <span>Agenda e histórico</span>
+      </div>
+      <div class="ni" onclick="go('videos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+      <span>Vídeos</span>
+      </div>
+      <div class="ni" onclick="go('metricas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 20v-6M12 20V4M19 20v-9"/></svg>
+      <span>Métricas por publicação</span>
+      </div>
+      <div class="ni" onclick="go('perfis')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>Perfis</span><span class="nb" id="nb-profiles">0</span>
+      </div>
+      <div class="ni" onclick="go('conexoes')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span>Conexões dos perfis</span>
+      </div>
+      <div class="ni" onclick="go('pipeline')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      <span>Produção</span>
+      </div>
+      <div class="ni" onclick="go('ideias')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <span>Ideias</span><span class="nb" id="nb-ideas">0</span>
+      </div>
+      <div class="ni" onclick="go('marketing')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg>
+      <span>Plano de marketing</span><span class="nb" id="nb-mk">·</span>
+      </div>
+    </div></details>
+    <details class="hub-nav-group" data-grupo="Produtos"><summary class="ni" title="Produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg><span>Produtos</span></summary><div class="hub-nav-sub">
+      <div class="ni" onclick="go('portfolio')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+      <span>Produtos e canais</span><span class="nb" id="nb-pf">0</span>
+      </div>
       <div class="ni" onclick="go('lojas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 7h6M9 11h6"/></svg>
       <span>Apps nas lojas</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('projetos')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
       <span>Projetos</span><span class="nb" id="nb-proj">0</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('infoprodutos')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
       <span>Infoprodutos pausados</span>
-    </div>
-      <div class="ni" onclick="go('marketing')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg>
-      <span>Marketing</span><span class="nb" id="nb-mk">·</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('sites')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
       <span>Sites</span>
-    </div>
-      <div class="ni" onclick="go('empresas')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><path d="M9 22v-4h6v4"/></svg>
-      <span>Empresas</span>
-    </div>
+      </div>
+    </div></details>
+    <details class="hub-nav-group" data-grupo="Empresa"><summary class="ni" title="Empresa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Empresa</span></summary><div class="hub-nav-sub">
       <div class="ni" onclick="go('empresa')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span>Candeia Tec</span>
-    </div>
+      </div>
+      <div class="ni" onclick="go('empresas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><path d="M9 22v-4h6v4"/></svg>
+      <span>Empresas</span>
+      </div>
       <div class="ni" onclick="go('contas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 16.5c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8"/><line x1="15" y1="9" x2="19" y2="9"/><line x1="15" y1="13" x2="19" y2="13"/></svg>
       <span>Contas</span><span class="nb" id="nb-contas">0</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('ferramentas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
       <span>Ferramentas</span><span class="nb" id="nb-tools">0</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('prompt')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
       <span>Prompt IA</span>
-    </div>
+      </div>
+      <div class="ni" onclick="go('pastas')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h6l2 3h10v11H3z"/></svg>
+      <span>Pastas no PC</span>
+      </div>
+      <div class="ni" onclick="go('planilha')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 4v16"/></svg>
+      <span>Planilha do time</span>
+      </div>
+      <a class="dash-link" href="https://docs.google.com/spreadsheets/d/1qfFkpP9ACuzrqQV232LqdaUsPi6kgR15tx0Gjqqcx8Y/edit?gid=43179791#gid=43179791" target="_blank" rel="noopener" title="Abrir a Planilha do time no Google Sheets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Abrir no Google Sheets</span><small>↗</small>
+    </a>
+    </div></details>
+    <details class="hub-nav-group" data-grupo="Sistema"><summary class="ni" title="Sistema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Sistema</span></summary><div class="hub-nav-sub">
       <div class="ni" onclick="go('log')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       <span>Histórico de atividade</span>
-    </div>
+      </div>
       <div class="ni" onclick="go('add')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
       <span>Adicionar</span>
-    </div>
-      <a class="dash-link" href="https://docs.google.com/spreadsheets/d/1qfFkpP9ACuzrqQV232LqdaUsPi6kgR15tx0Gjqqcx8Y/edit?gid=43179791#gid=43179791" target="_blank" rel="noopener" title="Abrir a Planilha do time no Google Sheets">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      <span>Planilha do time</span><small>↗</small>
-    </a>
+      </div>
     </div></details>
   </div>
   <div class="sidebar-foot">
@@ -904,7 +1011,7 @@ window.db   = firebase.firestore();
   <div class="fcard hub-today-card">
     <div class="ftitle">Ver primeiro</div>
     <ol class="hub-today-order">
-      <li><a href="operacao/">Ver agenda, falhas de publicação e decisões</a><small>A Operação abre a última coleta após o login.</small></li>
+      <li><a href="#operacao" onclick="go('operacao');return false">Ver agenda, falhas de publicação e decisões</a><small>Alertas da operação, com a última coleta do PC.</small> <a href="#planilha" onclick="go('planilha');return false">Saúde da Planilha do time</a></li>
       <li><button type="button" class="btn btn-g btn-sm" onclick="go('leads')">CRM e leads</button> <button type="button" class="btn btn-g btn-sm" onclick="go('financeiro')">Financeiro</button></li>
       <li><button type="button" class="btn btn-g btn-sm" onclick="go('portfolio')">Produtos e canais</button> <button type="button" class="btn btn-g btn-sm" onclick="go('campanhas')">Campanhas</button></li>
     </ol>
@@ -919,6 +1026,9 @@ window.db   = firebase.firestore();
     </div>
   </div>
 </div>
+
+<!-- OPERAÇÃO (telas de hub/operacao/ dentro do Hub: agenda, vídeos, métricas, pastas, planilha…) -->
+<div class="page" id="page-op"><iframe id="op-frame" title="Operação" loading="lazy"></iframe></div>
 
 <!-- PORTFÓLIO -->
 <div class="page active" id="page-portfolio"><div id="pf-root"></div></div>
@@ -940,26 +1050,38 @@ window.db   = firebase.firestore();
 
 <!-- LEADS (CRM) -->
 <div class="page" id="page-leads">
-  <div class="crm-nav" role="group" aria-label="CRM"><button type="button" class="btn btn-sm btn-p" aria-pressed="true" onclick="go('leads')">Leads</button><button type="button" class="btn btn-sm btn-g" aria-pressed="false" onclick="go('funil')">Funil do Planner</button></div>
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button></div></div>
   <div class="ph">
-    <div><div class="pt">Leads (CRM)</div><div class="ps">Contatos do Candeia CRM: Kiwify, sites e WhatsApp, por marca</div></div>
-    <div class="pa ld-pa">
-      <input id="ld-busca" type="search" placeholder="Buscar nome, e-mail ou telefone" oninput="renderLeads()" class="ld-in">
-      <select id="ld-tipo" onchange="renderLeads()" class="ld-in" aria-label="Tipo de contato"><option value="leads">Leads</option><option value="prospects">Prospects (prospecção)</option><option value="">Leads e prospects</option></select>
-      <select id="ld-segmento" onchange="renderLeads()" class="ld-in" aria-label="Tipo de negócio"><option value="">Todos os tipos</option><option value="planner">Personal organizer</option><option value="meustudio">Salão e studio de beleza</option></select>
-      <select id="ld-marca" onchange="renderLeads()" class="ld-in"><option value="">Todas as marcas</option></select>
-      <select id="ld-etapa" onchange="renderLeads()" class="ld-in"><option value="">Todas as etapas</option></select>
-      <button class="btn btn-p btn-sm" onclick="loadLeads(true)">Atualizar</button>
-    </div>
+    <div><div class="pt">CRM</div><div class="ps">Quem precisa de você hoje e em que etapa cada contato está</div></div>
   </div>
-  <div class="stats" id="ld-stats"></div>
+  <select id="ld-tipo" hidden aria-hidden="true"><option value="leads">Leads</option><option value="prospects">Prospects</option><option value="">Leads e prospects</option></select>
   <div id="ld-msg" class="ld-msg" hidden></div>
-  <div class="ld-card"><div class="ld-wrap"><table class="ld-table">
-    <thead><tr><th>Contato</th><th>Marca</th><th>Etapa</th><th>Último evento</th><th class="ld-num">Comprou</th><th class="ld-num">Tarefas</th></tr></thead>
-    <tbody id="ld-body"></tbody>
-  </table></div></div>
-  <p class="ld-sect">Últimos eventos</p>
-  <div class="ld-card"><div id="ld-eventos" class="ld-ev"></div></div>
+  <div class="ld-card crm-etapas" id="ld-etapas" role="group" aria-label="Etapas do funil"></div>
+  <div class="crm-body" id="ld-corpo">
+    <section class="ld-card crm-acoes" id="ld-acoes-box" aria-label="Faça agora">
+      <div class="crm-acoes-h"><b>Faça agora</b><span id="ld-acoes-n"></span></div>
+      <div id="ld-acoes"></div>
+    </section>
+    <section class="ld-card crm-lista" aria-label="Contatos">
+      <div class="crm-bar">
+        <input id="ld-busca" type="search" placeholder="Buscar nome, e-mail ou telefone" oninput="renderLeads()" class="ld-in crm-busca">
+        <button type="button" class="btn btn-g btn-sm" id="ld-filtros-bt" onclick="ldToggleFiltros()" aria-expanded="false" aria-controls="ld-filtros">Filtros<span id="ld-filtros-n"></span></button>
+        <button type="button" class="btn btn-g btn-sm" onclick="loadLeads(true)" title="Buscar os dados de novo no CRM">Atualizar</button>
+      </div>
+      <div class="crm-filtros" id="ld-filtros" hidden>
+        <select id="ld-segmento" onchange="renderLeads()" class="ld-in" aria-label="Tipo de negócio"><option value="">Todos os tipos</option><option value="planner">Personal organizer</option><option value="meustudio">Salão e studio de beleza</option></select>
+        <select id="ld-marca" onchange="renderLeads()" class="ld-in" aria-label="Marca"><option value="">Todas as marcas</option></select>
+        <select id="ld-etapa" onchange="renderLeads()" class="ld-in" aria-label="Etapa"><option value="">Todas as etapas</option></select>
+        <button type="button" class="btn btn-g btn-sm" onclick="ldLimpar()">Limpar filtros</button>
+      </div>
+      <div class="crm-foco" id="ld-foco" hidden></div>
+      <div class="ld-wrap"><table class="ld-table">
+        <thead><tr><th>Contato</th><th>Etapa</th><th>Próximo passo</th><th>Último evento</th><th class="ld-num">Comprou</th></tr></thead>
+        <tbody id="ld-body"></tbody>
+      </table></div>
+    </section>
+  </div>
+  <details class="crm-hist"><summary>Últimos eventos</summary><div class="ld-card"><div id="ld-eventos" class="ld-ev"></div></div></details>
   <p class="ld-foot" id="ld-foot"></p>
 </div>
 
@@ -1007,7 +1129,7 @@ window.db   = firebase.firestore();
 
 <!-- FUNIL DO PLANNER -->
 <div class="page" id="page-funil">
-  <div class="crm-nav" role="group" aria-label="CRM"><button type="button" class="btn btn-sm btn-g" aria-pressed="false" onclick="go('leads')">Leads</button><button type="button" class="btn btn-sm btn-p" aria-pressed="true" onclick="go('funil')">Funil do Planner</button></div>
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button></div></div>
   <div class="ph">
     <div><div class="pt">Funil do Planner</div><div class="ps">Contas novas do Planner Organiza, etapa por etapa, até assinar</div></div>
     <div class="pa ld-pa">
@@ -1833,21 +1955,111 @@ function updateBadges(){
   const nbm=document.getElementById('nb-mensal'); if(nbm) nbm.textContent=(D.monthly||[]).length;
 }
 
-function go(p){
+// Telas da Operação (hub/operacao/) abertas dentro do Hub: endereço do Hub → endereço da Operação
+const OP_TELAS={operacao:'hoje',agenda:'agenda',videos:'videos',metricas:'metricas',conexoes:'perfis','gasto-meta':'campanhas',pastas:'pastas',planilha:'fontes'};
+const OP_DO_HASH=Object.fromEntries(Object.entries(OP_TELAS).map(([k,v])=>[v,k]));
+function telaValida(p){return !!p&&(p in OP_TELAS||!!document.getElementById('page-'+p));}
+function abrirOp(p){
+  const f=document.getElementById('op-frame'), alvo='operacao/?embutido=1#'+OP_TELAS[p];
+  if(!f.getAttribute('src')){f.src=alvo;return;}
+  // replace: trocar a tela de dentro sem criar passo extra no Voltar (o Hub já registra o passo)
+  try{ const l=f.contentWindow.location; if(l.hash!=='#'+OP_TELAS[p]) l.replace(l.pathname+l.search+'#'+OP_TELAS[p]); }
+  catch(e){ f.src=alvo; }
+}
+// A Operação embutida avisa quando troca de tela por um link interno dela
+window.hubOpNav=function(hash){const p=OP_DO_HASH[String(hash||'').replace('#','')]; if(p&&location.hash!=='#'+p) go(p);};
+
+function go(p, opts){
+  opts=opts||{};
+  if(!telaValida(p)) p='hoje';
+  const op = p in OP_TELAS;
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById(op?'page-op':'page-'+p).classList.add('active');
+  if(op) abrirOp(p);
   const key = p === 'funil' ? 'leads' : p;
   const activeItem = document.querySelector(`.ni[onclick="go('${key}')"]`);
   if (activeItem) {
     activeItem.classList.add('active');
     const group = activeItem.closest('.hub-nav-group');
-    if (group) group.open = true;
+    // No celular o grupo abre por cima da tela: fecha depois de escolher
+    const celular = matchMedia('(max-width:760px)').matches;
+    document.querySelectorAll('.hub-nav-group[open]').forEach(g=>{ if(celular||g!==group) g.open=false; });
+    if (group && !celular) group.open = true;
   }
+  // Cada tela tem endereço próprio (hub/#leads): o Voltar do navegador volta para a tela anterior
+  if(!opts.semHistorico && location.hash!=='#'+p){
+    const url=location.pathname+(location.search.replace(/([?&])view=[^&]*&?/,'$1').replace(/[?&]$/,''))+'#'+p;
+    if(opts.trocar) history.replaceState(null,'',url); else history.pushState(null,'',url);
+  }
+  document.querySelector('.main')?.scrollTo(0,0);
   if(p==='leads') loadLeads(false);
   if(p==='funil') loadFunil(false);
   if(p==='atendimento') loadAtendimento();
+  crmTabsSync();
 }
+function telaDoEndereco(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(telaValida(h)) return h;
+  const view=new URLSearchParams(location.search).get('view');
+  if(view==='crm') return 'leads';
+  if(view==='ferramentas') return 'ferramentas';
+  return 'hoje';
+}
+window.addEventListener('popstate',()=>{ if(_dataLoaded) go(telaDoEndereco(),{semHistorico:true}); });
+window.addEventListener('hashchange',()=>{ if(_dataLoaded && location.hash!=='#'+(document.querySelector('.page.active')?.id||'').replace('page-','')) go(telaDoEndereco(),{semHistorico:true}); });
+
+// Só um grupo do menu aberto por vez
+document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggle',()=>{
+  if(g.open) document.querySelectorAll('.hub-nav-group[open]').forEach(o=>{if(o!==g) o.open=false;});
+}));
+
+// Buscar tela: atalho "/" ou o botão no alto do menu
+const BUSCA_EXTRA={leads:'crm leads funil contatos clientes',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
+  dashboard:'painel antigo',atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
+  metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',pipeline:'produção conteúdo',ideias:'ideias',marketing:'plano marketing',
+  portfolio:'produtos apps canais',lojas:'app store play google apple',projetos:'projetos',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
+  contas:'contas logins acessos',ferramentas:'ferramentas catálogo',prompt:'prompt ia',pastas:'pastas pc arquivos',planilha:'planilha do time sheets abas semáforo',log:'histórico atividade',add:'adicionar novo',hoje:'início hoje',
+  'gasto-meta':'gasto campanhas relatório pc'};
+function telasDoMenu(){
+  return [...document.querySelectorAll('.hub-main-nav .ni[onclick^="go("]')].map(el=>{
+    const k=el.getAttribute('onclick').match(/go\('([^']+)'\)/)[1];
+    const g=el.closest('.hub-nav-group')?.dataset.grupo||'';
+    const nome=el.querySelector('span')?.textContent.trim()||k;
+    return {k,nome,g,txt:(nome+' '+g+' '+(BUSCA_EXTRA[k]||'')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()};
+  });
+}
+let _buscaSel=0;
+function abrirBusca(){
+  const d=document.getElementById('hub-busca'), i=document.getElementById('hub-busca-in');
+  i.value=''; filtrarBusca(); d.showModal(); i.focus();
+}
+function filtrarBusca(){
+  const q=document.getElementById('hub-busca-in').value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const lista=telasDoMenu().filter(t=>!q||q.split(/\s+/).every(w=>t.txt.includes(w)));
+  _buscaSel=0;
+  const ul=document.getElementById('hub-busca-lista');
+  ul.innerHTML=lista.length?lista.map((t,n)=>`<li role="option" data-k="${t.k}" class="${n===0?'on':''}"><span>${safeText(t.nome)}</span><small>${safeText(t.g)}</small></li>`).join('')
+    :'<li class="hub-busca-vazio">Nenhuma tela com esse nome.</li>';
+}
+function escolherBusca(k){ document.getElementById('hub-busca').close(); if(k) go(k); }
+document.getElementById('hub-busca-in').addEventListener('input',filtrarBusca);
+document.getElementById('hub-busca-in').addEventListener('keydown',e=>{
+  const itens=[...document.querySelectorAll('#hub-busca-lista li[data-k]')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault(); if(!itens.length) return;
+    _buscaSel=(_buscaSel+(e.key==='ArrowDown'?1:-1)+itens.length)%itens.length;
+    itens.forEach((li,n)=>li.classList.toggle('on',n===_buscaSel)); itens[_buscaSel].scrollIntoView({block:'nearest'});
+  } else if(e.key==='Enter'){ e.preventDefault(); if(itens[_buscaSel]) escolherBusca(itens[_buscaSel].dataset.k); }
+});
+document.getElementById('hub-busca-lista').addEventListener('click',e=>{const li=e.target.closest('li[data-k]'); if(li) escolherBusca(li.dataset.k);});
+document.getElementById('hub-busca').addEventListener('click',e=>{ if(e.target.id==='hub-busca') e.target.close(); });
+document.addEventListener('keydown',e=>{
+  if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey) return;
+  const t=e.target; if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if(document.getElementById('app-shell').style.display==='none') return;
+  e.preventDefault(); abrirBusca();
+});
 
 // Atendimento: status das assistentes que rodam no PC do Solano
 function atSt(id,txt,cls){const e=document.getElementById(id); if(!e) return; e.textContent=txt; e.className='at-st '+cls;}
@@ -3304,39 +3516,178 @@ async function loadLeads(force){
   }catch(e){ldMsg('Não foi possível ler o CRM: '+e.message);}
   finally{ldLoading=false;renderLeads();}
 }
+// ── CRM: abas, etapas, "Faça agora" e próximo passo de cada contato ─────────
+// Prospect = achado na prospecção (tag "prospect") e que ainda não gerou nenhum evento. Respondeu ou comprou, vira lead.
+const ldProspect=l=>(l.tags||[]).includes('prospect')&&!l.ultimo_evento;
+const LD_FUNIL=[['lead_novo','Lead novo'],['em_conversa','Em conversa'],['checkout_iniciado','Checkout'],['pagamento_pendente','Pagamento pendente'],['cliente','Cliente']];
+const LD_ICONE={
+  1:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+  2:'<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/>',
+  3:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
+  4:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+  5:'<path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/>'
+};
+const ldSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LD_ICONE[k]||LD_ICONE[4]}</svg>`;
+let LD_FOCO='';   // '' | 'acoes' (precisam de você) | 'novos' (leads novos sem contato)
+
+function ldTempo(d){
+  if(!d) return '';
+  const t=new Date(d), hoje=new Date();
+  const dias=Math.round((new Date(hoje.toDateString())-new Date(t.toDateString()))/864e5);
+  const h=t.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  if(dias<=0) return 'hoje '+h;
+  if(dias===1) return 'ontem '+h;
+  if(dias<7) return 'há '+dias+' dias';
+  return t.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+}
+function ldZap(l){
+  const d=String(l.telefone||'').replace(/\D/g,'');
+  if(d.length<10) return '';
+  return 'https://wa.me/'+(d.length<=11?'55'+d:d);
+}
+// O que fazer com o contato. prio: 1 dinheiro parado, 2 carrinho, 3 mensagem sem resposta,
+// 4 outras pendências, 5 lead novo sem contato, 6+ sem urgência.
+function ldPasso(l){
+  if(l.nao_perturbe) return {txt:'Não contatar (pediu para não receber)',prio:9};
+  const ev=l.ultimo_evento, et=l.etapa;
+  const fechado=et==='cliente'||et==='recorrente'||et==='perdido';
+  const respondido=l.ultimo_contato_em&&l.ultimo_evento_em&&new Date(l.ultimo_contato_em)>=new Date(l.ultimo_evento_em);
+  if(!fechado&&(et==='pagamento_pendente'||ev==='pix_gerado'||ev==='boleto_gerado'))
+    return {txt:ev==='boleto_gerado'?'Lembrar do boleto':ev==='pix_gerado'?'Lembrar do Pix':'Cobrar o pagamento pendente',prio:1};
+  if(!fechado&&ev==='compra_recusada') return {txt:'Ajudar a refazer a compra',prio:1};
+  if(!fechado&&(et==='checkout_iniciado'||ev==='checkout_abandonado')) return {txt:'Lembrar do carrinho',prio:2};
+  if(et!=='perdido'&&ev==='mensagem_recebida'&&!respondido) return {txt:'Responder a mensagem',prio:3};
+  if(ev==='reembolso'||ev==='chargeback') return {txt:'Entender o motivo do '+(ev==='reembolso'?'reembolso':'chargeback'),prio:4};
+  const tf=Number(l.tarefas_abertas||0);
+  if(tf>0) return {txt:tf===1?'1 tarefa em aberto':tf+' tarefas em aberto',prio:4};
+  if(ldProspect(l)) return {txt:'Primeira mensagem da prospecção',prio:8};
+  if(et==='lead_novo'&&!l.ultimo_contato_em) return {txt:'Fazer o primeiro contato',prio:5};
+  if(et==='em_conversa') return {txt:'Continuar a conversa',prio:6};
+  return {txt:'—',prio:9};
+}
+function ldLink(l){
+  const z=ldZap(l);
+  if(z) return `<a href="${safeText(z)}" target="_blank" rel="noopener">WhatsApp</a>`;
+  if(l.email) return `<a href="mailto:${safeText(l.email)}">E-mail</a>`;
+  return '';
+}
+
 function ldFiltros(){
-  const ms=new Set(),es=new Set();
-  (LD.leads||[]).forEach(l=>{(l.marcas||[]).forEach(m=>ms.add(m));if(l.etapa)es.add(l.etapa);});
+  const ms=new Set();
+  (LD.leads||[]).forEach(l=>(l.marcas||[]).forEach(m=>ms.add(m)));
   const fill=(id,vals,map,first)=>{const el=document.getElementById(id);const cur=el.value;
-    el.innerHTML=`<option value="">${first}</option>`+[...vals].sort().map(v=>`<option value="${safeText(v)}">${safeText(ldNome(map,v))}</option>`).join('');el.value=cur;};
-  fill('ld-marca',ms,LD_MARCAS,'Todas as marcas');fill('ld-etapa',es,LD_ETAPAS,'Todas as etapas');
+    el.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option value="${safeText(v)}">${safeText(ldNome(map,v))}</option>`).join('');el.value=cur;};
+  fill('ld-marca',[...ms].sort(),LD_MARCAS,'Todas as marcas');
+  fill('ld-etapa',Object.keys(LD_ETAPAS),LD_ETAPAS,'Todas as etapas');
+}
+function crmTab(t){
+  if(t==='funil'){go('funil');return;}
+  document.getElementById('ld-tipo').value=t==='prospects'?'prospects':'leads';
+  LD_FOCO='';
+  const et=document.getElementById('ld-etapa'); if(et) et.value='';
+  if(document.getElementById('page-leads').classList.contains('active')) renderLeads(); else go('leads');
+  crmTabsSync();
+}
+function crmTabsSync(){
+  const f=document.getElementById('page-funil'), tp=document.getElementById('ld-tipo');
+  if(!f||!tp) return;
+  const t=f.classList.contains('active')?'funil':(tp.value==='prospects'?'prospects':'leads');
+  document.querySelectorAll('[data-crm-tab]').forEach(b=>{const on=b.dataset.crmTab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+}
+function ldToggleFiltros(force){
+  const p=document.getElementById('ld-filtros'), bt=document.getElementById('ld-filtros-bt');
+  const abrir=force!=null?force:p.hidden;
+  p.hidden=!abrir; bt.setAttribute('aria-expanded',abrir?'true':'false');
+}
+function ldLimpar(){
+  ['ld-segmento','ld-marca','ld-etapa','ld-busca'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  LD_FOCO=''; renderLeads();
+}
+function ldEtapa(e){
+  const s=document.getElementById('ld-etapa');
+  s.value=s.value===e?'':e; LD_FOCO=''; renderLeads();
+}
+function ldFoco(f){
+  LD_FOCO=f; document.getElementById('ld-etapa').value=''; document.getElementById('ld-busca').value='';
+  renderLeads();
+  document.querySelector('#page-leads .crm-lista').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function ldVer(id){
+  const l=((LD&&LD.leads)||[]).find(x=>String(x.id)===String(id)); if(!l) return;
+  LD_FOCO=''; document.getElementById('ld-etapa').value='';
+  document.getElementById('ld-busca').value=l.email||l.telefone||l.nome||'';
+  renderLeads();
+  document.querySelector('#page-leads .crm-lista').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function ldRenderEtapas(all){
+  const box=document.getElementById('ld-etapas'); if(!box) return;
+  const fe=document.getElementById('ld-etapa').value;
+  const semana=Date.now()-7*864e5;
+  box.innerHTML=LD_FUNIL.map(([k,nome])=>{
+    const doGrupo=l=>k==='cliente'?(l.etapa==='cliente'||l.etapa==='recorrente'):l.etapa===k;
+    const g=all.filter(doGrupo), n=g.length;
+    let nota='', alerta=false;
+    if(k==='lead_novo'){const s=g.filter(l=>l.criado_em&&new Date(l.criado_em)>=semana).length; nota=s?`+${s} nos últimos 7 dias`:'';}
+    if(k==='checkout_iniciado'||k==='pagamento_pendente'){alerta=n>0; nota=n?'precisa de você':'';}
+    if(k==='cliente'){const t=g.reduce((s,l)=>s+Number(l.total_comprado||0),0); nota=t?ldBRL(t)+' vendidos':'';}
+    return `<button type="button" class="crm-et${fe===k?' on':''}" onclick="ldEtapa('${k}')" ${n||fe===k?'':'disabled'} aria-pressed="${fe===k}">
+      <span class="crm-et-l">${alerta?'<i></i>':''}${nome}</span><span class="crm-et-v">${LD?hubNum(n):'—'}</span><span class="crm-et-s">${nota}</span></button>`;
+  }).join('');
+}
+function ldRenderAcoes(){
+  const box=document.getElementById('ld-acoes-box'), corpo=document.getElementById('ld-corpo');
+  const prosp=document.getElementById('ld-tipo').value==='prospects';
+  box.hidden=prosp; corpo.classList.toggle('so-lista',prosp);
+  const base=((LD&&LD.leads)||[]).filter(l=>!ldProspect(l)&&!l.nao_perturbe);
+  const urg=base.map(l=>({l,p:ldPasso(l)})).filter(x=>x.p.prio<=4)
+    .sort((a,b)=>a.p.prio-b.p.prio||new Date(b.l.ultimo_evento_em||0)-new Date(a.l.ultimo_evento_em||0));
+  const novos=base.filter(l=>ldPasso(l).prio===5).length;
+  const nb=document.getElementById('nb-crm');
+  if(nb){nb.hidden=!urg.length; nb.textContent=urg.length;}
+  document.getElementById('ld-acoes-n').textContent=LD?(urg.length?`${urg.length} pendente${urg.length>1?'s':''}`:''):'';
+  const el=document.getElementById('ld-acoes');
+  if(!LD){el.innerHTML='<div class="crm-ac-vazio">Carregando…</div>';return;}
+  const MAX=6;
+  let h=urg.slice(0,MAX).map(({l,p})=>`<div class="crm-ac"><div class="crm-ac-i">${ldSvg(p.prio)}</div><div class="crm-ac-x">
+      <div class="crm-ac-t">${safeText(p.txt)}</div>
+      <div class="crm-ac-d">${safeText([l.nome||'(sem nome)',l.ultimo_produto||(l.marcas||[]).map(m=>ldNome(LD_MARCAS,m)).join(', '),ldTempo(l.ultimo_evento_em)].filter(Boolean).join(' · '))}</div>
+      <div class="crm-ac-a">${ldLink(l)}<button type="button" onclick="ldVer('${safeText(l.id)}')">Ver contato</button></div></div></div>`).join('');
+  if(urg.length>MAX) h+=`<div class="crm-ac crm-ac-mais"><button type="button" onclick="ldFoco('acoes')">Ver todas as ${urg.length} pendências →</button></div>`;
+  if(novos) h+=`<div class="crm-ac"><div class="crm-ac-i">${ldSvg(5)}</div><div class="crm-ac-x">
+      <div class="crm-ac-t">${hubNum(novos)} lead${novos>1?'s':''} novo${novos>1?'s':''} sem contato</div>
+      <div class="crm-ac-d">Ainda ninguém falou com ${novos>1?'eles':'ele'}</div>
+      <div class="crm-ac-a"><button type="button" onclick="ldFoco('novos')">Ver lista</button></div></div></div>`;
+  el.innerHTML=h||'<div class="crm-ac-vazio">Tudo em dia: nenhum pagamento, carrinho ou mensagem esperando você.</div>';
 }
 function renderLeads(){
   const body=document.getElementById('ld-body');if(!body)return;
-  // Prospect = achado na prospecção (tag "prospect") e que ainda não gerou nenhum evento. Respondeu ou comprou, vira lead.
-  const ldProspect=l=>(l.tags||[]).includes('prospect')&&!l.ultimo_evento;
   const ft=document.getElementById('ld-tipo').value;
   const fs=document.getElementById('ld-segmento').value;
   const all=((LD&&LD.leads)||[]).filter(l=>(!ft||(ft==='prospects'?ldProspect(l):!ldProspect(l)))&&(!fs||(l.tags||[]).includes(fs)));
   const q=(document.getElementById('ld-busca').value||'').trim().toLowerCase();
   const fm=document.getElementById('ld-marca').value, fe=document.getElementById('ld-etapa').value;
-  const rows=all.filter(l=>(!fm||(l.marcas||[]).includes(fm))&&(!fe||l.etapa===fe)&&(!q||[l.nome,l.email,l.telefone].some(x=>String(x||'').toLowerCase().includes(q))));
-  const clientes=all.filter(l=>l.etapa==='cliente'||l.etapa==='recorrente').length;
-  const pend=all.filter(l=>l.etapa==='pagamento_pendente'||l.etapa==='checkout_iniciado').length;
-  const total=all.reduce((s,l)=>s+Number(l.total_comprado||0),0);
-  document.getElementById('ld-stats').innerHTML=[
-    ['c1','Contatos',all.length,'no CRM'],['c2','Clientes',clientes,'compraram'],
-    ['c4','Pendentes',pend,'Pix, boleto ou carrinho'],['c3','Vendido',ldBRL(total),'compras aprovadas']
-  ].map(([c,l,v,s])=>`<div class="sc ${c}"><div class="sl">${l}</div><div class="sv">${safeText(v)}</div><div class="ss">${s}</div></div>`).join('');
-  if(!LD){body.innerHTML='<tr><td colspan="6" class="ld-vazio">—</td></tr>';}
-  else if(!rows.length){body.innerHTML=`<tr><td colspan="6" class="ld-vazio">${all.length?'Nenhum contato com esse filtro.':'Ainda não há contatos no CRM. Eles aparecem aqui quando chegar a primeira venda ou lead.'}</td></tr>`;}
-  else body.innerHTML=rows.map(l=>`<tr>
-    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([l.email,l.telefone].filter(Boolean).join(' · '))}</div>${ldProspect(l)?`<div class="ld-sub">prospect · ${safeText((l.tags||[]).filter(t=>t!=='prospect').map(t=>({planner:'personal organizer',meustudio:'salão / studio de beleza'})[t]||t).join(', '))}</div>`:''}</td>
-    <td>${(l.marcas||[]).map(m=>`<span class="ld-pill">${safeText(ldNome(LD_MARCAS,m))}</span>`).join('')||'—'}</td>
-    <td><span class="ld-pill e-${safeText(l.etapa)}">${safeText(ldNome(LD_ETAPAS,l.etapa))}</span>${l.nao_perturbe?'<div class="ld-sub">não perturbe</div>':''}</td>
-    <td>${l.ultimo_evento?safeText(ldNome(LD_EVENTOS,l.ultimo_evento)):'—'}<div class="ld-sub">${safeText(l.ultimo_produto||'')} ${l.ultimo_evento_em?'· '+ldData(l.ultimo_evento_em):''}</div></td>
-    <td class="ld-num">${ldBRL(l.total_comprado)}</td>
-    <td class="ld-num">${Number(l.tarefas_abertas||0)||'—'}</td></tr>`).join('');
+  const naEtapa=l=>!fe||(fe==='cliente'?(l.etapa==='cliente'||l.etapa==='recorrente'):l.etapa===fe);
+  const noFoco=p=>!LD_FOCO||(LD_FOCO==='acoes'?p.prio<=4:p.prio===5);
+  const rows=all.map(l=>({l,p:ldPasso(l)}))
+    .filter(({l,p})=>(!fm||(l.marcas||[]).includes(fm))&&naEtapa(l)&&noFoco(p)&&(!q||[l.nome,l.email,l.telefone].some(x=>String(x||'').toLowerCase().includes(q))))
+    .sort((a,b)=>a.p.prio-b.p.prio||new Date(b.l.ultimo_evento_em||b.l.criado_em||0)-new Date(a.l.ultimo_evento_em||a.l.criado_em||0));
+  ldRenderEtapas(all);
+  ldRenderAcoes();
+  crmTabsSync();
+  const nf=[fs,fm,fe].filter(Boolean).length;
+  document.getElementById('ld-filtros-n').textContent=nf?` (${nf})`:'';
+  const foco=document.getElementById('ld-foco');
+  foco.hidden=!LD_FOCO;
+  foco.innerHTML=LD_FOCO?`Mostrando só ${LD_FOCO==='acoes'?'quem precisa de você':'leads novos sem contato'} <button type="button" onclick="LD_FOCO='';renderLeads()">Mostrar todos</button>`:'';
+  if(!LD){body.innerHTML='<tr><td colspan="5" class="ld-vazio">—</td></tr>';}
+  else if(!rows.length){body.innerHTML=`<tr><td colspan="5" class="ld-vazio">${all.length?'Nenhum contato com esse filtro.':'Ainda não há contatos aqui. Eles aparecem quando chegar a primeira venda ou lead.'}</td></tr>`;}
+  else body.innerHTML=rows.map(({l,p})=>`<tr>
+    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([(l.marcas||[]).map(m=>ldNome(LD_MARCAS,m)).join(', '),l.email||l.telefone].filter(Boolean).join(' · '))}</div>${ldProspect(l)?`<div class="ld-sub">prospect · ${safeText((l.tags||[]).filter(t=>t!=='prospect').map(t=>({planner:'personal organizer',meustudio:'salão / studio de beleza'})[t]||t).join(', '))}</div>`:''}</td>
+    <td><span class="ld-pill e-${safeText(l.etapa)}">${safeText(ldNome(LD_ETAPAS,l.etapa))}</span></td>
+    <td class="crm-passo${p.prio<=4?' urg':''}">${safeText(p.txt)}${p.prio<=5?ldLink(l):''}</td>
+    <td>${l.ultimo_evento?safeText(ldNome(LD_EVENTOS,l.ultimo_evento)):'—'}<div class="ld-sub">${safeText([l.ultimo_produto,ldTempo(l.ultimo_evento_em)].filter(Boolean).join(' · '))}</div></td>
+    <td class="ld-num">${Number(l.total_comprado)>0?ldBRL(l.total_comprado):'—'}</td></tr>`).join('');
   const ev=(LD&&LD.eventos)||[];
   document.getElementById('ld-eventos').innerHTML=ev.length?ev.map(e=>`<div class="ld-evr"><div><b>${safeText(ldNome(LD_EVENTOS,e.tipo))}</b> <span class="ld-sub">${safeText(e.produto_nome||'')}${e.fonte?' · '+safeText(e.fonte):''}</span></div><div class="ld-num">${e.valor!=null?ldBRL(e.valor)+' · ':''}${ldData(e.ocorreu_em)}</div></div>`).join(''):'<div class="ld-vazio">Nenhum evento ainda.</div>';
   document.getElementById('ld-foot').textContent=LD?`Atualizado ${ldData(LD.gerado_em)}. Mostrando ${rows.length} de ${all.length}.`:'';
@@ -3703,10 +4054,7 @@ async function enterApp(user){
   loadReceita();
   loadEmails();
   load();
-  const view = new URLSearchParams(location.search).get('view');
-  if(view==='crm') go('leads');
-  else if(view==='ferramentas') go('ferramentas');
-  else go('hoje');
+  go(telaDoEndereco(),{trocar:true});
   setTimeout(renderFinanceiro, 300);
   if(needsSave) setTimeout(()=>fsSave(currentUID), 2000);
 }
@@ -3981,6 +4329,6 @@ function renderFinanceiro(){
 <script src="../assets/portfolio-data.js"></script>
 <script src="../assets/portfolio.js"></script>
 <script src="../assets/marketing.js"></script>
-<script src="../assets/lojas.js"></script>
+<script src="../assets/lojas.js?v=2"></script>
 </body>
 </html>

@@ -15,3 +15,11 @@ Na cópia de trabalho do repositório, rode `python -B tools/preview_operacao.py
 O servidor só responde no endereço local e fornece os arquivos explicitamente selecionados pela biblioteca. **Baixar leitura** salva um JSON de uso interno. No Hub publicado, **Importar leitura** abre esse JSON na memória da aba, sem transferi-lo ao site. Os MP4 continuam disponíveis na prévia local.
 
 Nenhuma chave, MP4 ou leitura foi incluída no Git. A consulta automática no Hub publicado ainda requer uma função autenticada ou serviço equivalente, seguindo o padrão Firebase/Supabase do CRM e com acesso autorizado às fontes privadas.
+
+## Dentro do Hub (desde 10/12/2026)
+
+- As telas abrem **dentro do Hub**, num quadro, pelo menu do Hub: `hub/#operacao` (Alertas), `#agenda`, `#videos`, `#metricas`,
+  `#conexoes`, `#gasto-meta`, `#pastas` e `#planilha`. O Hub carrega `operacao/?embutido=1#<tela>`, e o menu próprio daqui fica escondido.
+- Um endereço antigo (`hub/operacao/#fontes`) leva para o novo (`hub/#planilha`). Só a prévia local (localhost) abre a página sozinha.
+- **Planilha do time** mostra a última data de cada aba com um semáforo e o espaço do Google. Os dados vêm da parte `planilha` da leitura,
+  enviada pelo OpenBot (`Shared/candeia-tec/ferramentas/planilha_saude.js`). Leitura com mais de 1 dia aparece em cinza.

@@ -106,3 +106,13 @@ tr.clicavel:focus-visible{outline-offset:-2px}
   main{padding:1.2rem 1rem 3rem}
   .today-board,.sem-dados .tool-links{grid-template-columns:minmax(0,1fr)}
 }
+/* Dentro do Hub (hub/#agenda…): sem o menu próprio, o Hub mostra o dele */
+.embutido body{display:block}
+.embutido .top{display:none}
+/* Saúde da Planilha do time */
+.sinal{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.85rem;white-space:nowrap}
+.sinal::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:currentColor}
+.sinal.verde{color:var(--ok)}.sinal.amarelo{color:var(--warn)}.sinal.vermelho{color:var(--bad)}.sinal.cinza{color:var(--muted)}
+.cota{padding:.7rem .9rem;border-radius:.6rem;background:var(--soft);margin:.4rem 0 1rem;font-size:.92rem}
+.cota.alerta{background:var(--bad-bg);color:var(--bad);font-weight:700}
+.cota.atencao{color:var(--warn);font-weight:600}

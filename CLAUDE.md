@@ -36,6 +36,24 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Hub em 7 grupos, Voltar e saúde da planilha (10/12/2026)
+- Feitas as 2 propostas do BOSS aprovadas pelo CEO. Registro de cada uma no fim do arquivo, em `OpenBot\Shared\direcao-geral\propostas-candeia-tec\`.
+- **Hub:**
+  - cada tela tem endereço próprio (`hub/#leads`, `#financeiro`…): o Voltar do navegador e do celular funciona, e recarregar mantém a tela;
+  - **Buscar tela** no alto do menu (atalho `/`);
+  - menu em 7 grupos: Hoje, Vendas, Dinheiro, Conteúdo, Produtos, Empresa, Sistema. Só um grupo fica aberto por vez, e no celular ele fecha depois de escolher;
+  - a mudança foi feita **por cima do redesenho do pen.dev** (CRM novo, com "Faça agora" e próximo passo), que estava sem commit.
+- **Operação dentro do Hub:**
+  - as telas de `hub/operacao/` abrem num quadro dentro do Hub (`#agenda`, `#videos`, `#metricas`, `#pastas`, `#planilha`…);
+  - os endereços antigos levam para os novos.
+  - Na hora de mexer em `go()`: `assets/lojas.js` embrulha essa função e precisa repassar `opts`.
+- **Planilha do time** (`hub/#planilha`): semáforo por aba e espaço no Google.
+  - Banco: `hub_operacao_gravar_planilha` (migração `20261210_hub_operacao_planilha.sql`). A leitura completa do PC preserva a parte "planilha".
+  - Função: `hub-operacao` v12.
+  - 1ª leitura gravada em 10/12: tudo em dia, e o Google com 242,7 GB de 2.199 GB.
+  - **Falta o Instalador** ligar o envio automático (`planilha_saude.js` pelo Executor + POST) e a linha no relatório das 21h30.
+    Pedido: `OpenBot\Shared\direcao-geral\pedido-instalador-saude-planilha-2026-12-10.md`. Sem envio por 24 h, a tela fica cinza.
+
 ## Onde paramos — Diretor BOSS do OpenBot propõe mudanças (09/12/2026)
 - O **Diretor Geral - BOSS** (OpenBot, `agent-60493246…`) agora **lê** este repositório: só esta pasta, sem editar. Ficam
   bloqueados `Chaves Privadas`, `.git`, `.env` e arquivos de chave. A regra está nas instruções dele (`AGENTS.md`, seção
@@ -114,7 +132,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   (`cache_externo` vazio, nenhuma chamada a `hub-funil` nas últimas 24 h).
 - **CRM:** 402 contatos e 13 eventos; **nenhum evento da Kiwify ainda** → conferir a primeira venda real quando chegar.
 - Demais pendências sem mudança: YCloud #3912, Brevo para candeiatec.com.br, token só leitura do Meta (opcional),
-  assinatura da Kiwify antes de mensagem automática de carrinho, decisões do Hub (menu de 7 itens) e UTM.
+  assinatura da Kiwify antes de mensagem automática de carrinho e UTM. (Menu de 7 itens: feito em 10/12.)
 
 ## Onde paramos (30/11/2026, noite)
 - **Pastas do PC 00 a 13 criadas.** `09-CRM` e `10-OPENBOT` têm cada uma um clone do Candeia_Tec (cuidado: 3 cópias do
