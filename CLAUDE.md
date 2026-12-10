@@ -46,6 +46,9 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
     Em 10/12: nenhum evento do Frei ainda (0 vendas na Kiwify em 90 dias). O webhook `kiwify-crm` vale para todos os produtos e o produto ativo do checkout já está ligado à marca.
 - **Depende do Solano:** salvar `ENXOVAL_SERVICE_ROLE_KEY` e `STUDIO_SERVICE_ROLE_KEY` nos Secrets do Supabase do CRM. Até lá as abas do Enxoval e do Studio mostram o aviso de chave faltando.
   As mesmas chaves ligam a importação de cadastros desses apps para Hub → Leads (`crm-cadastros`).
+- **Premium do Enxoval vem da RevenueCat** (`hub-funil-apps` v4): o app cobra no iPhone e no Google Play pela RevenueCat e não grava a compra
+  na tabela `entitlements`, por isso a 1ª assinatura (iPhone, 07/12) não aparecia. **Depende do Solano:** criar na RevenueCat uma chave secreta v2
+  só de leitura e salvar como `REVENUECAT_API_KEY` nos Secrets do CRM. Sem ela, a nota do funil avisa que o Premium está incompleto.
 - **Origem nos leads** (pedido confirmado pelo Solano): `crm-cadastros` v2 grava nos cadastros do Enxoval `origem_app` ("Como você chegou até aqui?"), `pais` e `idioma`;
   `hub-leads` v11 devolve `como_chegou` (essa resposta ou o utm_source). Hub → Leads mostra "veio por …" e tem o filtro "Todas as origens".
   O Meu Studio não pergunta a origem nem guarda UTM, então seus leads ficam sem origem.

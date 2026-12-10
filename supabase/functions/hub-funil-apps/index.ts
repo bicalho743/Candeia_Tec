@@ -4,6 +4,7 @@
 // (marca "frei", gravados pelo fluxo "CRM — Kiwify" do n8n).
 // Cada app tem o próprio Supabase. Esta função lê esses bancos só para CONTAR, com a chave de serviço
 // guardada nos Secrets do CRM (ENXOVAL_SERVICE_ROLE_KEY, STUDIO_SERVICE_ROLE_KEY: as mesmas da crm-cadastros).
+// O Premium do Enxoval vem da RevenueCat (REVENUECAT_API_KEY, chave v2 só de leitura): o app não grava a compra no banco.
 // Devolve só totais (etapas, por origem, por dia): nenhum nome, e-mail ou telefone sai daqui.
 // Contas de teste do dono e das lojas não entram. Resposta guardada 10 min em cache_externo.
 // Deploy com verify_jwt = false: o login é conferido em auth.ts (token do Firebase).
@@ -62,6 +63,27 @@ async function usuariosAuth(sb: SupabaseClient, desde: Date) {
   return m;
 }
 
+// Assinaturas pela RevenueCat (API v2, chave só de leitura REVENUECAT_API_KEY nos Secrets do CRM).
+// O id do cliente na RevenueCat é o id da conta no app. Devolve os ids com assinatura que dá acesso hoje,
+// ou null se a chave não estiver salva.
+async function assinantesRC(projeto: string, ids: string[]): Promise<Set<string> | null> {
+  const chave = Deno.env.get("REVENUECAT_API_KEY");
+  if (!chave) return null;
+  const tem = new Set<string>();
+  for (let i = 0; i < ids.length; i += 8) {
+    await Promise.all(ids.slice(i, i + 8).map(async (id) => {
+      const r = await fetch(`https://api.revenuecat.com/v2/projects/${projeto}/customers/${encodeURIComponent(id)}/subscriptions?environment=production&limit=20`, {
+        headers: { Authorization: `Bearer ${chave}`, Accept: "application/json" }, signal: AbortSignal.timeout(15_000),
+      });
+      if (r.status === 404) return;
+      if (!r.ok) throw new Error(`RevenueCat respondeu ${r.status}`);
+      const j = await r.json();
+      if ((j.items || []).some((s: any) => s.gives_access)) tem.add(id);
+    }));
+  }
+  return tem;
+}
+
 async function lerEnxoval(sb: SupabaseClient, desde: Date): Promise<Leitura> {
   const { data: perfis, error } = await sb.from("profiles")
     .select("id,email,provider,locale,onboarding,community_terms_accepted_at,created_at")
@@ -70,8 +92,13 @@ async function lerEnxoval(sb: SupabaseClient, desde: Date): Promise<Leitura> {
   const validos = (perfis || []).filter((p: any) => !TESTE.test(String(p.email || "")));
   const ids = validos.map((p: any) => p.id);
   const marcou = await quemTem(sb, "items", ids, (q) => q.eq("deleted", false).eq("item->>done", "true"));
+  // O app cobra no iPhone e no Google Play pela RevenueCat e não grava a compra no banco: a fonte certa é a RevenueCat.
+  // A tabela entitlements do app fica só como reserva (planos antigos ou liberados à mão).
   const premium = await quemTem(sb, "entitlements", ids, (q) =>
     q.eq("plan", "premium").neq("store", "mock").or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`));
+  // Se a RevenueCat falhar, o funil sai mesmo assim, com o aviso na nota.
+  const rc = await assinantesRC("projb5850c0b", ids).catch((e) => { console.error("hub-funil-apps RevenueCat", String(e)); return undefined; });
+  for (const id of rc || []) premium.add(id);
   const contas: Conta[] = validos.map((p: any) => ({
     id: p.id, criada: p.created_at,
     origem: String(p.onboarding?.source || "sem_resposta"),
@@ -106,7 +133,10 @@ async function lerEnxoval(sb: SupabaseClient, desde: Date): Promise<Leitura> {
     contas, topo, nome_origem: "Por origem (resposta “Como você chegou até aqui?”)", nome_extra: "Por idioma do app",
     notas: [
       "“Respondeu o questionário” conta aparelhos; quem pula o questionário cria conta sem passar por ele.",
-      "Premium vem da tabela de planos do app (Google Play e Amazon). Compras no iPhone passam pela RevenueCat e podem não aparecer aqui.",
+      rc ? "Premium vem da RevenueCat (iPhone e Google Play): conta com assinatura que dá acesso hoje."
+        : rc === undefined ? "A RevenueCat não respondeu agora: o Premium pode estar faltando. Clique em Atualizar daqui a pouco."
+        : "Falta a chave REVENUECAT_API_KEY nos Secrets do CRM: sem ela o Premium não enxerga as compras do iPhone e do Google Play.",
+      "Assinatura feita sem conta criada no app não entra aqui (a RevenueCat não sabe de qual conta é).",
     ],
   };
 }
