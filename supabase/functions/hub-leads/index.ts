@@ -70,7 +70,7 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
 
-  const [leads, eventos] = await Promise.all([
+  const [leads, eventos, doApp, doUtm] = await Promise.all([
     sb.from("vw_leads")
       .select("id,nome,telefone,email,marcas,origem,etapa,tags,whatsapp_optin,nao_perturbe,responsavel,criado_em,ultimo_contato_em,ultimo_evento,ultimo_produto,ultimo_evento_em,tarefas_abertas,total_comprado")
       .order("ultimo_evento_em", { ascending: false, nullsFirst: false })
@@ -79,10 +79,29 @@ Deno.serve(async (req) => {
       .select("contato_id,marca_id,tipo,fonte,produto_nome,valor,ocorreu_em")
       .order("ocorreu_em", { ascending: false })
       .limit(30),
+    // Como a pessoa chegou: resposta do questionário do app (hoje só o Enxoval pergunta) e etiqueta utm_source.
+    sb.from("eventos").select("contato_id,dados,ocorreu_em").not("dados->>origem_app", "is", null)
+      .order("ocorreu_em", { ascending: true }).limit(5000),
+    sb.from("eventos").select("contato_id,utm,ocorreu_em").not("utm->>utm_source", "is", null)
+      .order("ocorreu_em", { ascending: true }).limit(5000),
   ]);
   if (leads.error || eventos.error) {
     console.error("hub-leads", leads.error || eventos.error);
     return json({ erro: "falha ao ler o CRM" }, 500, origin);
   }
-  return json({ gerado_em: new Date().toISOString(), leads: leads.data, eventos: eventos.data }, 200, origin);
+  // Primeira origem de cada contato (a mais antiga vale: é como a pessoa chegou).
+  const origem: Record<string, { app?: string; utm?: string; pais?: string; idioma?: string }> = {};
+  // Se a leitura da origem falhar, a lista de leads sai mesmo assim (só sem a origem).
+  if (doApp.error || doUtm.error) console.error("hub-leads origem", doApp.error || doUtm.error);
+  for (const e of [...(doApp.data || []), ...(doUtm.data || [])] as Record<string, any>[]) {
+    if (!e.contato_id) continue;
+    const o = (origem[e.contato_id] ||= {});
+    const d = (e.dados || {}) as Record<string, unknown>, u = (e.utm || {}) as Record<string, unknown>;
+    if (!o.app && d.origem_app) o.app = String(d.origem_app);
+    if (!o.pais && d.pais) o.pais = String(d.pais);
+    if (!o.idioma && d.idioma) o.idioma = String(d.idioma);
+    if (!o.utm && u.utm_source) o.utm = String(u.utm_source);
+  }
+  const lista = (leads.data || []).map((l: Record<string, unknown>) => ({ ...l, como_chegou: origem[String(l.id)] || null }));
+  return json({ gerado_em: new Date().toISOString(), leads: lista, eventos: eventos.data }, 200, origin);
 });

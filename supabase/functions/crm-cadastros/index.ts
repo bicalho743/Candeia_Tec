@@ -6,6 +6,7 @@
 //   = segredo PLANNER_FUNIL_CHAVE (o mesmo da função hub-funil). O CRM não acessa o banco do Planner.
 // - Meu Enxoval em Dia e Meu Studio em Dia (Supabase próprios): só se o Solano salvar nos Secrets do CRM
 //   ENXOVAL_SERVICE_ROLE_KEY e STUDIO_SERVICE_ROLE_KEY. Sem eles, o app é pulado e aparece em "faltando".
+// Enxoval: a origem do questionário, o país e o idioma vão em dados (origem_app, pais, idioma); Hub → Leads mostra.
 // Cada conta vira um evento "trial_iniciado" com pedido_id "<app>:<id>", então repetir não duplica.
 // Nada aqui manda mensagem para ninguém.
 
@@ -66,11 +67,13 @@ async function enxoval(dias: number): Promise<Cadastro[] | null> {
   if (!chave) return null;
   const sb = outro(ENXOVAL_URL, chave);
   const desde = Date.now() - dias * 86400_000;
-  const { data, error } = await sb.from("profiles").select("id,name,email,created_at")
+  const { data, error } = await sb.from("profiles").select("id,name,email,locale,onboarding,created_at")
     .gte("created_at", new Date(desde).toISOString()).limit(5000);
   if (error) throw new Error("Enxoval: " + error.message);
   return (data || []).map((p: Record<string, any>) => ({
     app: "enxoval", produto: "Meu Enxoval em Dia", id: p.id, nome: p.name, email: p.email, criada_em: p.created_at,
+    // Resposta do questionário "Como você chegou até aqui?" (o app não tem UTM), país e idioma do app.
+    dados: { origem_app: p.onboarding?.source ?? null, pais: p.onboarding?.country ?? null, idioma: p.locale ?? null },
   }));
 }
 

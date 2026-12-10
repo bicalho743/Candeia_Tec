@@ -1074,6 +1074,7 @@ window.db   = firebase.firestore();
         <select id="ld-segmento" onchange="renderLeads()" class="ld-in" aria-label="Tipo de negócio"><option value="">Todos os tipos</option><option value="planner">Personal organizer</option><option value="meustudio">Salão e studio de beleza</option></select>
         <select id="ld-marca" onchange="renderLeads()" class="ld-in" aria-label="Marca"><option value="">Todas as marcas</option></select>
         <select id="ld-etapa" onchange="renderLeads()" class="ld-in" aria-label="Etapa"><option value="">Todas as etapas</option></select>
+        <select id="ld-origem" onchange="renderLeads()" class="ld-in" aria-label="Como chegou"><option value="">Todas as origens</option></select>
         <button type="button" class="btn btn-g btn-sm" onclick="ldLimpar()">Limpar filtros</button>
       </div>
       <div class="crm-foco" id="ld-foco" hidden></div>
@@ -3617,6 +3618,14 @@ function ldLink(l){
   return '';
 }
 
+// Como a pessoa chegou: resposta do questionário do app (Enxoval) ou a etiqueta utm_source.
+const LD_ORIGENS={instagram:'Instagram',googlePlay:'Google Play',friend:'Amiga ou familiar',tiktok:'TikTok',google:'Google',facebook:'Facebook',youtube:'YouTube',linkedin:'LinkedIn',
+  meta:'Anúncio Meta',ig:'Instagram',fb:'Facebook'};
+const LD_PAISES={BR:'Brasil',PT:'Portugal',US:'Estados Unidos',ES:'Espanha',MX:'México',AR:'Argentina'};
+function ldOrigem(l){const c=l.como_chegou||{};const k=c.app||c.utm;return k?(LD_ORIGENS[k]||LD_ORIGENS[String(k).toLowerCase()]||k):'';}
+function ldOrigemTxt(l){const c=l.como_chegou||{},o=ldOrigem(l);if(!o)return '';
+  const pais=c.pais&&c.pais!=='BR'?(LD_PAISES[c.pais]||c.pais):'', idioma=c.idioma&&c.idioma!=='pt'?({en:'inglês',es:'espanhol'}[c.idioma]||c.idioma):'';
+  return 'veio por '+o+(c.app?'':' (etiqueta)')+[pais,idioma&&'app em '+idioma].filter(Boolean).map(x=>' · '+x).join('');}
 function ldFiltros(){
   const ms=new Set();
   (LD.leads||[]).forEach(l=>(l.marcas||[]).forEach(m=>ms.add(m)));
@@ -3624,6 +3633,8 @@ function ldFiltros(){
     el.innerHTML=`<option value="">${first}</option>`+vals.map(v=>`<option value="${safeText(v)}">${safeText(ldNome(map,v))}</option>`).join('');el.value=cur;};
   fill('ld-marca',[...ms].sort(),LD_MARCAS,'Todas as marcas');
   fill('ld-etapa',Object.keys(LD_ETAPAS),LD_ETAPAS,'Todas as etapas');
+  const os=[...new Set((LD.leads||[]).map(ldOrigem).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt'));
+  fill('ld-origem',[...os,'—'],{'—':'Sem origem registrada'},'Todas as origens');
 }
 function crmTab(t){
   if(t==='funil'||t.startsWith('funil-')){go(t);return;}
@@ -3647,7 +3658,7 @@ function ldToggleFiltros(force){
   p.hidden=!abrir; bt.setAttribute('aria-expanded',abrir?'true':'false');
 }
 function ldLimpar(){
-  ['ld-segmento','ld-marca','ld-etapa','ld-busca'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  ['ld-segmento','ld-marca','ld-etapa','ld-origem','ld-busca'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
   LD_FOCO=''; renderLeads();
 }
 function ldEtapa(e){
@@ -3713,16 +3724,16 @@ function renderLeads(){
   const fs=document.getElementById('ld-segmento').value;
   const all=((LD&&LD.leads)||[]).filter(l=>(!ft||(ft==='prospects'?ldProspect(l):!ldProspect(l)))&&(!fs||(l.tags||[]).includes(fs)));
   const q=(document.getElementById('ld-busca').value||'').trim().toLowerCase();
-  const fm=document.getElementById('ld-marca').value, fe=document.getElementById('ld-etapa').value;
+  const fm=document.getElementById('ld-marca').value, fe=document.getElementById('ld-etapa').value, fo=document.getElementById('ld-origem').value;
   const naEtapa=l=>!fe||(fe==='cliente'?(l.etapa==='cliente'||l.etapa==='recorrente'):l.etapa===fe);
   const noFoco=p=>!LD_FOCO||(LD_FOCO==='acoes'?p.prio<=4:p.prio===5);
   const rows=all.map(l=>({l,p:ldPasso(l)}))
-    .filter(({l,p})=>(!fm||(l.marcas||[]).includes(fm))&&naEtapa(l)&&noFoco(p)&&(!q||[l.nome,l.email,l.telefone].some(x=>String(x||'').toLowerCase().includes(q))))
+    .filter(({l,p})=>(!fm||(l.marcas||[]).includes(fm))&&(!fo||(fo==='—'?!ldOrigem(l):ldOrigem(l)===fo))&&naEtapa(l)&&noFoco(p)&&(!q||[l.nome,l.email,l.telefone].some(x=>String(x||'').toLowerCase().includes(q))))
     .sort((a,b)=>a.p.prio-b.p.prio||new Date(b.l.ultimo_evento_em||b.l.criado_em||0)-new Date(a.l.ultimo_evento_em||a.l.criado_em||0));
   ldRenderEtapas(all);
   ldRenderAcoes();
   crmTabsSync();
-  const nf=[fs,fm,fe].filter(Boolean).length;
+  const nf=[fs,fm,fe,fo].filter(Boolean).length;
   document.getElementById('ld-filtros-n').textContent=nf?` (${nf})`:'';
   const foco=document.getElementById('ld-foco');
   foco.hidden=!LD_FOCO;
@@ -3730,7 +3741,7 @@ function renderLeads(){
   if(!LD){body.innerHTML='<tr><td colspan="5" class="ld-vazio">—</td></tr>';}
   else if(!rows.length){body.innerHTML=`<tr><td colspan="5" class="ld-vazio">${all.length?'Nenhum contato com esse filtro.':'Ainda não há contatos aqui. Eles aparecem quando chegar a primeira venda ou lead.'}</td></tr>`;}
   else body.innerHTML=rows.map(({l,p})=>`<tr>
-    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([(l.marcas||[]).map(m=>ldNome(LD_MARCAS,m)).join(', '),l.email||l.telefone].filter(Boolean).join(' · '))}</div>${ldProspect(l)?`<div class="ld-sub">prospect · ${safeText((l.tags||[]).filter(t=>t!=='prospect').map(t=>({planner:'personal organizer',meustudio:'salão / studio de beleza'})[t]||t).join(', '))}</div>`:''}</td>
+    <td><div class="ld-nome">${safeText(l.nome||'(sem nome)')}</div><div class="ld-sub">${safeText([(l.marcas||[]).map(m=>ldNome(LD_MARCAS,m)).join(', '),l.email||l.telefone].filter(Boolean).join(' · '))}</div>${ldOrigemTxt(l)?`<div class="ld-sub">${safeText(ldOrigemTxt(l))}</div>`:''}${ldProspect(l)?`<div class="ld-sub">prospect · ${safeText((l.tags||[]).filter(t=>t!=='prospect').map(t=>({planner:'personal organizer',meustudio:'salão / studio de beleza'})[t]||t).join(', '))}</div>`:''}</td>
     <td><span class="ld-pill e-${safeText(l.etapa)}">${safeText(ldNome(LD_ETAPAS,l.etapa))}</span></td>
     <td class="crm-passo${p.prio<=4?' urg':''}">${safeText(p.txt)}${p.prio<=5?ldLink(l):''}</td>
     <td>${l.ultimo_evento?safeText(ldNome(LD_EVENTOS,l.ultimo_evento)):'—'}<div class="ld-sub">${safeText([l.ultimo_produto,ldTempo(l.ultimo_evento_em)].filter(Boolean).join(' · '))}</div></td>
