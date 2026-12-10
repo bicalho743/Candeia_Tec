@@ -714,6 +714,8 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .crm-lista td:first-child{min-width:190px}
 .crm-lista .ld-sub{word-break:normal;overflow-wrap:anywhere}
 .crm-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--bg3);border-radius:var(--r2)}
+/* Com os funis dos apps são 6 abas: no celular a faixa rola para o lado */
+.crm-tabs{max-width:100%;overflow-x:auto;scrollbar-width:none}.crm-tabs::-webkit-scrollbar{display:none}.crm-tabs button{white-space:nowrap;flex:0 0 auto}
 .crm-tabs button{border:0;background:none;padding:7px 14px;border-radius:8px;font:600 13.5px var(--sans);color:var(--tx2);cursor:pointer;transition:all .15s}
 .crm-tabs button:hover{color:var(--tx)}
 .crm-tabs button.on{background:var(--bg1);color:var(--tx);box-shadow:var(--shadow)}
@@ -1050,7 +1052,7 @@ window.db   = firebase.firestore();
 
 <!-- LEADS (CRM) -->
 <div class="page" id="page-leads">
-  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button></div></div>
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button><button type="button" role="tab" data-crm-tab="funil-enxoval" onclick="crmTab('funil-enxoval')">Funil do Enxoval</button><button type="button" role="tab" data-crm-tab="funil-studio" onclick="crmTab('funil-studio')">Funil do Meu Studio</button><button type="button" role="tab" data-crm-tab="funil-frei" onclick="crmTab('funil-frei')">Funil do Frei Miguel</button></div></div>
   <div class="ph">
     <div><div class="pt">CRM</div><div class="ps">Quem precisa de você hoje e em que etapa cada contato está</div></div>
   </div>
@@ -1129,7 +1131,7 @@ window.db   = firebase.firestore();
 
 <!-- FUNIL DO PLANNER -->
 <div class="page" id="page-funil">
-  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button></div></div>
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button><button type="button" role="tab" data-crm-tab="funil-enxoval" onclick="crmTab('funil-enxoval')">Funil do Enxoval</button><button type="button" role="tab" data-crm-tab="funil-studio" onclick="crmTab('funil-studio')">Funil do Meu Studio</button><button type="button" role="tab" data-crm-tab="funil-frei" onclick="crmTab('funil-frei')">Funil do Frei Miguel</button></div></div>
   <div class="ph">
     <div><div class="pt">Funil do Planner</div><div class="ps">Contas novas do Planner Organiza, etapa por etapa, até assinar</div></div>
     <div class="pa ld-pa">
@@ -1150,6 +1152,48 @@ window.db   = firebase.firestore();
   <p class="ld-sect">Por dia de cadastro</p>
   <div class="ld-card" id="fn-dia"></div>
   <p class="ld-foot" id="fn-foot"></p>
+</div>
+
+<!-- FUNIL DO ENXOVAL -->
+<div class="page fa-page" id="page-funil-enxoval">
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button><button type="button" role="tab" data-crm-tab="funil-enxoval" onclick="crmTab('funil-enxoval')">Funil do Enxoval</button><button type="button" role="tab" data-crm-tab="funil-studio" onclick="crmTab('funil-studio')">Funil do Meu Studio</button><button type="button" role="tab" data-crm-tab="funil-frei" onclick="crmTab('funil-frei')">Funil do Frei Miguel</button></div></div>
+  <div class="ph">
+    <div><div class="pt">Funil do Enxoval</div><div class="ps">Quem respondeu o questionário e criou conta no Meu Enxoval em Dia, etapa por etapa, até o Premium</div></div>
+    <div class="pa ld-pa">
+      <select id="fa-dias-enxoval" class="ld-in" onchange="loadFunilApp('enxoval',false)" aria-label="Período"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option></select>
+      <button class="btn btn-p btn-sm" onclick="loadFunilApp('enxoval',true)">Atualizar</button>
+    </div>
+  </div>
+  <div id="fa-msg-enxoval" class="ld-msg" hidden></div>
+  <div id="fa-corpo-enxoval"></div>
+</div>
+
+<!-- FUNIL DO MEU STUDIO -->
+<div class="page fa-page" id="page-funil-studio">
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button><button type="button" role="tab" data-crm-tab="funil-enxoval" onclick="crmTab('funil-enxoval')">Funil do Enxoval</button><button type="button" role="tab" data-crm-tab="funil-studio" onclick="crmTab('funil-studio')">Funil do Meu Studio</button><button type="button" role="tab" data-crm-tab="funil-frei" onclick="crmTab('funil-frei')">Funil do Frei Miguel</button></div></div>
+  <div class="ph">
+    <div><div class="pt">Funil do Meu Studio</div><div class="ps">Contas novas do Meu Studio em Dia, etapa por etapa, até assinar o Pro</div></div>
+    <div class="pa ld-pa">
+      <select id="fa-dias-studio" class="ld-in" onchange="loadFunilApp('studio',false)" aria-label="Período"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option></select>
+      <button class="btn btn-p btn-sm" onclick="loadFunilApp('studio',true)">Atualizar</button>
+    </div>
+  </div>
+  <div id="fa-msg-studio" class="ld-msg" hidden></div>
+  <div id="fa-corpo-studio"></div>
+</div>
+
+<!-- FUNIL DO FREI MIGUEL -->
+<div class="page fa-page" id="page-funil-frei">
+  <div class="crm-nav"><div class="crm-tabs" role="tablist" aria-label="CRM"><button type="button" role="tab" data-crm-tab="leads" onclick="crmTab('leads')">Leads</button><button type="button" role="tab" data-crm-tab="prospects" onclick="crmTab('prospects')">Prospects</button><button type="button" role="tab" data-crm-tab="funil" onclick="crmTab('funil')">Funil do Planner</button><button type="button" role="tab" data-crm-tab="funil-enxoval" onclick="crmTab('funil-enxoval')">Funil do Enxoval</button><button type="button" role="tab" data-crm-tab="funil-studio" onclick="crmTab('funil-studio')">Funil do Meu Studio</button><button type="button" role="tab" data-crm-tab="funil-frei" onclick="crmTab('funil-frei')">Funil do Frei Miguel</button></div></div>
+  <div class="ph">
+    <div><div class="pt">Funil do Frei Miguel</div><div class="ps">Pessoas que chegaram ao checkout do Frei Miguel na Kiwify, até a compra</div></div>
+    <div class="pa ld-pa">
+      <select id="fa-dias-frei" class="ld-in" onchange="loadFunilApp('frei',false)" aria-label="Período"><option value="7">7 dias</option><option value="14">14 dias</option><option value="30" selected>30 dias</option><option value="60">60 dias</option></select>
+      <button class="btn btn-p btn-sm" onclick="loadFunilApp('frei',true)">Atualizar</button>
+    </div>
+  </div>
+  <div id="fa-msg-frei" class="ld-msg" hidden></div>
+  <div id="fa-corpo-frei"></div>
 </div>
 
 <!-- CAMPANHAS -->
@@ -1977,7 +2021,7 @@ function go(p, opts){
   document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));
   document.getElementById(op?'page-op':'page-'+p).classList.add('active');
   if(op) abrirOp(p);
-  const key = p === 'funil' ? 'leads' : p;
+  const key = (p === 'funil' || p.startsWith('funil-')) ? 'leads' : p;
   const activeItem = document.querySelector(`.ni[onclick="go('${key}')"]`);
   if (activeItem) {
     activeItem.classList.add('active');
@@ -1995,6 +2039,7 @@ function go(p, opts){
   document.querySelector('.main')?.scrollTo(0,0);
   if(p==='leads') loadLeads(false);
   if(p==='funil') loadFunil(false);
+  if(p.startsWith('funil-')) loadFunilApp(p.slice(6),false);
   if(p==='atendimento') loadAtendimento();
   crmTabsSync();
 }
@@ -2015,7 +2060,7 @@ document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggl
 }));
 
 // Buscar tela: atalho "/" ou o botão no alto do menu
-const BUSCA_EXTRA={leads:'crm leads funil contatos clientes',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
+const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
   dashboard:'painel antigo',atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
   metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',pipeline:'produção conteúdo',ideias:'ideias',marketing:'plano marketing',
   portfolio:'produtos apps canais',lojas:'app store play google apple',projetos:'projetos',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
@@ -3581,7 +3626,7 @@ function ldFiltros(){
   fill('ld-etapa',Object.keys(LD_ETAPAS),LD_ETAPAS,'Todas as etapas');
 }
 function crmTab(t){
-  if(t==='funil'){go('funil');return;}
+  if(t==='funil'||t.startsWith('funil-')){go(t);return;}
   document.getElementById('ld-tipo').value=t==='prospects'?'prospects':'leads';
   LD_FOCO='';
   const et=document.getElementById('ld-etapa'); if(et) et.value='';
@@ -3591,8 +3636,10 @@ function crmTab(t){
 function crmTabsSync(){
   const f=document.getElementById('page-funil'), tp=document.getElementById('ld-tipo');
   if(!f||!tp) return;
-  const t=f.classList.contains('active')?'funil':(tp.value==='prospects'?'prospects':'leads');
-  document.querySelectorAll('[data-crm-tab]').forEach(b=>{const on=b.dataset.crmTab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  const ativa=(document.querySelector('.page.active')?.id||'').replace('page-','');
+  const t=ativa.startsWith('funil')?ativa:(tp.value==='prospects'?'prospects':'leads');
+  document.querySelectorAll('[data-crm-tab]').forEach(b=>{const on=b.dataset.crmTab===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');
+    if(on&&b.offsetParent){const fx=b.parentElement;fx.scrollLeft=b.offsetLeft-(fx.clientWidth-b.offsetWidth)/2;}});
 }
 function ldToggleFiltros(force){
   const p=document.getElementById('ld-filtros'), bt=document.getElementById('ld-filtros-bt');
@@ -3783,6 +3830,52 @@ function renderFunil(){
     dias.map(x=>{const b=x.ativacao||{},q=x.teste_e_pagamento||{};return `<tr><td>${fnDia(x.data)}</td>${[x.cadastros,b.precificacao_salva,b.primeiro_cliente,b.primeira_proposta,b.primeiro_pdf_proposta,q.viram_planos,q.assinaram].map(n=>`<td class="ld-num">${n?hubNum(n):'<span class="ld-sub">–</span>'}</td>`).join('')}</tr>`;}).join('')
   }</tbody></table></div>`:'<div class="ld-vazio">Nenhuma conta no período.</div>');
   const c=d._cache;set('fn-foot',c?`Leitura de ${ldData(c.em)}${c.fresco?'':' (antiga)'}. Os números são calculados pelo Planner; o CRM só mostra.`:'');
+}
+
+// ---------- Funis do Enxoval, do Meu Studio e do Frei Miguel ----------
+// Função "hub-funil-apps": lê o banco de cada app (ou os eventos da Kiwify no CRM, no Frei) e devolve só totais.
+let FA={}, faLoading={};
+const FA_NOMES={instagram:'Instagram',googlePlay:'Google Play (loja)',friend:'Indicação',tiktok:'TikTok',google:'Google (busca)',facebook:'Facebook',youtube:'YouTube',linkedin:'LinkedIn',
+  sem_resposta:'Não respondeu',sem_etiqueta:'Sem etiqueta de origem',email:'E-mail e senha',apple:'Apple',pt:'Português',en:'Inglês',es:'Espanhol'};
+async function loadFunilApp(app,force){
+  const dias=document.getElementById('fa-dias-'+app).value, k=app+'_'+dias;
+  if(faLoading[app]) return;
+  if(FA[k]&&!force) return renderFunilApp(app);
+  faLoading[app]=true;hubMsg('fa-msg-'+app,'Carregando o funil...');
+  try{FA[k]=await hubFetch('hub-funil-apps',force?{app,dias,atualizar:'1'}:{app,dias},60000);hubMsg('fa-msg-'+app,FA[k]._cache&&FA[k]._cache.aviso?FA[k]._cache.aviso:'');}
+  catch(e){FA[k]=null;hubMsg('fa-msg-'+app,'Não foi possível ler o funil: '+e.message,'warn');}
+  finally{faLoading[app]=false;renderFunilApp(app);}
+}
+function faEtapas(etapas,t){
+  if(!etapas.length) return [];
+  const tot=Number(t[etapas[0].chave])||0;
+  return tot?etapas.map((e,i)=>{const n=Number(t[e.chave])||0,ant=i?Number(t[etapas[i-1].chave])||0:0;
+    return {rotulo:e.rotulo,n,pct_total:n/tot*100,pct_anterior:i&&ant?n/ant*100:null};}):[];
+}
+function faGrupos(etapas,g){
+  // Grupo sem a 1ª etapa (ex.: idioma não existe no questionário): começa na primeira etapa com gente.
+  const desde=t=>{const i=etapas.findIndex(e=>Number(t[e.chave]));return i<0?[]:etapas.slice(i);};
+  const ents=(g&&g.grupos||[]).map(x=>[FA_NOMES[x.nome]||x.nome,faEtapas(desde(x.total),x.total)]).filter(([,et])=>et.length);
+  if(!ents.length) return '<div class="ld-vazio">Sem dados.</div>';
+  return ents.map(([k,et])=>`<div class="fn-grp"><div class="fn-grp-t">${safeText(k)} <span class="ld-sub">${hubNum(et[0].n)}</span></div>${fnBarras(et.slice(1),et[0].n)}</div>`).join('');
+}
+function renderFunilApp(app){
+  const el=document.getElementById('fa-corpo-'+app); if(!el) return;
+  const d=FA[app+'_'+document.getElementById('fa-dias-'+app).value];
+  if(!d||!Array.isArray(d.etapas)){el.innerHTML='';return;}
+  const et=d.etapas, t=d.total||{}, per=d.periodo||{}, ult=et[et.length-1], ini=et[0];
+  const dias=(d.por_dia||[]).filter(x=>et.some(e=>x.total[e.chave])).reverse();
+  el.innerHTML=`<p class="fn-resumo"><b>${hubNum(t[ini.chave])}</b> ${safeText(ini.rotulo.toLowerCase())} de ${fnDia(per.de)} a ${fnDia(per.ate)} · <b>${hubNum(t[ult.chave])}</b> ${safeText(ult.rotulo.toLowerCase())}${t[ini.chave]?` (${fmtPct(t[ult.chave]/t[ini.chave]*100)})`:''}</p>
+  <div class="ld-card fn-card"><div class="fn-head"><span>Etapa</span><span></span><span class="ld-num">Pessoas</span><span class="ld-num">% do total</span><span class="ld-num">% da anterior</span></div>${fnBarras(faEtapas(et,t))}</div>
+  <div class="${d.por_extra?'fn-2col':''}">
+    <div><p class="ld-sect">${safeText(d.por_origem?.titulo||'Por origem')}</p><div class="ld-card fn-card">${faGrupos(et,d.por_origem)}</div></div>
+    ${d.por_extra?`<div><p class="ld-sect">${safeText(d.por_extra.titulo)}</p><div class="ld-card fn-card">${faGrupos(et,d.por_extra)}</div></div>`:''}
+  </div>
+  <p class="ld-sect">Por dia</p>
+  <div class="ld-card">${dias.length?`<div class="ld-wrap"><table class="ld-table"><thead><tr><th>Dia</th>${et.map(e=>`<th class="ld-num">${safeText(e.rotulo)}</th>`).join('')}</tr></thead><tbody>${
+    dias.map(x=>`<tr><td>${fnDia(x.data)}</td>${et.map(e=>`<td class="ld-num">${x.total[e.chave]?hubNum(x.total[e.chave]):'<span class="ld-sub">–</span>'}</td>`).join('')}</tr>`).join('')
+  }</tbody></table></div>`:'<div class="ld-vazio">Nada no período.</div>'}</div>
+  <p class="ld-foot">${(d.notas||[]).map(safeText).join(' ')}${d._cache?` Leitura de ${ldData(d._cache.em)}${d._cache.fresco?'':' (antiga)'}.`:''}</p>`;
 }
 
 // ---------- Campanhas ----------

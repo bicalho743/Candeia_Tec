@@ -36,6 +36,17 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Funis do Enxoval, Meu Studio e Frei Miguel no Hub (10/12/2026)
+- Pedido do Solano pela sessão 03. Hub → CRM e funil ganhou as abas **Funil do Enxoval**, **Funil do Meu Studio** e **Funil do Frei Miguel**,
+  ao lado do Funil do Planner (`hub/#funil-enxoval`, `#funil-studio`, `#funil-frei`): etapas com barras, maior queda, por origem, por dia e 7/14/30/60 dias.
+- Função `hub-funil-apps` (v1, só totais, cache de 10 min em `cache_externo`, chaves `funil_<app>_<dias>`):
+  - **Enxoval:** questionário (aparelhos em `onboarding_drafts`) → conta → marcou 1º item → comunidade → Premium (`entitlements`, sem `mock`). Origem = resposta "Como você chegou até aqui?"; também por idioma.
+  - **Meu Studio:** conta → 1º serviço → 1ª cliente → 1º atendimento → link de agendamento → pedido pelo link → Pro ativo. O app não guarda origem: a quebra é pela forma de entrar (e-mail, Google, Apple).
+  - **Frei Miguel:** não tem app nem banco; o funil sai dos eventos do CRM com marca `frei` (Kiwify → n8n "CRM — Kiwify"): chegou → checkout → Pix/boleto → comprou → sem reembolso, por utm_source e utm_campaign.
+    Em 10/12: nenhum evento do Frei ainda (0 vendas na Kiwify em 90 dias). O webhook `kiwify-crm` vale para todos os produtos e o produto ativo do checkout já está ligado à marca.
+- **Depende do Solano:** salvar `ENXOVAL_SERVICE_ROLE_KEY` e `STUDIO_SERVICE_ROLE_KEY` nos Secrets do Supabase do CRM. Até lá as abas do Enxoval e do Studio mostram o aviso de chave faltando.
+  As mesmas chaves ligam a importação de cadastros desses apps para Hub → Leads (`crm-cadastros`).
+
 ## Onde paramos — Hub em 7 grupos, Voltar e saúde da planilha (10/12/2026)
 - Feitas as 2 propostas do BOSS aprovadas pelo CEO. Registro de cada uma no fim do arquivo, em `OpenBot\Shared\direcao-geral\propostas-candeia-tec\`.
 - **Hub:**
