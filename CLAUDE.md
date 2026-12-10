@@ -51,8 +51,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   - Banco: `hub_operacao_gravar_planilha` (migração `20261210_hub_operacao_planilha.sql`). A leitura completa do PC preserva a parte "planilha".
   - Função: `hub-operacao` v12.
   - 1ª leitura gravada em 10/12: tudo em dia, e o Google com 242,7 GB de 2.199 GB.
-  - **Falta o Instalador** ligar o envio automático (`planilha_saude.js` pelo Executor + POST) e a linha no relatório das 21h30.
-    Pedido: `OpenBot\Shared\direcao-geral\pedido-instalador-saude-planilha-2026-12-10.md`. Sem envio por 24 h, a tela fica cinza.
+  - Envio automático **ligado pelo Instalador** (Coletor de Agenda, de hora em hora no minuto 20, 06h20–23h20) com a chave do cofre do PC;
+    alerta no relatório das 21h30. Registro: `OpenBot\Shared\direcao-geral\pedido-instalador-saude-planilha-2026-12-10.md`. Sem envio por 24 h, a tela fica cinza.
 
 ## Onde paramos — Diretor BOSS do OpenBot propõe mudanças (09/12/2026)
 - O **Diretor Geral - BOSS** (OpenBot, `agent-60493246…`) agora **lê** este repositório: só esta pasta, sem editar. Ficam
