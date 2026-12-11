@@ -38,7 +38,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 
 ## Onde paramos — Relatório impresso e leads de ontem (11/12/2026)
 - Pedido do CEO pelo Diretor Geral: relatório diário **impresso** (1 página A4, Canon G3010 padrão) em `OpenBot\Shared\candeia-tec\ferramentas\relatorio_impresso.py`
-  (+ `relatorio_impresso_campanhas.js` no Executor e `relatorio_impresso_config.json`). Comando no `LEIA-ME.md` da mesma pasta. Impressão de teste ainda não feita.
+  (+ `relatorio_impresso_campanhas.js` no Executor e `relatorio_impresso_config.json`). Comando no `LEIA-ME.md` da mesma pasta. Sai às **07h30** (rotina do Diretor Geral) e mostra **ontem** como coluna principal;
+  postagens com uma linha por perfil e rede (vermelho = rede sem post ontem e hoje) e média de views dos 5 últimos posts. Impressão de teste não pedida.
 - Seção 5 "Leads do Hub de ontem por app" (pedido do CEO pela sessão 03): função nova **`relatorio-leads`** v1 no CRM, só contagens por app, país e idioma
   (EUA e inglês sempre visíveis). Acesso com `Authorization: Bearer` + `HUB_OPERACAO_WRITER_KEY` (a mesma chave da rotina do PC; sem chave = 401).
 - Perfil EUA do Enxoval (Baby Season, @babyseasonapp): "não criado" em 11/12; quem cria é o Solano. Trocar a situação no `relatorio_impresso_config.json`.
