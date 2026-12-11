@@ -36,6 +36,13 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Relatório impresso e leads de ontem (11/12/2026)
+- Pedido do CEO pelo Diretor Geral: relatório diário **impresso** (1 página A4, Canon G3010 padrão) em `OpenBot\Shared\candeia-tec\ferramentas\relatorio_impresso.py`
+  (+ `relatorio_impresso_campanhas.js` no Executor e `relatorio_impresso_config.json`). Comando no `LEIA-ME.md` da mesma pasta. Impressão de teste ainda não feita.
+- Seção 5 "Leads do Hub de ontem por app" (pedido do CEO pela sessão 03): função nova **`relatorio-leads`** v1 no CRM, só contagens por app, país e idioma
+  (EUA e inglês sempre visíveis). Acesso com `Authorization: Bearer` + `HUB_OPERACAO_WRITER_KEY` (a mesma chave da rotina do PC; sem chave = 401).
+- Perfil EUA do Enxoval (Baby Season, @babyseasonapp): "não criado" em 11/12; quem cria é o Solano. Trocar a situação no `relatorio_impresso_config.json`.
+
 ## Onde paramos — Funis do Enxoval, Meu Studio e Frei Miguel no Hub (10/12/2026)
 - Pedido do Solano pela sessão 03. Hub → CRM e funil ganhou as abas **Funil do Enxoval**, **Funil do Meu Studio** e **Funil do Frei Miguel**,
   ao lado do Funil do Planner (`hub/#funil-enxoval`, `#funil-studio`, `#funil-frei`): etapas com barras, maior queda, por origem, por dia e 7/14/30/60 dias.
