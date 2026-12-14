@@ -5,7 +5,6 @@ import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 const FIREBASE_PROJECT = "corujalabs-hub";
 export const PERMITIDOS = new Set([
   "candeiatec.app@gmail.com",
-  "corujalabs.dev@gmail.com",
   "solanobicalho@gmail.com",
 ]);
 const ORIGENS = new Set([
