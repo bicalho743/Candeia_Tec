@@ -13,7 +13,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 const FIREBASE_PROJECT = "corujalabs-hub";
 const PERMITIDOS = new Set([
   "candeiatec.app@gmail.com",
-  "corujalabs.dev@gmail.com",
   "solanobicalho@gmail.com",
 ]);
 const ORIGENS = new Set([
