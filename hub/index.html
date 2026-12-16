@@ -1094,7 +1094,7 @@ window.db   = firebase.firestore();
     <div><div class="pt">Atendimento</div><div class="ps">As assistentes virtuais de WhatsApp: Clara (Planner) e Lívia (Tâmara)</div></div>
     <div class="pa ld-pa"><button class="btn btn-p btn-sm" onclick="loadAtendimento()">Atualizar</button></div>
   </div>
-  <div class="ld-msg info">Área exclusiva. As duas assistentes rodam no PC do Solano: o status e os botões só funcionam abertos nesse computador. Nenhuma conversa ou número de cliente fica aqui.</div>
+  <div class="ld-msg info">Área exclusiva. As duas assistentes rodam no PC do Solano, que manda a situação delas para cá a cada 2 minutos: dá para ver de qualquer lugar. Os botões "Abrir" funcionam no próprio PC ou pelo Tailscale. Nenhuma conversa ou número de cliente fica aqui.</div>
   <div class="fn-2col">
     <div class="ld-card at-card">
       <div class="at-top"><div><div class="at-nome">Lívia</div><div class="at-marca">Tâmara Cavalcante · Personal Organizer</div></div><span class="at-st" id="at-livia-st">verificando…</span></div>
@@ -2109,20 +2109,31 @@ document.addEventListener('keydown',e=>{
 
 // Atendimento: status das assistentes que rodam no PC do Solano
 function atSt(id,txt,cls){const e=document.getElementById(id); if(!e) return; e.textContent=txt; e.className='at-st '+cls;}
+// Desde 16/12/2026 a situação vem da função hub-assistentes (o PC manda a cada 2 min), então funciona fora do PC.
 async function loadAtendimento(){
   atSt('at-livia-st','verificando…',''); atSt('at-clara-st','verificando…','');
-  document.getElementById('at-livia-num').textContent='';
-  try{
-    const r=await fetch('http://127.0.0.1:4321/estado',{cache:'no-store'});
-    const d=await r.json();
-    const ok=d.estado==='conectado';
-    atSt('at-livia-st',ok?'conectada':(d.estado||'desconectada'),ok?'ok':'warn');
-    document.getElementById('at-livia-num').textContent=`Modo ${d.modo} · ${d.rascunhos} rascunho(s) esperando · ${d.cadastros} cadastro(s) · ${d.paradas} conversa(s) com a Tâmara · ${d.rascunhosHoje} resposta(s) hoje`;
-  }catch(e){ atSt('at-livia-st','fora do ar ou outro PC','off'); }
-  try{
-    await fetch('http://127.0.0.1:3000/',{mode:'no-cors',cache:'no-store'});
-    atSt('at-clara-st','Garimpo no ar','ok');
-  }catch(e){ atSt('at-clara-st','fora do ar ou outro PC','off'); }
+  document.getElementById('at-livia-num').textContent=''; document.getElementById('at-clara-num').textContent='';
+  let d;
+  try{ d=await hubFetch('hub-assistentes',{},20000); }
+  catch(e){ atSt('at-livia-st','sem leitura: '+e.message,'off'); atSt('at-clara-st','sem leitura: '+e.message,'off'); return; }
+  const agora=Date.parse(d.agora)||Date.now();
+  const min=x=>x&&x.atualizado_em?Math.round((agora-Date.parse(x.atualizado_em))/60000):null;
+  const quando=m=>m==null?'nunca':m<1?'agora':m<60?`há ${m} min`:m<2880?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dias`;
+  const mostra=(id,x,nomeSist)=>{
+    const m=min(x);
+    if(m==null){ atSt(id,'sem notícia do PC','off'); return false; }
+    if(m>6){ atSt(id,`sem notícia ${quando(m)} (PC desligado ou Lívia parada: é ela quem manda)`,'off'); return true; }
+    if(x.sistema===false){ atSt(id,`${nomeSist} fora do ar`,'off'); return true; }
+    const ok=x.estado==='conectado';
+    atSt(id,ok?'conectada':('WhatsApp: '+(x.estado||'desconectado')),ok?'ok':'warn');
+    return true;
+  };
+  const L=d.livia, C=d.clara;
+  if(mostra('at-livia-st',L,'Lívia')) document.getElementById('at-livia-num').textContent=
+    `Modo ${L.modo||'?'} · ${L.rascunhos??0} rascunho(s) esperando · ${L.cadastros??0} cadastro(s) · ${L.paradas??0} conversa(s) com a Tâmara · ${L.respostasHoje??0} resposta(s) hoje · ${L.avisosHoje??0} aviso(s) do OpenBot hoje · atualizado ${quando(min(L))}`;
+  if(mostra('at-clara-st',C,'Garimpo')) document.getElementById('at-clara-num').textContent=
+    `Modo ${C.modo||'?'} · ${C.rascunhos??0} rascunho(s) esperando · ${C.respostasHoje??0} resposta(s) hoje`+
+    (C.ultimaMensagem?` · última mensagem ${new Date(C.ultimaMensagem).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'')+` · atualizado ${quando(min(C))}`;
 }
 
 // Tema claro / escuro
