@@ -881,10 +881,6 @@ window.db   = firebase.firestore();
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>Custo mensal</span><span class="nb" id="nb-mensal">0</span>
       </div>
-      <div class="ni" onclick="go('dashboard')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      <span>Dashboard anterior</span>
-      </div>
     </div></details>
     <details class="hub-nav-group" data-grupo="Conteúdo"><summary class="ni" title="Conteúdo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg><span>Conteúdo</span></summary><div class="hub-nav-sub">
       <div class="ni" onclick="go('operacao')">
@@ -1019,16 +1015,6 @@ window.db   = firebase.firestore();
 <div class="page" id="page-marketing"><div id="mk-root"></div></div>
 <div class="page" id="page-lojas"><div id="lj-root"></div></div>
 <div class="page" id="page-empresas"><div id="em-root"></div></div>
-
-<!-- DASHBOARD -->
-<div class="page" id="page-dashboard">
-  <div class="ph"><div><div class="pt">Dashboard</div><div class="ps">Visão geral de todos os projetos e atividades</div></div></div>
-  <div class="stats" id="dash-stats"></div>
-  <p style="font-size:12px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em;font-family:var(--mono);margin-bottom:14px">Projetos ativos</p>
-  <div class="pgrid" id="dash-pgrid"></div>
-  <p style="font-size:12px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em;font-family:var(--mono);margin:24px 0 14px">Atividade recente</p>
-  <div class="fcard" style="padding:4px 0 0"><div class="lfeed" id="dash-log" style="padding:0 18px"></div></div>
-</div>
 
 <!-- LEADS (CRM) -->
 <div class="page" id="page-leads">
@@ -1913,7 +1899,7 @@ function load(){
 function uid(){return 'x'+Math.random().toString(36).slice(2,8)}
 
 function renderAll(){
-  updateBadges();renderDash();renderProfiles();renderTools();renderCosts();renderMonthly();renderProntos();renderContas();renderLegacyBanner();renderMainLog();populateSels();renderFinanceiro();
+  updateBadges();renderProfiles();renderTools();renderCosts();renderMonthly();renderProntos();renderContas();renderLegacyBanner();renderMainLog();populateSels();renderFinanceiro();
   renderPrompt();document.getElementById('ctx-edit').value=CTX;
   if(typeof renderPortfolioAll==='function') renderPortfolioAll();
 }
@@ -1988,7 +1974,7 @@ document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggl
 
 // Buscar tela: atalho "/" ou o botão no alto do menu
 const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
-  dashboard:'painel antigo',atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
+  atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
   metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',marketing:'plano marketing',
   portfolio:'produtos apps canais',lojas:'app store play google apple',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
   contas:'contas logins acessos',ferramentas:'ferramentas catálogo',prompt:'prompt ia',pastas:'pastas pc arquivos',planilha:'planilha do time sheets abas semáforo',log:'histórico atividade',add:'adicionar novo',hoje:'início hoje',
@@ -2080,7 +2066,7 @@ themeLabel();
 // Cor de cada seção: ícone do menu, cabeçalho e ícone da página
 const PAGE_COLORS={
   portfolio:['#6E7DF0','#8B5CF6'], infoprodutos:['#F59E0B','#EC4899'], marketing:['#EF4444','#F59E0B'], lojas:['#16A34A','#3B82F6'], sites:['#14B8A6','#3B82F6'], empresas:['#94A3B8','#64748B'],
-  dashboard:['#4F6EF7','#8B5CF6'], leads:['#22C55E','#4F6EF7'], funil:['#8B5CF6','#4F6EF7'], campanhas:['#F59E0B','#EF4444'], empresa:['#16A34A','#14B8A6'], prompt:['#0EA5E9','#6366F1'],
+  leads:['#22C55E','#4F6EF7'], funil:['#8B5CF6','#4F6EF7'], campanhas:['#F59E0B','#EF4444'], empresa:['#16A34A','#14B8A6'], prompt:['#0EA5E9','#6366F1'],
   perfis:['#EC4899','#8B5CF6'],
   prontos:['#22C55E','#14B8A6'], contas:['#E1306C','#8134AF'], ferramentas:['#0EA5E9','#64748B'],
   custos:['#EF4444','#F59E0B'], mensal:['#6366F1','#EC4899'], financeiro:['#14B8A6','#22C55E'],
@@ -2115,25 +2101,6 @@ function copyPrompt(){
     btn.textContent='✓ Copiado!';btn.classList.add('copied');
     setTimeout(()=>{btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>Copiar prompt';btn.classList.remove('copied');},2500);
   });
-}
-
-// DASH
-function renderDash(){
-  const s={dev:0,live:0,plan:0,pause:0,improve:0};
-  D.projects.forEach(p=>s[p.status]=(s[p.status]||0)+1);
-  const total=D.projects.reduce((a,p)=>(p.phases||[]).reduce((b,ph)=>b+(ph.tasks||[]).length,a),0);
-  const done=D.projects.reduce((a,p)=>(p.phases||[]).reduce((b,ph)=>b+(ph.tasks||[]).filter(t=>t.done).length,a),0);
-  document.getElementById('dash-stats').innerHTML=[
-    {l:'Projetos',v:D.projects.length,s:'total',c:'c1'},
-    {l:'Ao vivo',v:s.live,s:'ativos',c:'c2'},
-    {l:'Em dev',v:s.dev,s:'em andamento',c:'c3'},
-    {l:'Tarefas concluídas',v:`${done}/${total}`,s:Math.round(done/Math.max(1,total)*100)+'%',c:'c4'},
-  ].map((x,i)=>`<div class="sc ${x.c}"><div class="sl">${x.l}</div><div class="sv">${x.v}</div><div class="ss">${x.s} <span style="font-size:10px;opacity:.5">↗</span></div></div>`).join('');
-  const active=[...D.projects].filter(p=>p.status==='dev'||p.status==='live').sort((a,b)=>(a.date||'9999')>(b.date||'9999')?1:-1);
-  const dg=document.getElementById('dash-pgrid');
-  dg.style.gridTemplateColumns='1fr';
-  dg.innerHTML=`<div class="proj-list-wrap">${active.map((p,i)=>projCard(p,i)).join('')}</div>`;
-  document.getElementById('dash-log').innerHTML=[...D.logs].reverse().slice(0,4).map(logItem).join('')||'<div class="empty">Nenhuma atividade.</div>';
 }
 
 let _modalProjId = null;
@@ -2238,29 +2205,6 @@ function startEditModal(){
     document.getElementById('p-desc').value=p.desc||'';
     if(document.getElementById('p-date')) document.getElementById('p-date').value=p.date||'';
   },80);
-}
-
-function projCard(p, idx){
-  const sm=SM[p.status]||SM.dev;
-  const prog=Math.min(100,parseInt(p.progress)||0);
-  const fase=PHASES[parseInt(p.fase)||0]||'';
-  const num=String((idx||0)+1).padStart(2,'0');
-  return `<div class="pc-row" onclick="openProj('${p.id}')" style="cursor:pointer">
-    <div class="pc-av" style="background:linear-gradient(135deg,${sm.col},color-mix(in srgb,${sm.col} 55%,#8B5CF6))" title="#${num}">${safeText(initials(p.name))}</div>
-    <div class="pc-main">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="pn" style="font-size:15px">${p.name}</span>
-        <span class="badge ${sm.cls}">${sm.l}</span>
-      </div>
-      <div style="font-size:12px;color:var(--tx3);font-family:var(--mono);margin-top:1px">${p.url||''}</div>
-    </div>
-    <div class="pc-fase" style="color:${sm.col}">${faseLabel(p)}</div>
-    <div class="pc-prog-wrap">
-      <div class="prog-bg" style="width:120px"><div class="prog-fill" style="width:${prog}%;background:linear-gradient(90deg,color-mix(in srgb,${sm.col} 55%,#fff),${sm.col})"></div></div>
-      <span style="font-size:11px;font-family:var(--mono);color:var(--tx3);margin-left:6px">${prog}%</span>
-    </div>
-    <button class="ibtn" onclick="event.stopPropagation();delProj('${p.id}')" title="Excluir"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
-  </div>`;
 }
 
 function faseLabel(p){const f=parseInt(p.fase)||0;return f>=PHASES.length?'\u2713 Todas as fases conclu\u00eddas':`${f+1} \u2014 ${PHASES[f]}`;}
@@ -3164,7 +3108,7 @@ function clrForm(t){document.getElementById('form-'+t).querySelectorAll('input,t
 function addProject(){
   const name=document.getElementById('p-name').value.trim();if(!name)return alert('Nome obrigatório');
   D.projects.push({id:uid(),name,status:document.getElementById('p-status').value,url:document.getElementById('p-url').value.trim(),repo:document.getElementById('p-repo').value.trim(),stack:document.getElementById('p-stack').value.trim(),progress:parseInt(document.getElementById('p-prog').value)||0,fase:parseInt(document.getElementById('p-fase').value)||0,date:document.getElementById('p-date').value||new Date().toISOString().slice(0,10),desc:document.getElementById('p-desc').value.trim(),docs:'',phases:Array(6).fill(null).map(()=>({tasks:[],note:''}))});
-  save();renderAll();go('dashboard');clrForm('projeto');
+  save();renderAll();go('portfolio');clrForm('projeto');
 }
 function addProfile(){
   const name=document.getElementById('pf-name').value.trim();if(!name)return alert('Nome obrigatório');
