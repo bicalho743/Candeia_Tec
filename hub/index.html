@@ -3929,8 +3929,9 @@ function cpOnde(r){
 }
 function cpAgrupa(linhas,detalhes){
   const m=new Map(), det=new Map((detalhes||[]).map(x=>[x.campanha_id,x]));
-  linhas.forEach(l=>{const k=(l.campanha||'(sem nome)');if(!m.has(k))m.set(k,{campanha:k,variantes:[],gasto:0,cliques:0,leads:0,checkouts:0,compras:0,receita:0});
-    const g=m.get(k);g.variantes.push(l);['gasto','cliques','leads','checkouts','compras','receita'].forEach(f=>g[f]+=Number(l[f])||0);
+  // O link do anúncio pode trazer o nome em minúsculas: é a mesma campanha. Vale o nome da linha da Meta (sem variante).
+  linhas.forEach(l=>{const nome=l.campanha||'(sem nome)',k=nome.trim().toLowerCase();if(!m.has(k))m.set(k,{campanha:nome,variantes:[],gasto:0,cliques:0,leads:0,checkouts:0,compras:0,receita:0});
+    const g=m.get(k);if(!l.variante)g.campanha=nome;g.variantes.push(l);['gasto','cliques','leads','checkouts','compras','receita'].forEach(f=>g[f]+=Number(l[f])||0);
     ['campanha_id','status','veiculacao','motivo','objetivo','orcamento_diario','orcamento_total','gasto_total','inicio','fim'].forEach(f=>{if(g[f]==null&&l[f]!=null)g[f]=l[f];});});
   m.forEach(g=>Object.assign(g,det.get(g.campanha_id)||{}));
   const ordem={active:0,error:1,inactive:1,off:2,completed:3};

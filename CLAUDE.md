@@ -39,11 +39,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 ## Onde paramos — Gasto errado no Hub → Campanhas (19/12/2026)
 - O fluxo do n8n "Gasto das campanhas (aba Métricas)" perde a vírgula desde 26/11 (69,82 virava 6.982). As telas agora contam só linhas com o
   **número** da campanha na Meta (migração `20261219_gasto_direto_da_meta.sql`, aplicada). As linhas do n8n ficam na tabela, sem somar.
-- **Pronto na branch `hub-campanhas-contas`, sem publicar (esperando o ok do Solano):** todas as contas no Hub, com conta, página, Instagram, perfil do
-  Chrome e resultado da Meta por campanha. Ordem: aplicar `20261219_campanhas_todas_as_contas.sql`; gravar a leitura de `crm/meta/ler-campanhas.js`;
-  publicar `hub-campanhas`; juntar a branch na `main`; trocar o texto da tarefa das 07h30 por `crm/meta/TAREFA-07H30.md`. O n8n pode então ser desligado.
-- **Falta (esperando o ok do Solano):** gravar em `gastos_campanha` o gasto por dia lido da Meta e as 4 campanhas fora da lista; até lá as campanhas
-  de 21/11 em diante aparecem com gasto zero. E fazer a tarefa das 07h30 ler **todas** as contas (hoje só a `382745975868770`) e o gasto por dia.
+- **No ar (ok do Solano em 19/12):** a tela lê **todas** as contas que o Executor enxerga (8) e mostra por campanha a conta, a página, o Instagram, o perfil do
+  Chrome ("não confirmado" sem prova) e o resultado da Meta, sem somar tipos diferentes. Migração `20261219_campanhas_todas_as_contas.sql` aplicada
+  (`meta_gravar(jsonb)` grava tudo; só service_role), `hub-campanhas` v17 e 60 dias de gasto gravados e conferidos conta por conta.
+- **Tarefa das 07h30** (`atualizar-campanhas-meta`): texto em `crm/meta/TAREFA-07H30.md`; usa a cópia de `crm/meta/ler-campanhas.js` que fica na pasta da tarefa
+  (se mudar o script no repositório, copiar de novo). Lê os últimos 10 dias.
+- Fora do alcance do Executor: contas do Frei (`1532388775200287`) e da Candeia (`4550905515148724`).
 
 ## Onde paramos — Relatório impresso e leads de ontem (11/12/2026)
 - Pedido do CEO pelo Diretor Geral: relatório diário **impresso** (1 página A4, Canon G3010 padrão) em `OpenBot\Shared\candeia-tec\ferramentas\relatorio_impresso.py`

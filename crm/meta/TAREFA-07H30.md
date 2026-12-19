@@ -2,7 +2,7 @@
 
 Tarefa: atualizar no CRM Candeia as campanhas e o gasto por dia de **todas** as contas de anúncios (tela Campanhas do Hub). Só leitura na Meta. Escreva em português.
 
-1. Leia `crm/meta/ler-campanhas.js` (repositório Candeia_Tec) e passe o texto inteiro como `code` na ferramenta `execute` do Executor.
+1. Leia `C:\Users\solan\.claude\scheduled-tasks\atualizar-campanhas-meta\ler-campanhas.js` (cópia de `crm/meta/ler-campanhas.js`, repositório Candeia_Tec) e passe o texto inteiro como `code` na ferramenta `execute` do Executor.
    Nunca chame ferramentas que criam, alteram, ativam ou pausam campanhas. Se o Executor pedir aprovação, pare.
 2. Se `resumo.contas_lidas` for 0, pare e avise. Conta em `resumo.erros` não é gravada: diga qual foi.
 3. No Supabase (`execute_sql`, projeto `zottntimhhsgwsgtvguz`), rode `select public.meta_gravar($j$<dados em JSON>$j$::jsonb);`, com `dados` exatamente como veio.
