@@ -920,14 +920,6 @@ window.db   = firebase.firestore();
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
       <span>Conexões dos perfis</span>
       </div>
-      <div class="ni" onclick="go('pipeline')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      <span>Produção</span>
-      </div>
-      <div class="ni" onclick="go('ideias')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <span>Ideias</span><span class="nb" id="nb-ideas">0</span>
-      </div>
       <div class="ni" onclick="go('marketing')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 11-5.8-1.6"/></svg>
       <span>Plano de marketing</span><span class="nb" id="nb-mk">·</span>
@@ -1994,7 +1986,7 @@ function renderAll(){
 
 function updateBadges(){
   document.getElementById('nb-proj').textContent=D.projects.length;
-  document.getElementById('nb-ideas').textContent=D.ideias.length;
+  {const nb=document.getElementById('nb-ideas');if(nb)nb.textContent=D.ideias.length;}
   document.getElementById('nb-tools').textContent=D.tools.length;
   const nbp=document.getElementById('nb-profiles'); if(nbp) nbp.textContent=(D.profiles||[]).length;
   const nbr=document.getElementById('nb-prontos'); if(nbr) nbr.textContent=D.projects.reduce((a,p)=>a+(p&&p.phases||[]).reduce((b,ph)=>b+((ph&&ph.tasks)||[]).filter(t=>t.done).length,0),0);
