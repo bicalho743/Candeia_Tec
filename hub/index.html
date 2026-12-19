@@ -243,16 +243,8 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .add-t input:focus{border-color:var(--acc)}
 .add-t button{padding:5px 9px;background:var(--acc);color:#fff;border:none;border-radius:var(--r);font-size:12px;cursor:pointer;font-family:var(--sans);font-weight:600}
 .add-t button:hover{background:#3A5AE8}
-.pipe-block{margin-bottom:32px}
-.pipe-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.pipe-pname{font-size:16px;font-weight:700;color:var(--tx)}
-.pipe-sel{background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:9px 14px;font-size:14px;font-family:var(--sans);color:var(--tx);outline:none;margin-bottom:22px;box-shadow:var(--shadow)}
-.pipe-sel:focus{border-color:var(--acc)}
 
 /* IDEAS */
-.idea-card{background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:16px 18px;display:flex;gap:12px;box-shadow:var(--shadow);transition:all .2s;margin-bottom:10px}
-.idea-card:hover{box-shadow:var(--shadow2);border-color:transparent;transform:translateY(-1px)}
-.ipri{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);flex-shrink:0}
 .ip1{background:var(--red-bg);color:var(--red-tx)}.ip2{background:var(--amber-bg);color:var(--amber-tx)}.ip3{background:var(--green-bg);color:var(--green-tx)}.ip4{background:var(--bg3);color:var(--tx3)}
 .ititle{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:4px}
 .idesc{font-size:13px;color:var(--tx2);line-height:1.6;margin-bottom:10px}
@@ -393,7 +385,6 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .phcard{border-top:4px solid var(--border)}
 .phcard.ph-done{background:linear-gradient(180deg,#F0FDF4,#fff);border-color:#BBF7D0;border-top-color:var(--green);opacity:1}
 .phcard.ph-cur{background:linear-gradient(180deg,#EEF1FE,#fff);border-color:#C7D2FE;border-top-color:var(--acc);box-shadow:0 6px 18px rgba(79,110,247,.15)}
-.pipe-block{background:var(--bg1);border-radius:var(--r3);padding:18px;box-shadow:var(--shadow)}
 
 /* CONTAS (CRM) */
 .ac-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -612,7 +603,7 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .section-divider{border:none;border-top:2px solid var(--border);margin:24px 0}
 .page{display:none}.page.active{display:block}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.pc,.idea-card,.sc{animation:up .2s ease both}
+.pc,.sc{animation:up .2s ease both}
 .pc:nth-child(2){animation-delay:.04s}.pc:nth-child(3){animation-delay:.08s}.pc:nth-child(4){animation-delay:.12s}
 @media(max-width:700px){
   .sidebar{width:56px}.brand-name,.brand-sub,.nav-lbl,.ni span,.nb{display:none}.ni{justify-content:center;padding:8px}.brand{justify-content:center}
@@ -933,10 +924,6 @@ window.db   = firebase.firestore();
       <div class="ni" onclick="go('lojas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 7h6M9 11h6"/></svg>
       <span>Apps nas lojas</span>
-      </div>
-      <div class="ni" onclick="go('projetos')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
-      <span>Projetos</span><span class="nb" id="nb-proj">0</span>
       </div>
       <div class="ni" onclick="go('infoprodutos')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
@@ -1455,20 +1442,6 @@ window.db   = firebase.firestore();
   </div>
 </div>
 
-<!-- PROJETOS -->
-<div class="page" id="page-projetos">
-  <div class="ph">
-    <div><div class="pt">Projetos</div><div class="ps">Todos os aplicativos e produtos</div></div>
-    <div class="pa">
-      <select onchange="renderProjetos()" id="pfilter" style="background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:8px 13px;font-size:13px;font-family:var(--mono);color:var(--tx2);outline:none">
-        <option value="">Todos</option><option value="dev">Em dev</option><option value="live">Ao vivo</option><option value="plan">Planejado</option><option value="pause">Em pausa</option>
-      </select>
-      <button class="btn btn-p btn-sm" onclick="go('add');setAddType('projeto')">+ Projeto</button>
-    </div>
-  </div>
-  <div class="pgrid" id="pgrid"></div>
-</div>
-
 <!-- PERFIS -->
 <div class="page" id="page-perfis">
   <div class="ph">
@@ -1483,13 +1456,6 @@ window.db   = firebase.firestore();
   </div>
   <div class="legacy-banner"></div>
   <div id="profiles-grid"></div>
-</div>
-
-<!-- PIPELINE -->
-<div class="page" id="page-pipeline">
-  <div class="ph"><div><div class="pt">Pipeline</div><div class="ps">Fase a fase de cada projeto</div></div></div>
-  <select class="pipe-sel" id="pipe-sel" onchange="renderPipeline()"><option value="">Todos os projetos</option></select>
-  <div id="pipe-container"></div>
 </div>
 
 <!-- CONTAS (CRM) -->
@@ -1528,20 +1494,6 @@ window.db   = firebase.firestore();
   <div id="pr-recent"></div>
   <p class="sec-lbl">Entregas concluídas por projeto</p>
   <div id="pr-done"></div>
-</div>
-
-<!-- IDEIAS -->
-<div class="page" id="page-ideias">
-  <div class="ph">
-    <div><div class="pt">Banco de Ideias</div><div class="ps">Capture, priorize e transforme em projeto</div></div>
-    <div class="pa">
-      <select id="ifilter" onchange="renderIdeias()" style="background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:8px 13px;font-size:13px;font-family:var(--mono);color:var(--tx2);outline:none">
-        <option value="">Todas</option><option value="1">Urgente</option><option value="2">Alta</option><option value="3">Média</option><option value="4">Baixa</option>
-      </select>
-      <button class="btn btn-p btn-sm" onclick="go('add');setAddType('ideia')">+ Ideia</button>
-    </div>
-  </div>
-  <div id="ideas-list"></div>
 </div>
 
 <!-- FERRAMENTAS -->
@@ -1614,10 +1566,9 @@ window.db   = firebase.firestore();
 
 <!-- ADD -->
 <div class="page" id="page-add">
-  <div class="ph"><div><div class="pt">Adicionar</div><div class="ps">Projeto, ideia, perfil, ferramenta ou custo</div></div></div>
+  <div class="ph"><div><div class="pt">Adicionar</div><div class="ps">Projeto, perfil, ferramenta ou custo</div></div></div>
   <div class="ttabs">
     <button class="ttab active" id="tt-projeto" onclick="setAddType('projeto')">Projeto</button>
-    <button class="ttab" id="tt-ideia" onclick="setAddType('ideia')">Ideia</button>
     <button class="ttab" id="tt-perfil" onclick="setAddType('perfil')">Perfil</button>
     <button class="ttab" id="tt-tool" onclick="setAddType('tool')">Ferramenta</button>
     <button class="ttab" id="tt-custo" onclick="setAddType('custo')">Custo</button>
@@ -1636,20 +1587,6 @@ window.db   = firebase.firestore();
       <div class="fgrp s2"><label class="flbl">Descrição</label><textarea class="fta" id="p-desc"></textarea></div>
     </div>
     <div class="factions"><button class="btn btn-p" onclick="addProject()">Criar projeto</button><button class="btn btn-g" onclick="clrForm('projeto')">Limpar</button></div>
-  </div>
-  <div id="form-ideia" class="fcard" style="display:none">
-    <div class="ftitle">Nova ideia</div>
-    <div class="fg">
-      <div class="fgrp"><label class="flbl">Nome</label><input class="finput" id="i-name" placeholder="ex: App de Flashcards"></div>
-      <div class="fgrp"><label class="flbl">Prioridade</label><select class="fsel" id="i-pri"><option value="1">🔴 Urgente</option><option value="2">🟠 Alta</option><option value="3" selected>🟢 Média</option><option value="4">⚪ Baixa</option></select></div>
-      <div class="fgrp"><label class="flbl">Categoria</label><input class="finput" id="i-cat" placeholder="SaaS, Fintech, Edtech..."></div>
-      <div class="fgrp"><label class="flbl">Stack provável</label><input class="finput" id="i-stack" placeholder="React Native · Expo..."></div>
-      <div class="fgrp"><label class="flbl">Monetização</label><input class="finput" id="i-mono" placeholder="Assinatura, Freemium, B2B..."></div>
-      <div class="fgrp"><label class="flbl">Referências</label><input class="finput" id="i-ref" placeholder="Anki, Duolingo..."></div>
-      <div class="fgrp s2"><label class="flbl">Descrição e problema que resolve</label><textarea class="fta" id="i-desc"></textarea></div>
-      <div class="fgrp"><label class="flbl">Data da ideia</label><input class="finput" type="date" id="i-date"></div>
-    </div>
-    <div class="factions"><button class="btn btn-p" onclick="addIdeia()">Salvar ideia</button><button class="btn btn-g" onclick="clrForm('ideia')">Limpar</button></div>
   </div>
   <div id="form-perfil" class="fcard" style="display:none">
     <div class="ftitle">Novo perfil administrado</div>
@@ -1914,10 +1851,7 @@ const DEFS = {
   ],
   costs:[{"id":"imp000","service":"Replit","val":144.5,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-01-03","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp001","service":"IOF","val":5.09,"freq":"Único","proj":"","cur":"BRL","date":"2026-01-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp002","service":"OpenAI ChatGPT","val":42.58,"freq":"Único","proj":"","cur":"BRL","date":"2026-01-11","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp003","service":"IOF","val":1.48,"freq":"Único","proj":"","cur":"BRL","date":"2026-01-12","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp004","service":"Google One","val":49.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-01-16","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp005","service":"Replit","val":138.5,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-02-03","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp006","service":"Replit","val":32.35,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-02-03","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp007","service":"IOF","val":1.11,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp008","service":"IOF","val":4.88,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp009","service":"Render","val":66.93,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-02-06","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp010","service":"Render","val":36.8,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-02-06","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp011","service":"IOF","val":2.33,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-07","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp012","service":"IOF","val":1.28,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-07","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp013","service":"OpenAI ChatGPT","val":42.41,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-11","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp014","service":"IOF","val":1.49,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-12","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp015","service":"Google One","val":49.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-02-16","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp016","service":"Meta Ads (Facebook)","val":340.39,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-02-23","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp017","service":"Meta Ads (Facebook)","val":83.09,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-02","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp018","service":"Claude.ai","val":117.76,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-03-05","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp019","service":"IOF","val":4.11,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-06","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp020","service":"Meta Ads (Facebook)","val":151.88,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-10","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp021","service":"Meta Ads (Facebook)","val":83.09,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-11","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp022","service":"Meta Ads (Facebook)","val":24.51,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-13","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp023","service":"Google One","val":49.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-16","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp024","service":"Replit","val":110.6,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-03-18","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp025","service":"IOF","val":3.87,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-19","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp026","service":"Replit","val":288.58,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-03-20","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp027","service":"IOF","val":10.1,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-21","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp028","service":"Locaweb","val":64.9,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-29","cat":"Infraestrutura","nature":"Operacional","obs":""},{"id":"imp029","service":"Locaweb","val":64.9,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-29","cat":"Infraestrutura","nature":"Operacional","obs":""},{"id":"imp030","service":"Render","val":59.59,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-03-29","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp031","service":"Replit","val":285.47,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-03-29","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp032","service":"IOF","val":2.06,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-30","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp033","service":"IOF","val":9.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-03-30","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp034","service":"Locaweb","val":31.8,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-03-31","cat":"Infraestrutura","nature":"Operacional","obs":""},{"id":"imp035","service":"IOF","val":24.28,"freq":"Único","proj":"","cur":"BRL","date":"2026-04-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp036","service":"Replit","val":273.72,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-04-01","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp037","service":"IOF","val":9.57,"freq":"Único","proj":"","cur":"BRL","date":"2026-04-02","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp038","service":"Claude.ai","val":117.29,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-04-09","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp039","service":"IOF","val":4.1,"freq":"Único","proj":"","cur":"BRL","date":"2026-04-10","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp040","service":"Meta Ads (Facebook)","val":84.11,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-12","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp041","service":"Meta Ads (Facebook)","val":40.36,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-13","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp042","service":"Escritório Virtual Marcus","val":216.7,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-16","cat":"Administrativo","nature":"Operacional","obs":""},{"id":"imp043","service":"Escritório Virtual Marcus","val":216.7,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-16","cat":"Administrativo","nature":"Operacional","obs":""},{"id":"imp044","service":"Escritório Virtual Marcus","val":216.7,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-16","cat":"Administrativo","nature":"Operacional","obs":""},{"id":"imp045","service":"Replit","val":254.28,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-04-18","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp046","service":"Replit","val":105.4,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-04-18","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp047","service":"IOF","val":8.91,"freq":"Único","proj":"","cur":"BRL","date":"2026-04-19","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp048","service":"IOF","val":3.69,"freq":"Único","proj":"","cur":"BRL","date":"2026-04-19","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp049","service":"Meta Ads (Facebook)","val":83.13,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-29","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp050","service":"Netlify Netlify.Com","val":46.79,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-04-30","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp051","service":"Meta Ads (Facebook)","val":83.16,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-01","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp052","service":"Google Ads","val":40.12,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-01","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp053","service":"Google Play","val":132.0,"freq":"Único","proj":"Multiplicamente","cur":"BRL","date":"2026-05-03","cat":"Loja","nature":"Investimento","obs":""},{"id":"imp054","service":"IOF","val":1.63,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp055","service":"IOF","val":0.33,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp056","service":"IOF","val":4.65,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-04","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp057","service":"Meta Ads (Facebook)","val":83.09,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-08","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp058","service":"Meta Ads (Facebook)","val":83.71,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-09","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp059","service":"Claude.ai","val":110.0,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-05-09","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp060","service":"IOF","val":0.49,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-11","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp061","service":"IOF","val":1.21,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-11","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp062","service":"X Premium","val":14.0,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-11","cat":"SaaS / Assinaturas","nature":"Investimento","obs":""},{"id":"imp063","service":"Render","val":65.8,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-05-12","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp064","service":"Render","val":67.74,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-05-12","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp065","service":"Meta Ads (Facebook)","val":55.78,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-13","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp066","service":"IOF","val":0.72,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-13","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp067","service":"IOF","val":0.74,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-13","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp068","service":"Anthropic API","val":270.0,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-05-13","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp069","service":"IOF","val":2.97,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-14","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp070","service":"Claude.ai","val":110.0,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-05-14","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp071","service":"Anthropic API","val":102.17,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-05-14","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp072","service":"IOF","val":3.85,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-15","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp073","service":"IOF","val":1.12,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-15","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp074","service":"Google One","val":49.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-17","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp076","service":"Replit","val":17.16,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-05-19","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp077","service":"Replit","val":106.6,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-05-19","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp078","service":"IOF","val":0.59,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-20","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp079","service":"IOF","val":3.73,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-20","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp080","service":"Meta Ads (Facebook)","val":83.11,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-25","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp081","service":"Kling AI","val":39.02,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-05-31","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp082","service":"OpenAI API","val":26.8,"freq":"Único","proj":"","cur":"BRL","date":"2026-05-31","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp083","service":"ElevenLabs","val":32.16,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-05-31","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp084","service":"ElevenLabs","val":117.92,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-05-31","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp085","service":"X Developer","val":27.93,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-05-31","cat":"SaaS / Assinaturas","nature":"Investimento","obs":""},{"id":"imp086","service":"IOF","val":1.34,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp087","service":"IOF","val":0.96,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp088","service":"IOF","val":0.96,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp089","service":"IOF","val":4.13,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp090","service":"IOF","val":1.13,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-01","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp091","service":"Kling AI","val":54.42,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-01","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp092","service":"Railway","val":26.65,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-06-01","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp093","service":"X Premium","val":14.82,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-06-01","cat":"SaaS / Assinaturas","nature":"Investimento","obs":""},{"id":"imp094","service":"X Developer","val":26.65,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-06-01","cat":"SaaS / Assinaturas","nature":"Investimento","obs":""},{"id":"imp095","service":"IOF","val":0.96,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-02","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp096","service":"IOF","val":0.96,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-02","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp097","service":"IOF","val":1.92,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-02","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp098","service":"IOF","val":0.53,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-02","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp099","service":"Google","val":96.99,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-02","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp100","service":"Google Workspace","val":34.77,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-03","cat":"Operacional","nature":"Operacional","obs":""},{"id":"imp101","service":"HeyGen","val":163.62,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-04","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp102","service":"IOF","val":5.71,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-05","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp103","service":"Kling AI","val":146.72,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-05","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp104","service":"Render","val":66.18,"freq":"Único","proj":"PlannerOrganiza SaaS","cur":"BRL","date":"2026-06-05","cat":"Infraestrutura","nature":"Investimento","obs":""},{"id":"imp105","service":"IOF","val":5.15,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-06","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp106","service":"IOF","val":2.33,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-06","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp107","service":"Locaweb","val":68.28,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-06-06","cat":"Infraestrutura","nature":"Operacional","obs":""},{"id":"imp108","service":"Midjourney","val":54.6,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-11","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp109","service":"Fal.ai","val":113.07,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-12","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp110","service":"IOF","val":1.91,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-12","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp111","service":"Anthropic API","val":263.03,"freq":"Único","proj":"Empresa / Desenvolvimento","cur":"BRL","date":"2026-06-12","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp112","service":"Fal.ai","val":108.2,"freq":"Único","proj":"Personagens Virtuais","cur":"BRL","date":"2026-06-13","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp113","service":"IOF","val":3.95,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-13","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp114","service":"IOF","val":9.2,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-13","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp115","service":"OpenAI API","val":54.1,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-13","cat":"Ferramentas IA","nature":"Investimento","obs":""},{"id":"imp116","service":"Upload Post","val":123.78,"freq":"Único","proj":"Tâmara Cavalcante","cur":"BRL","date":"2026-06-13","cat":"Marketing","nature":"Marketing","obs":""},{"id":"imp117","service":"IOF","val":4.33,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-14","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp118","service":"IOF","val":3.79,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-14","cat":"IOF / Taxas","nature":"Operacional","obs":""},{"id":"imp119","service":"IOF","val":1.89,"freq":"Único","proj":"","cur":"BRL","date":"2026-06-14","cat":"IOF / Taxas","nature":"Operacional","obs":""}],
   monthly:[],
-  ideias:[
-    {id:'i1',name:'App gestão financeira pessoal',pri:2,cat:'Fintech · Produtividade',stack:'React Native · Expo',mono:'Freemium / Assinatura',desc:'Controle de gastos focado em investidores PF com Tesouro Direto e FIIs.',ref:'Mobills, Organizze',date:'2026-05-15'},
-    {id:'i2',name:'Planner para arquitetos',pri:3,cat:'B2B SaaS',stack:'React · Node.js',mono:'Assinatura B2B',desc:'Versão do PlannerOrganiza para arquitetos. Gestão de obras, fornecedores, propostas.',ref:'Trello, Houzz Pro',date:'2026-05-15'},
-  ],
+  ideias:[],
   logs:[
     {id:'l1',text:'PlannerOrganiza App: Firebase configurado, SHA fingerprints registrados. Próximo: Gradle sync.',proj:'PlannerOrganiza App',date:'2026-05-15'},
     {id:'l2',text:'Multiplicamente publicado na Play Store. Fluxo: Android Studio → AAB → Play Console.',proj:'Multiplicamente',date:'2026-05-01'},
@@ -1979,14 +1913,12 @@ function load(){
 function uid(){return 'x'+Math.random().toString(36).slice(2,8)}
 
 function renderAll(){
-  updateBadges();renderDash();renderProjetos();renderProfiles();renderPipeline();renderIdeias();renderTools();renderCosts();renderMonthly();renderProntos();renderContas();renderLegacyBanner();renderMainLog();populateSels();renderFinanceiro();
+  updateBadges();renderDash();renderProfiles();renderTools();renderCosts();renderMonthly();renderProntos();renderContas();renderLegacyBanner();renderMainLog();populateSels();renderFinanceiro();
   renderPrompt();document.getElementById('ctx-edit').value=CTX;
   if(typeof renderPortfolioAll==='function') renderPortfolioAll();
 }
 
 function updateBadges(){
-  document.getElementById('nb-proj').textContent=D.projects.length;
-  {const nb=document.getElementById('nb-ideas');if(nb)nb.textContent=D.ideias.length;}
   document.getElementById('nb-tools').textContent=D.tools.length;
   const nbp=document.getElementById('nb-profiles'); if(nbp) nbp.textContent=(D.profiles||[]).length;
   const nbr=document.getElementById('nb-prontos'); if(nbr) nbr.textContent=D.projects.reduce((a,p)=>a+(p&&p.phases||[]).reduce((b,ph)=>b+((ph&&ph.tasks)||[]).filter(t=>t.done).length,0),0);
@@ -2057,8 +1989,8 @@ document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggl
 // Buscar tela: atalho "/" ou o botão no alto do menu
 const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
   dashboard:'painel antigo',atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
-  metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',pipeline:'produção conteúdo',ideias:'ideias',marketing:'plano marketing',
-  portfolio:'produtos apps canais',lojas:'app store play google apple',projetos:'projetos',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
+  metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',marketing:'plano marketing',
+  portfolio:'produtos apps canais',lojas:'app store play google apple',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
   contas:'contas logins acessos',ferramentas:'ferramentas catálogo',prompt:'prompt ia',pastas:'pastas pc arquivos',planilha:'planilha do time sheets abas semáforo',log:'histórico atividade',add:'adicionar novo',hoje:'início hoje',
   'gasto-meta':'gasto campanhas relatório pc'};
 function telasDoMenu(){
@@ -2149,8 +2081,8 @@ themeLabel();
 const PAGE_COLORS={
   portfolio:['#6E7DF0','#8B5CF6'], infoprodutos:['#F59E0B','#EC4899'], marketing:['#EF4444','#F59E0B'], lojas:['#16A34A','#3B82F6'], sites:['#14B8A6','#3B82F6'], empresas:['#94A3B8','#64748B'],
   dashboard:['#4F6EF7','#8B5CF6'], leads:['#22C55E','#4F6EF7'], funil:['#8B5CF6','#4F6EF7'], campanhas:['#F59E0B','#EF4444'], empresa:['#16A34A','#14B8A6'], prompt:['#0EA5E9','#6366F1'],
-  projetos:['#3B82F6','#06B6D4'], perfis:['#EC4899','#8B5CF6'], pipeline:['#8B5CF6','#4F6EF7'],
-  prontos:['#22C55E','#14B8A6'], contas:['#E1306C','#8134AF'], ideias:['#F59E0B','#F97316'], ferramentas:['#0EA5E9','#64748B'],
+  perfis:['#EC4899','#8B5CF6'],
+  prontos:['#22C55E','#14B8A6'], contas:['#E1306C','#8134AF'], ferramentas:['#0EA5E9','#64748B'],
   custos:['#EF4444','#F59E0B'], mensal:['#6366F1','#EC4899'], financeiro:['#14B8A6','#22C55E'],
   log:['#6366F1','#EC4899'], add:['#4F6EF7','#22C55E'],
   atendimento:['#22C55E','#0EA5E9'],
@@ -2196,7 +2128,7 @@ function renderDash(){
     {l:'Ao vivo',v:s.live,s:'ativos',c:'c2'},
     {l:'Em dev',v:s.dev,s:'em andamento',c:'c3'},
     {l:'Tarefas concluídas',v:`${done}/${total}`,s:Math.round(done/Math.max(1,total)*100)+'%',c:'c4'},
-  ].map((x,i)=>`<div class="sc ${x.c}" onclick="dashNav(${i})" style="cursor:pointer;user-select:none"><div class="sl">${x.l}</div><div class="sv">${x.v}</div><div class="ss">${x.s} <span style="font-size:10px;opacity:.5">↗</span></div></div>`).join('');
+  ].map((x,i)=>`<div class="sc ${x.c}"><div class="sl">${x.l}</div><div class="sv">${x.v}</div><div class="ss">${x.s} <span style="font-size:10px;opacity:.5">↗</span></div></div>`).join('');
   const active=[...D.projects].filter(p=>p.status==='dev'||p.status==='live').sort((a,b)=>(a.date||'9999')>(b.date||'9999')?1:-1);
   const dg=document.getElementById('dash-pgrid');
   dg.style.gridTemplateColumns='1fr';
@@ -2265,7 +2197,7 @@ function toggleTaskModal(pid,fi,ti){
   const p=D.projects.find(x=>x.id===pid);
   if(!p?.phases?.[fi]?.tasks) return;
   flipTask(p.phases[fi].tasks[ti]);
-  save();renderModalTasks(p);renderPipeline();renderProntos();updateBadges();
+  save();renderModalTasks(p);renderProntos();updateBadges();
 }
 
 function switchModalTab(tab){
@@ -2283,14 +2215,6 @@ function saveModalDocs(){
   const msg=document.getElementById('docs-save-msg');
   msg.textContent='✓ Salvo!';
   setTimeout(()=>msg.textContent='',2500);
-}
-
-function openProjPipeline(){
-  closeModal();
-  const sel=document.getElementById('pipe-sel');
-  if(sel) sel.value=_modalProjId;
-  go('pipeline');
-  renderPipeline();
 }
 
 function closeModal(){
@@ -2316,25 +2240,6 @@ function startEditModal(){
   },80);
 }
 
-function dashNav(i){
-  const acts=[
-    ()=>{go("projetos");document.getElementById("pfilter").value="";renderProjetos();},
-    ()=>{go("projetos");document.getElementById("pfilter").value="live";renderProjetos();},
-    ()=>{go("projetos");document.getElementById("pfilter").value="dev";renderProjetos();},
-    ()=>go("pipeline"),
-  ];
-  if(acts[i])acts[i]();
-}
-
-// PROJETOS
-function renderProjetos(){
-  const f=document.getElementById('pfilter')?.value;
-  let list=f?D.projects.filter(p=>p.status===f):[...D.projects];
-  list.sort((a,b)=>(a.date||'9999')>(b.date||'9999')?1:-1);
-  const el=document.getElementById('pgrid');
-  el.style.gridTemplateColumns='1fr';
-  el.innerHTML=`<div class="proj-list-wrap">${list.map((p,i)=>projCard(p,i)).join('')}</div>`+`<button class="add-dashed" onclick="go('add');setAddType('projeto')" style="margin-top:10px">+ Novo projeto</button>`;
-}
 function projCard(p, idx){
   const sm=SM[p.status]||SM.dev;
   const prog=Math.min(100,parseInt(p.progress)||0);
@@ -2358,57 +2263,7 @@ function projCard(p, idx){
   </div>`;
 }
 
-// PIPELINE
-function renderPipeline(){
-  const sel=document.getElementById('pipe-sel');
-  const chosen=sel?sel.value:'';
-  const projs=chosen?D.projects.filter(p=>p.id===chosen):D.projects;
-  if(!projs.length){document.getElementById('pipe-container').innerHTML='<div class="empty">Nenhum projeto.</div>';return;}
-  document.getElementById('pipe-container').innerHTML=projs.map((p,pi)=>{
-    const sm=SM[p.status]||SM.dev;
-    const cur=parseInt(p.fase)||0;
-    const phases=(p.phases||[]).concat(Array(6).fill(null)).slice(0,6);
-    return `<div class="pipe-block">
-      <div class="pipe-hdr"><span class="badge ${sm.cls}">${sm.l}</span><span class="pipe-pname">${p.name}</span></div>
-      <div class="phases">${phases.map((ph,i)=>{
-        const isDone=i<cur,isCur=i===cur;
-        const tasks=(ph?.tasks)||[];
-        const note=ph?.note||'';
-        return `<div class="phcard ${isDone?'ph-done':''} ${isCur?'ph-cur':''}">
-          <div class="ph-num">FASE ${i+1}</div>
-          <div class="ph-name">${PHASES[i]}</div>
-          <div class="ph-st-row"><div class="ph-st ${isDone?'done':isCur?'cur':'nxt'}">${isDone?'✓ concluído':isCur?'◎ atual':'○ próxima'}</div>
-          ${isCur?`<button class="ph-btn ph-btn-done" onclick="setFase('${p.id}',${i+1})">✓ Concluir fase</button>`
-            :isDone?`<button class="ph-btn ph-btn-ghost" onclick="setFase('${p.id}',${i})" title="Voltar esta fase para atual">↺ Reabrir</button>`
-            :`<button class="ph-btn ph-btn-ghost" onclick="setFase('${p.id}',${i})" title="Marcar fases anteriores como concluídas">Tornar atual</button>`}</div>
-          <div class="tlist">${tasks.map((tk,ti)=>`<div class="titem ${tk.done?'tdone':''}" onclick="toggleTask('${p.id}',${i},${ti})"><div class="tcb"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div><span>${tk.t}</span></div>`).join('')}</div>
-          <div class="add-t"><input id="ti-${p.id}-${i}" placeholder="+ tarefa..." onkeydown="if(event.key==='Enter')addTask('${p.id}',${i})"><button onclick="addTask('${p.id}',${i})">+</button></div>
-          ${note?`<div style="font-size:11px;color:var(--tx3);margin-top:5px;font-style:italic;line-height:1.5">${note}</div>`:''}
-        </div>`;
-      }).join('')}</div>
-    </div>${pi<projs.length-1?'<hr style="border:none;border-top:2px solid var(--border);margin:24px 0">':''}`;
-  }).join('');
-}
-function toggleTask(pid,fi,ti){
-  const p=D.projects.find(x=>x.id===pid);if(!p?.phases?.[fi]?.tasks)return;
-  flipTask(p.phases[fi].tasks[ti]);save();renderPipeline();renderProntos();updateBadges();
-}
-function addTask(pid,fi){
-  const inp=document.getElementById(`ti-${pid}-${fi}`);if(!inp?.value.trim())return;
-  const p=D.projects.find(x=>x.id===pid);if(!p)return;
-  if(!p.phases)p.phases=Array(6).fill(null).map(()=>({tasks:[],note:''}));
-  if(!p.phases[fi])p.phases[fi]={tasks:[],note:''};
-  p.phases[fi].tasks.push({t:inp.value.trim(),done:false});inp.value='';save();renderPipeline();
-}
-
 function faseLabel(p){const f=parseInt(p.fase)||0;return f>=PHASES.length?'\u2713 Todas as fases conclu\u00eddas':`${f+1} \u2014 ${PHASES[f]}`;}
-// Concluir / reabrir / tornar atual uma fase do pipeline
-function setFase(pid,f){
-  const p=D.projects.find(x=>x&&x.id===pid);if(!p)return;
-  p.fase=Math.max(0,Math.min(PHASES.length,f));
-  addLogAuto(`${p.name}: ${p.fase>=PHASES.length?'todas as fases conclu\u00eddas':'fase atual agora \u00e9 '+(p.fase+1)+' \u2014 '+PHASES[p.fase]}.`,p.name);
-  save();renderPipeline();renderProjetos();renderDash();renderProntos();
-}
 function addLogAuto(text,proj){D.logs.push({id:uid(),text,proj:proj||'',date:new Date().toISOString().slice(0,10)});renderMainLog();}
 
 // CONTAS (CRM): marcas → contas em cada rede → email de login. Sem senhas.
@@ -2679,7 +2534,7 @@ function flipTask(tk){
 }
 function undoTask(pid,fi,ti){
   const p=D.projects.find(x=>x&&x.id===pid);if(!p?.phases?.[fi]?.tasks?.[ti])return;
-  flipTask(p.phases[fi].tasks[ti]);save();renderProntos();renderPipeline();updateBadges();
+  flipTask(p.phases[fi].tasks[ti]);save();renderProntos();updateBadges();
 }
 function fmtDate(d){return d?new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):'';}
 function projHref(u){u=String(u||'').trim();return u&&!/\s/.test(u)&&u.includes('.')?(/^https?:/.test(u)?u:'https://'+u):'';}
@@ -2728,36 +2583,7 @@ function renderProntos(){
       <div class="pr-proj-h">${av(p)}<div class="pr-name">${safeText(p.name)}</div><span class="pr-count">${items.length}/${tot}</span></div>
       ${fis.map(fi=>`<div class="pr-phase"><div class="pr-phase-l" style="color:${c1}">Fase ${fi+1} — ${PHASES[fi]||''}</div>${items.filter(d=>d.fi===fi).map(d=>taskRow(d,false)).join('')}</div>`).join('')}
       <div style="height:8px"></div>
-    </div>`;}).join(''):'<div class="empty"><strong>Nada concluído ainda</strong>Marque tarefas como feitas no Pipeline e elas aparecem aqui.</div>';
-}
-
-// IDEIAS
-function renderIdeias(){
-  const f=document.getElementById('ifilter')?.value;
-  const list=[...D.ideias].filter(i=>!f||String(i.pri)===f).sort((a,b)=>a.pri-b.pri);
-  document.getElementById('ideas-list').innerHTML=list.length?list.map(ideaCard).join('')+`<button class="add-dashed" onclick="go('add');setAddType('ideia')">+ Nova ideia</button>`:'<div class="empty"><strong>Nenhuma ideia</strong>Capture suas próximas oportunidades.</div>';
-}
-function ideaCard(id){
-  return `<div class="idea-card">
-    <div class="ipri ${priCls[id.pri]||'ip4'}">${id.pri}</div>
-    <div style="flex:1;min-width:0">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-        <div><div class="ititle">${id.name}</div><div class="idesc">${id.desc||''}</div></div>
-        <button class="ibtn" onclick="delIdeia('${id.id}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg></button>
-      </div>
-      <div class="itags">
-        ${id.cat?`<span class="itag">${id.cat}</span>`:''}
-        ${id.stack?`<span class="itag">${id.stack}</span>`:''}
-        ${id.mono?`<span class="itag green">${id.mono}</span>`:''}
-        ${id.ref?`<span class="itag">ref: ${id.ref}</span>`:''}
-        ${id.date?`<span class="itag" style="color:var(--tx3)">${id.date}</span>`:''}
-      </div>
-      <div class="iactions">
-        <button class="btn-cpri" onclick="cyclePri('${id.id}')">↑ ${priLbl[id.pri]||'Média'}</button>
-        <button class="btn-promote" onclick="promoteIdeia('${id.id}')">→ Virar projeto</button>
-      </div>
-    </div>
-  </div>`;
+    </div>`;}).join(''):'<div class="empty"><strong>Nada concluído ainda</strong>Marque tarefas como feitas na aba Tarefas do projeto e elas aparecem aqui.</div>';
 }
 
 // TOOLS
@@ -3325,13 +3151,11 @@ function populateSels(){
     const el=document.getElementById(id);if(!el)return;
     const cur=el.value;el.innerHTML='<option value="">— Geral</option>'+names.map(n=>`<option>${n}</option>`).join('');if(cur)el.value=cur;
   });
-  const ps=document.getElementById('pipe-sel');
-  if(ps){const cur=ps.value;ps.innerHTML='<option value="">Todos os projetos</option>'+D.projects.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');if(cur)ps.value=cur;}
 }
 
 // ADD
 function setAddType(t){
-  ['projeto','ideia','perfil','tool','custo'].forEach(k=>{
+  ['projeto','perfil','tool','custo'].forEach(k=>{
     document.getElementById('form-'+k).style.display=k===t?'block':'none';
     document.getElementById('tt-'+k)?.classList.toggle('active',k===t);
   });
@@ -3340,12 +3164,7 @@ function clrForm(t){document.getElementById('form-'+t).querySelectorAll('input,t
 function addProject(){
   const name=document.getElementById('p-name').value.trim();if(!name)return alert('Nome obrigatório');
   D.projects.push({id:uid(),name,status:document.getElementById('p-status').value,url:document.getElementById('p-url').value.trim(),repo:document.getElementById('p-repo').value.trim(),stack:document.getElementById('p-stack').value.trim(),progress:parseInt(document.getElementById('p-prog').value)||0,fase:parseInt(document.getElementById('p-fase').value)||0,date:document.getElementById('p-date').value||new Date().toISOString().slice(0,10),desc:document.getElementById('p-desc').value.trim(),docs:'',phases:Array(6).fill(null).map(()=>({tasks:[],note:''}))});
-  save();renderAll();go('projetos');clrForm('projeto');
-}
-function addIdeia(){
-  const name=document.getElementById('i-name').value.trim();if(!name)return alert('Nome obrigatório');
-  D.ideias.push({id:uid(),name,pri:parseInt(document.getElementById('i-pri').value),cat:document.getElementById('i-cat').value.trim(),stack:document.getElementById('i-stack').value.trim(),mono:document.getElementById('i-mono').value.trim(),desc:document.getElementById('i-desc').value.trim(),ref:document.getElementById('i-ref').value.trim(),date:document.getElementById('i-date').value||new Date().toISOString().slice(0,10)});
-  save();renderAll();go('ideias');clrForm('ideia');
+  save();renderAll();go('dashboard');clrForm('projeto');
 }
 function addProfile(){
   const name=document.getElementById('pf-name').value.trim();if(!name)return alert('Nome obrigatório');
@@ -3380,14 +3199,7 @@ function addLog(){
   D.logs.push({id:uid(),text,proj:document.getElementById('log-proj').value,date:new Date().toISOString().slice(0,10)});
   save();renderAll();document.getElementById('log-txt').value='';
 }
-function promoteIdeia(id){
-  const idea=D.ideias.find(x=>x.id===id);if(!idea||!confirm(`Transformar "${idea.name}" em projeto?`))return;
-  D.projects.push({id:uid(),name:idea.name,status:'plan',url:'',repo:'',stack:idea.stack||'',progress:0,fase:0,desc:idea.desc+(idea.mono?'\nMonetização: '+idea.mono:'')+(idea.ref?'\nRef: '+idea.ref:''),phases:Array(6).fill(null).map(()=>({tasks:[],note:''}))});
-  D.ideias=D.ideias.filter(x=>x.id!==id);save();renderAll();go('projetos');
-}
-function cyclePri(id){const i=D.ideias.find(x=>x.id===id);if(!i)return;i.pri=i.pri>=4?1:i.pri+1;save();renderIdeias();}
 function delProj(id){if(confirm('Excluir projeto?')){D.projects=D.projects.filter(p=>p.id!==id);save();renderAll();}}
-function delIdeia(id){D.ideias=D.ideias.filter(x=>x.id!==id);save();renderIdeias();updateBadges();}
 function delTool(id){D.tools=D.tools.filter(t=>t.id!==id);save();renderTools();updateBadges();}
 function delProfile(id){D.profiles=(D.profiles||[]).filter(p=>p.id!==id);save();renderProfiles();updateBadges();}
 function updateCostDate(id,val){
@@ -4401,10 +4213,6 @@ function renderFinanceiro(){
         <div id="modal-url" style="font-size:12px;color:var(--tx3);font-family:var(--mono);margin-top:3px"></div>
       </div>
       <div style="display:flex;gap:8px;flex-shrink:0">
-        <button onclick="openProjPipeline()" class="btn btn-p btn-sm" style="display:flex;align-items:center;gap:5px">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Ver Pipeline
-        </button>
         <button onclick="closeModal()" style="background:transparent;border:1px solid var(--border);border-radius:var(--r);padding:6px 10px;cursor:pointer;color:var(--tx2);font-family:var(--sans);font-size:13px">✕</button>
       </div>
     </div>
@@ -4422,7 +4230,6 @@ function renderFinanceiro(){
       <!-- Inline edit -->
       <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap">
         <button onclick="startEditModal()" class="btn btn-g btn-sm">✏️ Editar</button>
-        <button onclick="openProjPipeline()" class="btn btn-g btn-sm">Ir para Pipeline →</button>
       </div>
     </div>
     <!-- DOCS TAB -->
