@@ -36,6 +36,12 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Gasto errado no Hub → Campanhas (19/12/2026)
+- O fluxo do n8n "Gasto das campanhas (aba Métricas)" perde a vírgula desde 26/11 (69,82 virava 6.982). As telas agora contam só linhas com o
+  **número** da campanha na Meta (migração `20261219_gasto_direto_da_meta.sql`, aplicada). As linhas do n8n ficam na tabela, sem somar.
+- **Falta (esperando o ok do Solano):** gravar em `gastos_campanha` o gasto por dia lido da Meta e as 4 campanhas fora da lista; até lá as campanhas
+  de 21/11 em diante aparecem com gasto zero. E fazer a tarefa das 07h30 ler **todas** as contas (hoje só a `382745975868770`) e o gasto por dia.
+
 ## Onde paramos — Relatório impresso e leads de ontem (11/12/2026)
 - Pedido do CEO pelo Diretor Geral: relatório diário **impresso** (1 página A4, Canon G3010 padrão) em `OpenBot\Shared\candeia-tec\ferramentas\relatorio_impresso.py`
   (+ `relatorio_impresso_campanhas.js` no Executor e `relatorio_impresso_config.json`). Comando no `LEIA-ME.md` da mesma pasta. Sai às **07h30** (rotina do Diretor Geral) e mostra **ontem** como coluna principal;
