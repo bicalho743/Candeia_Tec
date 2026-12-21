@@ -36,14 +36,23 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Filtro por produto no Hub → Campanhas (21/12/2026)
+- **No ar:** filtro "Produto" (11 opções), produto em cada campanha e situação "Agendada"/"Preparando". Os totais de "Por campanha" seguem o filtro;
+  o resumo de vendas do topo é sempre de todos os produtos, e a tela diz isso.
+- O produto fica em `campanhas_meta.produto` (migração `20261221_campanhas_produto.sql`). Campanha nova: o banco preenche pela função `campanha_produto`
+  (nome, depois página; sem certeza, "Outros"). Corrigir à mão: alterar a coluna; valor diferente de "Outros" é mantido. Produto novo: incluir na função e no
+  seletor `cp-prod` de `hub/index.html`. `hub-campanhas` v18 usa `campanhas_todas_produto`.
+- **Tarefa das 07h30:** parou em 19 e 20/12 esperando permissão para ler arquivos. O script agora vai dentro do texto da tarefa (`crm/meta/TAREFA-07H30.md`);
+  se ele mudar, atualizar o texto. Conferir se a rodada de 21/12, 07h31, terminou. `perfil_chrome` não é mais atualizado por ela.
+
 ## Onde paramos — Gasto errado no Hub → Campanhas (19/12/2026)
 - O fluxo do n8n "Gasto das campanhas (aba Métricas)" perde a vírgula desde 26/11 (69,82 virava 6.982). As telas agora contam só linhas com o
   **número** da campanha na Meta (migração `20261219_gasto_direto_da_meta.sql`, aplicada). As linhas do n8n ficam na tabela, sem somar.
 - **No ar (ok do Solano em 19/12):** a tela lê **todas** as contas que o Executor enxerga (8) e mostra por campanha a conta, a página, o Instagram, o perfil do
   Chrome ("não confirmado" sem prova) e o resultado da Meta, sem somar tipos diferentes. Migração `20261219_campanhas_todas_as_contas.sql` aplicada
   (`meta_gravar(jsonb)` grava tudo; só service_role), `hub-campanhas` v17 e 60 dias de gasto gravados e conferidos conta por conta.
-- **Tarefa das 07h30** (`atualizar-campanhas-meta`): texto em `crm/meta/TAREFA-07H30.md`; usa a cópia de `crm/meta/ler-campanhas.js` que fica na pasta da tarefa
-  (se mudar o script no repositório, copiar de novo). Lê os últimos 10 dias.
+- **Tarefa das 07h30** (`atualizar-campanhas-meta`): texto em `crm/meta/TAREFA-07H30.md`; usava a cópia de `crm/meta/ler-campanhas.js` na pasta da tarefa, mudou em 21/12 (acima).
+  Lê os últimos 10 dias.
 - Fora do alcance do Executor: contas do Frei (`1532388775200287`) e da Candeia (`4550905515148724`).
 
 ## Onde paramos — Relatório impresso e leads de ontem (11/12/2026)

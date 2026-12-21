@@ -35,7 +35,7 @@ for (const c of contas) {
   try {
     const [camp, conj, ads, dd, tt] = await Promise.all([
       ler(id, { level: "campaign", date_preset: "maximum", fields: ["id", "name", "status", "delivery", "objective", "created_time", "start_time", "stop_time", "daily_budget", "lifetime_budget", "spend_cap", "amount_spent", "results"] }),
-      ler(id, { level: "adset", date_preset: "maximum", fields: ["id", "campaign_id", "delivery", "daily_budget"] }),
+      ler(id, { level: "adset", date_preset: "maximum", fields: ["id", "campaign_id", "delivery", "daily_budget", "lifetime_budget"] }),
       ler(id, { level: "ad", date_preset: "maximum", fields: ["id", "campaign_id", "creative_id"] }),
       ler(id, { level: "campaign", fields: ["name", "amount_spent", "impressions", "clicks"], time_range: JSON.stringify({ since: de, until: ate }), time_increment: "1" }),
       ler(id, { level: "campaign", fields: ["name", "amount_spent"], time_range: JSON.stringify({ since: de, until: ate }) }),
@@ -51,10 +51,12 @@ for (const c of contas) {
     }
     const junta = (campId, f) => [...new Set(ads.filter((a) => a.campaign_id === campId).map((a) => f(criativos.get(String(a.creative_id)) || {})).filter(Boolean))].join(", ") || null;
     const campanhas = camp.map((x) => {
-      const ativos = conj.filter((s) => s.campaign_id === x.id && s.delivery?.status === "active");
+      // Verba no conjunto: soma dos conjuntos no ar, agendados ou em preparação
+      const vivos = conj.filter((s) => s.campaign_id === x.id && ["active", "pending"].includes(s.delivery?.status));
+      const verba = (campo) => v(x[campo]) ?? (cent(vivos.reduce((s, a) => s + (v(a[campo]) || 0), 0)) || null);
       return {
         id: x.id, conta: id, nome: x.name.replace(/\s+/g, " ").trim(), status: x.status, veiculacao: x.delivery?.status ?? null, motivo: (x.delivery?.substatuses || []).join(",") || null,
-        objetivo: x.objective ?? null, diario: v(x.daily_budget) ?? (ativos.reduce((s, a) => s + (v(a.daily_budget) || 0), 0) || null), total: v(x.lifetime_budget), limite: v(x.spend_cap),
+        objetivo: x.objective ?? null, diario: verba("daily_budget"), total: verba("lifetime_budget"), limite: v(x.spend_cap),
         gasto: v(x.amount_spent), criada: x.created_time ?? null, inicio: /^(1969|1970)/.test(x.start_time || "19700") ? null : x.start_time, fim: x.stop_time ?? null,
         res_tipo: x.results?.indicator ?? null, res: v(x.results?.values?.[0]),
         pagina: junta(x.id, (k) => paginas.get(String(k.page_id))), instagram: junta(x.id, (k) => instagrans.get(String(k.instagram_user_id)) && "@" + instagrans.get(String(k.instagram_user_id))),

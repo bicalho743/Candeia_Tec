@@ -1,7 +1,7 @@
 // Função "hub-campanhas" do Candeia CRM: resultado por campanha e por variante para o Hub.
 // Junta o gasto (tabela gastos_campanha, vinda do Meta Ads) com os eventos do CRM que
 // chegaram com utm_campaign / utm_content e com a lista de todas as campanhas da conta
-// (tabela campanhas_meta), inclusive as sem gasto (função campanhas_todas).
+// (tabela campanhas_meta), inclusive as sem gasto e com o produto de cada uma (função campanhas_todas_produto).
 // "resumo": totais e ritmo por dia de todas as vendas, cadastros e gasto (função vendas_resumo).
 // Deploy com verify_jwt = false: o login é conferido em auth.ts (token do Firebase).
 
@@ -25,7 +25,7 @@ Deno.serve(async (req) => {
     auth: { persistSession: false },
   });
   const [linhas, ultimo, leitura, lista, resumo, detalhes] = await Promise.all([
-    sb.rpc("campanhas_todas", { p_dias: dias }),
+    sb.rpc("campanhas_todas_produto", { p_dias: dias }),
     sb.from("gastos_campanha").select("dia,atualizado_em").filter("campanha_id", "match", "^[0-9]+$").gt("gasto", 0).order("dia", { ascending: false }).limit(1).maybeSingle(),
     sb.from("gastos_campanha").select("atualizado_em").filter("campanha_id", "match", "^[0-9]+$").order("atualizado_em", { ascending: false }).limit(1).maybeSingle(),
     sb.from("campanhas_meta").select("atualizado_em").order("atualizado_em", { ascending: false }).limit(1).maybeSingle(),

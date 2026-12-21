@@ -1172,12 +1172,14 @@ window.db   = firebase.firestore();
       <button class="btn btn-p btn-sm" onclick="loadCampanhas(true)">Atualizar</button>
     </div>
   </div>
+  <p class="ld-sect">Resumo de vendas e anúncios: todos os produtos</p>
   <div id="cp-resumo"></div>
-  <p class="ld-sect">Por campanha</p>
+  <p class="ld-sect" id="cp-sect">Por campanha</p>
   <div class="stats" id="cp-stats"></div>
   <div class="cp-filtros">
     <input id="cp-busca" class="ld-in" type="search" placeholder="Buscar campanha" oninput="renderCampanhas()" aria-label="Buscar campanha">
-    <select id="cp-sit" class="ld-in" onchange="renderCampanhas()" aria-label="Situação"><option value="">Todas as situações</option><option value="active">Veiculando</option><option value="inactive">Ativa sem veicular</option><option value="error">Com erro</option><option value="off">Pausadas</option><option value="completed">Concluídas</option></select>
+    <select id="cp-prod" class="ld-in" onchange="renderCampanhas()" aria-label="Produto"><option value="">Todos os produtos</option><option>Planner Organiza</option><option>Meu Studio em Dia</option><option>Enxoval em Dia</option><option>Dinheiro em Ordem</option><option>Conservas de Geladeira</option><option>Primeiros Passos no Piano</option><option>Recheios sem Fogo</option><option>Casa em Ordem</option><option>Frei Miguel</option><option>Tâmara (serviços e cursos)</option><option>Outros</option></select>
+    <select id="cp-sit" class="ld-in" onchange="renderCampanhas()" aria-label="Situação"><option value="">Todas as situações</option><option value="active">Veiculando</option><option value="pending">Agendada ou preparando</option><option value="inactive">Ativa sem veicular</option><option value="error">Com erro</option><option value="off">Pausadas</option><option value="completed">Concluídas</option></select>
     <select id="cp-conta" class="ld-in" onchange="renderCampanhas()" aria-label="Conta de anúncios"><option value="">Todas as contas</option></select>
     <select id="cp-gasto" class="ld-in" onchange="renderCampanhas()" aria-label="Gasto no período"><option value="">Com e sem gasto no período</option><option value="com">Com gasto no período</option><option value="sem">Sem gasto no período</option></select>
   </div>
@@ -3680,9 +3682,9 @@ function cpAgrupa(linhas,detalhes){
   // O link do anúncio pode trazer o nome em minúsculas: é a mesma campanha. Vale o nome da linha da Meta (sem variante).
   linhas.forEach(l=>{const nome=l.campanha||'(sem nome)',k=nome.trim().toLowerCase();if(!m.has(k))m.set(k,{campanha:nome,variantes:[],gasto:0,cliques:0,leads:0,checkouts:0,compras:0,receita:0});
     const g=m.get(k);if(!l.variante)g.campanha=nome;g.variantes.push(l);['gasto','cliques','leads','checkouts','compras','receita'].forEach(f=>g[f]+=Number(l[f])||0);
-    ['campanha_id','status','veiculacao','motivo','objetivo','orcamento_diario','orcamento_total','gasto_total','inicio','fim'].forEach(f=>{if(g[f]==null&&l[f]!=null)g[f]=l[f];});});
+    ['campanha_id','status','veiculacao','motivo','objetivo','orcamento_diario','orcamento_total','gasto_total','inicio','fim','produto'].forEach(f=>{if(g[f]==null&&l[f]!=null)g[f]=l[f];});});
   m.forEach(g=>Object.assign(g,det.get(g.campanha_id)||{}));
-  const ordem={active:0,error:1,inactive:1,off:2,completed:3};
+  const ordem={active:0,pending:0.5,error:1,inactive:1,off:2,completed:3};
   return [...m.values()].sort((a,b)=>(ordem[a.veiculacao]??4)-(ordem[b.veiculacao]??4)||b.gasto-a.gasto||(Number(b.gasto_total)||0)-(Number(a.gasto_total)||0));
 }
 function cpDataCurta(iso){return iso?new Date(iso).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',timeZone:'America/Sao_Paulo'}):'';}
@@ -3691,8 +3693,10 @@ function cpSituacao(r){
   if(!v) return '<span class="cp-sit">—</span>';
   const fim=r.fim?cpDataCurta(r.fim):'';
   const total=r.gasto_total!=null?`total gasto ${ldBRL(r.gasto_total)}`:'';
-  const [cls,txt,sub]= v==='active'?['on','Veiculando',[r.orcamento_diario?`${ldBRL(r.orcamento_diario)}/dia`:'',r.limite_gasto?`limite ${ldBRL(r.limite_gasto)}`:'',fim?`até ${fim}`:''].filter(Boolean).join(' · ')]
+  const verba=r.orcamento_diario?`${ldBRL(r.orcamento_diario)}/dia`:r.orcamento_total?`${ldBRL(r.orcamento_total)} no total`:'', mot=m=>String(r.motivo||'').split(',').includes(m);
+  const [cls,txt,sub]= v==='active'?['on','Veiculando',[verba,r.limite_gasto?`limite ${ldBRL(r.limite_gasto)}`:'',fim?`até ${fim}`:''].filter(Boolean).join(' · ')]
     : v==='inactive'?['warn','Ativa sem veicular',r.motivo==='no_active_ad_set'?'nenhum conjunto ativo':(r.motivo||'')]
+    : v==='pending'?['warn',mot('has_ad_set_scheduled')?'Agendada':mot('preparing')?'Preparando':'Aguardando a Meta',[verba,r.inicio?`início ${cpDataCurta(r.inicio)}`:'',fim?`até ${fim}`:''].filter(Boolean).join(' · ')]
     : v==='error'?['warn','Com erro na Meta',total]
     : v==='off'?['','Pausada',total]
     : v==='completed'?['','Concluída',fim?`terminou ${fim}`:'']
@@ -3704,7 +3708,7 @@ function cpLinha(r,variante){
   const alerta=r.gasto>0&&!r.compras;
   const poucos=variante&&(Number(r.leads)+Number(r.checkouts)<30);
   return `<tr class="${variante?'cp-var':''}${alerta?' cp-alerta':''}">
-    <td>${variante?'↳ '+safeText(r.variante||(Number(r.gasto)>0?'gasto da campanha (sem divisão por anúncio)':'(sem variante)')):'<b>'+safeText(r.campanha)+'</b>'+cpOnde(r)}${alerta?'<div class="cp-flag">gastou e não registrou venda</div>':''}${poucos?'<div class="ld-sub">poucos dados para concluir</div>':''}</td>
+    <td>${variante?'↳ '+safeText(r.variante||(Number(r.gasto)>0?'gasto da campanha (sem divisão por anúncio)':'(sem variante)')):'<b>'+safeText(r.campanha)+'</b><div class="ld-sub">Produto: <b>'+safeText(r.produto||'Outros')+'</b></div>'+cpOnde(r)}${alerta?'<div class="cp-flag">gastou e não registrou venda</div>':''}${poucos?'<div class="ld-sub">poucos dados para concluir</div>':''}</td>
     <td>${variante?'':cpSituacao(r)}</td>
     <td>${variante?'':cpResultado(r)}</td>
     <td class="ld-num">${ldBRL(r.gasto)}</td><td class="ld-num">${hubNum(r.leads)}</td><td class="ld-num">${cpl==null?'—':ldBRL(cpl)}</td>
@@ -3713,8 +3717,8 @@ function cpLinha(r,variante){
 }
 function cpFiltra(grupos){
   const q=(document.getElementById('cp-busca')?.value||'').trim().toLowerCase();
-  const sit=document.getElementById('cp-sit')?.value||'', gas=document.getElementById('cp-gasto')?.value||'', conta=document.getElementById('cp-conta')?.value||'';
-  return grupos.filter(g=>(!q||g.campanha.toLowerCase().includes(q))&&(!sit||g.veiculacao===sit)&&(!conta||g.conta_id===conta)&&(!gas||(gas==='com'?g.gasto>0:!(g.gasto>0))));
+  const sit=document.getElementById('cp-sit')?.value||'', gas=document.getElementById('cp-gasto')?.value||'', conta=document.getElementById('cp-conta')?.value||'', prod=document.getElementById('cp-prod')?.value||'';
+  return grupos.filter(g=>(!q||g.campanha.toLowerCase().includes(q))&&(!sit||g.veiculacao===sit)&&(!conta||g.conta_id===conta)&&(!prod||(g.produto||'Outros')===prod)&&(!gas||(gas==='com'?g.gasto>0:!(g.gasto>0))));
 }
 // Resumo de vendas e anúncios (função vendas_resumo do CRM): todas as vendas e cadastros, com ou sem etiqueta.
 const RS_APPS={planner:'Planner',enxoval:'Enxoval',studio:'Studio'};
@@ -3768,7 +3772,8 @@ function renderCampanhas(){
   const selC=document.getElementById('cp-conta'), atual=selC.value, contas=[...new Map(todos.filter(g=>g.conta_id).map(g=>[g.conta_id,g.conta_nome||g.conta_id]))].sort((a,b)=>a[1].localeCompare(b[1]));
   selC.innerHTML='<option value="">Todas as contas</option>'+contas.map(([id,n])=>`<option value="${safeText(id)}">${safeText(n)}</option>`).join('');
   selC.value=contas.some(c=>c[0]===atual)?atual:'';
-  const grupos=cpFiltra(todos);
+  const grupos=cpFiltra(todos), prod=document.getElementById('cp-prod').value;
+  document.getElementById('cp-sect').textContent='Por campanha: '+(prod||'todos os produtos');
   const tot=grupos.reduce((a,g)=>{['gasto','leads','compras','receita'].forEach(f=>a[f]+=g[f]);return a;},{gasto:0,leads:0,compras:0,receita:0});
   document.getElementById('cp-stats').innerHTML=[
     ['c4','Gasto',ldBRL(tot.gasto),`em anúncios · ${grupos.length} de ${todos.length} campanhas`],['c1','Leads',hubNum(tot.leads),tot.leads?ldBRL(tot.gasto/tot.leads)+' por lead':'—'],
