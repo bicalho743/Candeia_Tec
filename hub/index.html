@@ -155,6 +155,19 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .cp-flag{font-size:11.5px;color:var(--red-tx);font-weight:700}
 .cp-onde{word-break:normal;overflow-wrap:break-word;min-width:260px}
 .cp-filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+/* ATIVOS */
+.at-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;flex:none}
+.at-dot.vermelho{background:var(--red)}.at-dot.amarelo{background:var(--amber)}.at-dot.verde{background:var(--green)}.at-dot.cinza{background:var(--tx3);opacity:.5}
+.at-mot{font-size:12px;color:var(--tx3);margin-top:3px;max-width:340px}
+.at-table td small{display:block;color:var(--tx3);font-size:12px;margin-top:2px}
+.at-abas{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 12px}
+.at-abas button{border:1.5px solid var(--border);background:var(--bg1);color:var(--tx2);border-radius:999px;padding:7px 14px;font:600 13px var(--sans);cursor:pointer}
+.at-abas button.on{background:var(--tx);color:var(--bg1);border-color:var(--tx)}
+.at-ceo{background:var(--bg1);border:1px solid var(--border);border-radius:var(--r3);padding:12px 16px;margin-top:14px}
+.at-ceo summary{cursor:pointer;font-weight:700}
+.at-ceo ul{margin:10px 0 0;padding-left:18px;font-size:13.5px;max-height:260px;overflow:auto}.at-ceo li{margin:6px 0}.at-ceo li small{color:var(--tx3)}
+.at-tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--bg2);color:var(--tx2);white-space:nowrap}
+.at-tag.ruim{background:var(--red-bg);color:var(--red-tx)}.at-tag.bom{background:var(--green-bg);color:var(--green-tx)}.at-tag.meio{background:var(--amber-bg);color:var(--amber-tx)}
 .cp-filtros .ld-in{flex:0 1 auto}
 .cp-filtros input.ld-in{flex:1 1 220px}
 .cp-sit{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap;background:var(--bg2);color:var(--tx2)}
@@ -927,6 +940,10 @@ window.db   = firebase.firestore();
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 16.5c.6-1.8 2-2.8 3.5-2.8s2.9 1 3.5 2.8"/><line x1="15" y1="9" x2="19" y2="9"/><line x1="15" y1="13" x2="19" y2="13"/></svg>
       <span>Contas</span><span class="nb" id="nb-contas">0</span>
       </div>
+      <div class="ni" onclick="go('ativos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>Ativos</span><span class="nb" id="nb-ativos" hidden>0</span>
+      </div>
       <div class="ni" onclick="go('ferramentas')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
       <span>Ferramentas</span><span class="nb" id="nb-tools">0</span>
@@ -1183,6 +1200,33 @@ window.db   = firebase.firestore();
   <p class="ld-foot" id="cp-foot"></p>
   <p class="ld-foot">Para a venda ser ligada à campanha, o link do anúncio precisa da etiqueta:
   <code>utm_source=meta&amp;utm_medium=paid&amp;utm_campaign={{campaign.name}}&amp;utm_term={{adset.name}}&amp;utm_content={{ad.name}}</code></p>
+</div>
+
+<!-- ATIVOS (pedido do CEO, 22/12/2026): só leitura; a fonte é o CADASTRO-DE-ATIVOS.md, enviado pelo ativos_hub.py do PC -->
+<div class="page" id="page-ativos">
+  <div class="ph">
+    <div><div class="pt">Ativos</div><div class="ps">Perfis, contas de anúncio, Pixels, apps e lojas, com a saúde de cada um. Só leitura.</div></div>
+    <div class="pa ld-pa"><button class="btn btn-p btn-sm" onclick="loadAtivos(true)">Atualizar</button></div>
+  </div>
+  <div id="at-msg" class="ld-msg" hidden></div>
+  <div class="stats" id="at-stats"></div>
+  <p class="ld-foot" id="at-fontes"></p>
+  <details class="at-ceo" id="at-ceo-box" open><summary>Depende do CEO <span class="nb" id="at-ceo-n">0</span></summary><ul id="at-ceo"></ul></details>
+  <div class="at-abas" role="tablist">
+    <button type="button" role="tab" data-at="perfis" class="on" onclick="atAba('perfis')">Perfis</button>
+    <button type="button" role="tab" data-at="contas" onclick="atAba('contas')">Contas de anúncio</button>
+    <button type="button" role="tab" data-at="pixels" onclick="atAba('pixels')">Pixels e apps</button>
+    <button type="button" role="tab" data-at="lojas" onclick="atAba('lojas')">Lojas e checkouts</button>
+  </div>
+  <div class="cp-filtros">
+    <input id="at-busca" class="ld-in" type="search" placeholder="Buscar ativo" oninput="renderAtivos()" aria-label="Buscar ativo">
+    <select id="at-cor" class="ld-in" onchange="renderAtivos()" aria-label="Semáforo"><option value="">Todas as cores</option><option value="vermelho">Vermelho</option><option value="amarelo">Amarelo</option><option value="verde">Verde</option><option value="cinza">Cinza (sem uso)</option></select>
+    <select id="at-prod" class="ld-in" onchange="renderAtivos()" aria-label="Produto"><option value="">Todos os produtos</option></select>
+    <select id="at-fase" class="ld-in" onchange="renderAtivos()" aria-label="Fase do perfil"><option value="">Todas as fases</option><option value="postando">Postando</option><option value="aquecimento">Em aquecimento</option><option value="inativo">Inativo</option><option value="a confirmar">A confirmar</option></select>
+  </div>
+  <div class="ld-card"><div class="ld-wrap"><table class="ld-table at-table"><thead id="at-head"></thead><tbody id="at-body"></tbody></table></div></div>
+  <div id="at-extra"></div>
+  <p class="ld-foot" id="at-foot"></p>
 </div>
 
 <!-- EMPRESA -->
@@ -1736,6 +1780,7 @@ function go(p, opts){
   if(p==='funil') loadFunil(false);
   if(p.startsWith('funil-')) loadFunilApp(p.slice(6),false);
   if(p==='atendimento') loadAtendimento();
+  if(p==='ativos') loadAtivos(false);
   crmTabsSync();
 }
 function telaDoEndereco(){
@@ -3306,6 +3351,87 @@ async function hubFetch(fn,params,timeoutMs){
 }
 const fmtPct=v=>v==null||isNaN(v)?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
 const hubNum=v=>Number(v||0).toLocaleString('pt-BR');
+// ===== ATIVOS (pedido do CEO, 22/12/2026): foto enviada pelo ativos_hub.py do PC + gasto das contas no CRM =====
+let AT=null, _atAba='perfis';
+const AT_ORDEM={vermelho:0,amarelo:1,verde:2,cinza:3};
+const AT_REDE={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',facebook:'Facebook'};
+const atCor=c=>`<span class="at-dot ${safeText(c||'cinza')}" title="${safeText(c||'')}"></span>`;
+const atMot=m=>(m&&m.length)?`<div class="at-mot">${m.map(safeText).join(' · ')}</div>`:'';
+const atData=v=>{if(!v)return '—';const d=new Date(v);return isNaN(d)?safeText(v):d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});};
+const atTag=(v,bom,ruim)=>{const t=String(v??'—');const c=bom.includes(t)?'bom':ruim.includes(t)?'ruim':'meio';return `<span class="at-tag ${c}">${safeText(t)}</span>`;};
+async function loadAtivos(force){
+  if(AT&&!force){renderAtivos();return;}
+  hubMsg('at-msg','Carregando os ativos…','info');
+  try{AT=await hubFetch('hub-ativos',{},40000);hubMsg('at-msg','');}
+  catch(e){hubMsg('at-msg','Não foi possível ler os ativos: '+e.message);return;}
+  const prods=[...new Set((AT.perfis||[]).map(p=>p.grupo||atProd(p.produto)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const sel=document.getElementById('at-prod'), atual=sel.value;
+  sel.innerHTML='<option value="">Todos os produtos</option>'+prods.map(p=>`<option${p===atual?' selected':''}>${safeText(p)}</option>`).join('');
+  renderAtivos();
+}
+function atProd(t){return String(t||'').split(/[;(]/)[0].trim();}
+function atAba(a){_atAba=a;document.querySelectorAll('[data-at]').forEach(b=>{const on=b.dataset.at===a;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  document.getElementById('at-fase').hidden=a!=='perfis';document.getElementById('at-prod').hidden=a!=='perfis';renderAtivos();}
+function atFiltra(lista){
+  const q=(document.getElementById('at-busca').value||'').toLowerCase().trim(), cor=document.getElementById('at-cor').value;
+  const prod=_atAba==='perfis'?document.getElementById('at-prod').value:'', fase=_atAba==='perfis'?document.getElementById('at-fase').value:'';
+  return lista.filter(x=>(!q||JSON.stringify(x).toLowerCase().includes(q))&&(!cor||x.cor===cor)&&(!prod||(x.grupo||atProd(x.produto))===prod)&&(!fase||x.fase===fase))
+    .sort((a,b)=>(AT_ORDEM[a.cor]??9)-(AT_ORDEM[b.cor]??9));
+}
+function renderAtivos(){
+  if(!AT) return;
+  const todos=[...(AT.perfis||[]),...(AT.contas||[]),...(AT.pixels||[]),...(AT.apps||[]),...(AT.lojas||[])];
+  const n=c=>todos.filter(x=>x.cor===c).length, ceo=AT.depende_ceo||[];
+  document.getElementById('at-stats').innerHTML=[
+    ['c4','Vermelho',n('vermelho'),'precisa de ação'],['c1','Amarelo',n('amarelo'),'atenção'],['c2','Verde',n('verde'),'em ordem'],['c3','Depende do CEO',ceo.length,'divergências abertas e contas a reconectar']
+  ].map(([c,l,v,s])=>`<div class="sc ${c}"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${safeText(s)}</div></div>`).join('');
+  const nb=document.getElementById('nb-ativos'); if(nb){nb.textContent=n('vermelho');nb.hidden=!n('vermelho');}
+  const f=AT.fontes||{}, idade=(Date.now()-new Date(AT.gerado))/36e5;
+  document.getElementById('at-fontes').innerHTML=`Foto de ${atData(AT.gerado)}${idade>30?' <b>(mais de 30 horas: rodar o ativos_hub.py no PC)</b>':''} · cadastro ${atData(f.cadastro)} · Upload-Post ${f.upload_post?atData(f.upload_post):'sem leitura'+(f.erro_upload_post?' ('+safeText(f.erro_upload_post)+')':'')} · métricas ${atData(f.metricas)} · Aquecedor ${safeText((f.aquecedor||[]).map(d=>String(d).split('-').reverse().slice(0,2).join('/')).join(' e ')||'—')} · gasto das contas: CRM${AT.gasto_disponivel===false?' (indisponível)':''}`;
+  document.getElementById('at-ceo-n').textContent=ceo.length;
+  document.getElementById('at-ceo').innerHTML=ceo.length?ceo.map(d=>`<li>${safeText(d.texto)} <small>(${safeText(d.origem)})</small></li>`).join(''):'<li>Nada pendente.</li>';
+  const head=document.getElementById('at-head'), body=document.getElementById('at-body'), extra=document.getElementById('at-extra'), foot=document.getElementById('at-foot');
+  extra.innerHTML='';
+  const vazio=k=>`<tr><td colspan="${k}" class="ld-vazio">Nenhum ativo com esses filtros.</td></tr>`;
+  if(_atAba==='perfis'){
+    head.innerHTML='<tr><th>Perfil</th><th>Fase e agente</th><th>Login (perfil do Chrome)</th><th>Upload-Post</th><th>Último post</th><th class="ld-num">Posts 7 dias / meta</th><th class="ld-num">Média 5 últimos</th><th class="ld-num">Seguidores</th><th>Link da bio</th><th>Criado</th></tr>';
+    const l=atFiltra(AT.perfis||[]);
+    body.innerHTML=l.length?l.map(p=>`<tr><td>${atCor(p.cor)}<b>${safeText(p.handle)}</b> <span class="at-tag">${safeText(AT_REDE[p.rede]||p.rede||'—')}</span><small>${safeText(p.grupo||atProd(p.produto))}</small>${atMot(p.motivos)}</td>
+      <td>${atTag(p.fase,['postando'],['inativo'])}<small>${safeText(p.agente||'')}</small></td><td>${safeText(p.login)}</td>
+      <td>${p.up_perfil?(p.conectado===false?'<span class="at-tag ruim">não conectado</span>':p.reconectar?'<span class="at-tag ruim">reconectar</span>':p.conectado?'<span class="at-tag bom">conectado</span>':'<span class="at-tag">sem leitura</span>'):'<span class="at-tag">fora</span>'}<small>${safeText(p.up_perfil||'')}</small></td>
+      <td>${atData(p.ultimo_post)}${p.falhas_7d?`<small>${p.falhas_7d} falha(s) em 7 dias</small>`:''}</td>
+      <td class="ld-num">${p.posts_7d==null?'—':p.posts_7d} / ${p.meta_semana||0}</td>
+      <td class="ld-num">${p.media_5==null?'—':hubNum(p.media_5)+(p.media_5_n<5?` <small>(${p.media_5_n} posts)</small>`:'')}</td>
+      <td class="ld-num">${p.seguidores==null?'—':hubNum(p.seguidores)}</td>
+      <td>${atTag(p.link_bio,['marcado'],['pendente'])}</td><td>${safeText(p.criado||'—')}</td></tr>`).join(''):vazio(10);
+    const j=(AT.perfis||[]).find(p=>p.janela_7d)?.janela_7d;
+    foot.textContent=`Posts 7 dias = feed publicado de ${j||'—'} (stories fora). Meta proposta: 7 por semana para quem está postando, a confirmar pelo CEO (ativos_hub_config.json). Média 5 = visualizações dos 5 posts mais recentes já lidos pelo Analista. Vermelho: não conectado, falha de publicação em 48 h, 3 dias sem post, zero visualização ou conta que o Aquecedor não abre há 2 relatórios.`;
+  }else if(_atAba==='contas'){
+    head.innerHTML='<tr><th>Conta</th><th>Pagamento</th><th class="ld-num">Limite mensal</th><th class="ld-num">Gasto do mês</th><th class="ld-num">Campanhas veiculando</th><th>Executor enxerga</th><th>Uso</th></tr>';
+    const l=atFiltra(AT.contas||[]);
+    body.innerHTML=l.length?l.map(c=>`<tr><td>${atCor(c.cor)}<b>${safeText(c.nome)}</b><small>${safeText(c.id)} · ${safeText(c.dono)}</small>${atMot(c.motivos)}</td>
+      <td>${atTag(c.pagamento,['sim'],['não'])}</td><td class="ld-num">${c.limite?ldBRL(c.limite):'—'}</td>
+      <td class="ld-num">${c.gasto_mes==null?'—':ldBRL(c.gasto_mes)}${c.pct_limite!=null?`<small>${fmtPct(c.pct_limite*100)} do limite</small>`:''}${c.ultimo_dia_gasto?`<small>último dia lido: ${safeText(String(c.ultimo_dia_gasto).split('-').reverse().join('/'))}</small>`:''}</td>
+      <td class="ld-num">${c.campanhas_ativas==null?'—':c.campanhas_ativas}${c.campanhas_agendadas?`<small>+${c.campanhas_agendadas} agendada(s)</small>`:''}</td>
+      <td>${atTag(c.executor,['sim'],['não'])}</td><td><small style="margin:0">${safeText(c.uso)}</small></td></tr>`).join(''):vazio(7);
+    foot.textContent='Gasto do mês: soma do CRM (horário de Brasília), só as linhas lidas direto da Meta pela tarefa das 07h30. Limite e pagamento vêm do cadastro. Vermelho: gasto ≥ 90% do limite ou campanha ativa sem pagamento; amarelo: ≥ 70%, sem pagamento ou conta que o Executor não enxerga.';
+  }else if(_atAba==='pixels'){
+    head.innerHTML='<tr><th>Pixel / conjunto de dados</th><th>Dono</th><th>Instalado em</th><th>Último evento (navegador / servidor)</th><th>API de Conversões</th><th>AEM</th><th>SKAdNetwork</th></tr>';
+    const l=atFiltra(AT.pixels||[]);
+    body.innerHTML=l.length?l.map(x=>`<tr><td>${atCor(x.cor)}<b>${safeText(x.nome)}</b><small>${safeText(x.id)} · ${safeText(x.produto)}</small>${atMot(x.motivos)}</td>
+      <td><small style="margin:0">${safeText(x.dono)}</small></td><td><small style="margin:0">${safeText(x.instalado)}</small></td><td>${safeText(x.ultimo_evento)}</td>
+      <td>${atTag(x.capi,['sim'],['não'])}</td><td>${atTag(x.aem,['sim'],['não'])}</td><td>${atTag(x.skan,['sim'],['não'])}</td></tr>`).join(''):vazio(7);
+    const a=atFiltra(AT.apps||[]);
+    extra.innerHTML=`<p class="ld-sect">Apps na Meta</p><div class="ld-card"><div class="ld-wrap"><table class="ld-table at-table"><thead><tr><th>App</th><th>Portfólio</th><th>Plataformas</th><th>Kit e eventos</th><th>Situação</th><th>SKAdNetwork</th></tr></thead><tbody>${a.length?a.map(x=>`<tr><td>${atCor(x.cor)}<b>${safeText(x.nome)}</b><small>${safeText(x.id)}</small>${atMot(x.motivos)}</td><td><small style="margin:0">${safeText(x.portfolio)}</small></td><td><small style="margin:0">${safeText(x.plataformas)}</small></td><td><small style="margin:0">${safeText(x.eventos)}</small></td><td><small style="margin:0">${safeText(x.situacao)}</small></td><td>${atTag(x.skan,['sim'],['não'])}</td></tr>`).join(''):vazio(6)}</tbody></table></div></div>`;
+    foot.textContent='Último evento, API de Conversões e situação vêm do cadastro (data da leitura escrita lá). AEM e SKAdNetwork ainda não têm fonte: ficam "não conferido" até o Rastreamento ler na Meta e escrever no cadastro.';
+  }else{
+    head.innerHTML='<tr><th>Produto / conta</th><th>Onde vende</th><th>Conta dona / login</th><th>Pixel</th><th>Situação</th></tr>';
+    const l=atFiltra(AT.lojas||[]);
+    body.innerHTML=l.length?l.map(x=>`<tr><td>${atCor(x.cor)}<b>${safeText(x.produto)}</b>${atMot(x.motivos)}</td><td>${atTag(x.tipo,[],[])}<small>${safeText(x.checkout)}</small></td>
+      <td>${safeText(x.conta||'—')}</td><td><small style="margin:0">${safeText(x.pixel||'—')}</small></td><td><small style="margin:0">${safeText(x.situacao)}</small></td></tr>`).join(''):vazio(5);
+    foot.textContent='Kiwify, Stripe, RevenueCat, Google Play e App Store como estão no cadastro. Nesta versão não há leitura ao vivo das lojas.';
+  }
+}
 function hubMsg(id,t,tipo){const el=document.getElementById(id);if(!el)return;el.hidden=!t;el.textContent=t||'';el.className='ld-msg'+(tipo?' '+tipo:'');}
 
 // ---------- Funil do Planner ----------

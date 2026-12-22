@@ -36,6 +36,18 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Módulo Ativos no Hub (22/12/2026)
+- Pedido do CEO pelo Diretor Geral. **Hub → Empresa → Ativos** (`hub/#ativos`), só leitura: semáforo no topo, lista "Depende do CEO" e 4 abas
+  (Perfis, Contas de anúncio, Pixels e apps, Lojas e checkouts) com filtros por cor, produto e fase, e o motivo de cada cor.
+- **Fonte única:** `OpenBot\Shared\candeia-tec\ativos\CADASTRO-DE-ATIVOS.md`. O PC monta uma "foto" com `ferramentas\ativos_hub.py` (cadastro + Upload-Post +
+  métricas do Analista + 2 últimos relatórios do Aquecedor), tira e-mail, telefone, senha e token (login = só o nome do perfil do Chrome) e envia à função
+  **`hub-ativos`** v1 (POST com `HUB_OPERACAO_WRITER_KEY`; a função recusa a foto se achar e-mail, telefone ou token). Roda sozinho no fim do `relatorio_impresso.py` (07h30).
+- Banco: tabela `hub_ativos_leitura` e função `ativos_contas_anuncio()` (gasto do mês e campanhas veiculando por conta, do `campanhas_meta`/`gastos_campanha`),
+  migração `20261222_hub_ativos.sql`, só service_role. O semáforo das contas é calculado na função (limite, pagamento, Executor).
+- Proposta de métricas e regras: `OpenBot\Shared\direcao-geral\proposta-hub-modulo-ativos-2026-12-22.md`; retorno: `retorno-hub-modulo-ativos-2026-12-22.md`.
+- **A confirmar pelo CEO:** meta de 7 posts por semana (`ativos_hub_config.json`); hoje quase todo perfil postando fica amarelo por fazer 6.
+  Sem fonte ainda: AEM, SKAdNetwork e leitura ao vivo de Pixel e lojas.
+
 ## Onde paramos — Duda na tela Atendimento do Hub (22/12/2026)
 - Hub → Atendimento mostra **Lívia, Clara e Duda**. A Duda (Meu Studio em Dia) roda no Garimpo de Sites (Render, repo `garimpo-sites`) e manda a própria
   situação a cada 2 min (`src/lib/atendimento/hub.ts` lá); Lívia e Clara continuam saindo do PC. Só números e estados, sem conversa nem telefone.
