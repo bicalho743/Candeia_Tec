@@ -45,7 +45,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Banco: tabela `hub_ativos_leitura` e função `ativos_contas_anuncio()` (gasto do mês e campanhas veiculando por conta, do `campanhas_meta`/`gastos_campanha`),
   migração `20261222_hub_ativos.sql`, só service_role. O semáforo das contas é calculado na função (limite, pagamento, Executor).
 - Proposta de métricas e regras: `OpenBot\Shared\direcao-geral\proposta-hub-modulo-ativos-2026-12-22.md`; retorno: `retorno-hub-modulo-ativos-2026-12-22.md`.
-- **A confirmar pelo CEO:** meta de 7 posts por semana (`ativos_hub_config.json`); hoje quase todo perfil postando fica amarelo por fazer 6.
+- **Meta de posts:** 6 por semana para quem está postando (decisão do Solano, 22/12), em `ativos_hub_config.json`. Se mudar, trocar também o rodapé da aba Perfis.
   Sem fonte ainda: AEM, SKAdNetwork e leitura ao vivo de Pixel e lojas.
 
 ## Onde paramos — Duda na tela Atendimento do Hub (22/12/2026)

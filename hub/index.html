@@ -3405,7 +3405,7 @@ function renderAtivos(){
       <td class="ld-num">${p.seguidores==null?'—':hubNum(p.seguidores)}</td>
       <td>${atTag(p.link_bio,['marcado'],['pendente'])}</td><td>${safeText(p.criado||'—')}</td></tr>`).join(''):vazio(10);
     const j=(AT.perfis||[]).find(p=>p.janela_7d)?.janela_7d;
-    foot.textContent=`Posts 7 dias = feed publicado de ${j||'—'} (stories fora). Meta proposta: 7 por semana para quem está postando, a confirmar pelo CEO (ativos_hub_config.json). Média 5 = visualizações dos 5 posts mais recentes já lidos pelo Analista. Vermelho: não conectado, falha de publicação em 48 h, 3 dias sem post, zero visualização ou conta que o Aquecedor não abre há 2 relatórios.`;
+    foot.textContent=`Posts 7 dias = feed publicado de ${j||'—'} (stories fora). Meta: 6 por semana para quem está postando, definida pelo CEO em 22/12/2026 (ativos_hub_config.json). Média 5 = visualizações dos 5 posts mais recentes já lidos pelo Analista. Vermelho: não conectado, falha de publicação em 48 h, 3 dias sem post, zero visualização ou conta que o Aquecedor não abre há 2 relatórios.`;
   }else if(_atAba==='contas'){
     head.innerHTML='<tr><th>Conta</th><th>Pagamento</th><th class="ld-num">Limite mensal</th><th class="ld-num">Gasto do mês</th><th class="ld-num">Campanhas veiculando</th><th>Executor enxerga</th><th>Uso</th></tr>';
     const l=atFiltra(AT.contas||[]);
