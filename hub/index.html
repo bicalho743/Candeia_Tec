@@ -1040,7 +1040,7 @@ window.db   = firebase.firestore();
     <div><div class="pt">Atendimento</div><div class="ps">As assistentes virtuais de WhatsApp: Lívia (Tâmara), Clara (Planner) e Duda (Meu Studio)</div></div>
     <div class="pa ld-pa"><button class="btn btn-p btn-sm" onclick="loadAtendimento()">Atualizar</button></div>
   </div>
-  <div class="ld-msg info">Área exclusiva. Lívia e Clara rodam no PC do Solano, que manda a situação delas para cá a cada 2 minutos; os botões "Abrir" das duas funcionam no próprio PC ou pelo Tailscale. A Duda roda na nuvem, e o painel dela abre de qualquer lugar. Nenhuma conversa ou número de cliente fica aqui.</div>
+  <div class="ld-msg info">Área exclusiva. Lívia e Clara rodam no PC do Solano, que manda a situação delas para cá a cada 2 minutos; os botões "Abrir" das duas funcionam no próprio PC ou pelo Tailscale. A Duda roda na nuvem, também manda a situação a cada 2 minutos, e o painel dela abre de qualquer lugar. Nenhuma conversa ou número de cliente fica aqui.</div>
   <div class="fn-2col">
     <div class="ld-card at-card">
       <div class="at-top"><div><div class="at-nome">Lívia</div><div class="at-marca">Tâmara Cavalcante · Personal Organizer</div></div><span class="at-st" id="at-livia-st">verificando…</span></div>
@@ -1067,8 +1067,8 @@ window.db   = firebase.firestore();
       <p class="ld-foot">Configuração no próprio Garimpo (INFRA/garimpo). Para desligar: pausar o atendimento no painel do Garimpo.</p>
     </div>
     <div class="ld-card at-card">
-      <div class="at-top"><div><div class="at-nome">Duda</div><div class="at-marca">Meu Studio em Dia · Garimpo de Sites</div></div><span class="at-st">situação só no painel</span></div>
-      <div class="at-num">Em 21/12/2026: WhatsApp conectado, cada resposta espera aprovação e a prospecção está parada. Esta linha não se atualiza sozinha.</div>
+      <div class="at-top"><div><div class="at-nome">Duda</div><div class="at-marca">Meu Studio em Dia · Garimpo de Sites</div></div><span class="at-st" id="at-duda-st">verificando…</span></div>
+      <div class="at-num" id="at-duda-num"></div>
       <ul class="at-lista">
         <li>WhatsApp: (31) 3157-9331</li>
         <li>Atende quem usa ou quer conhecer o aplicativo e quem quer o site para o studio</li>
@@ -1805,18 +1805,17 @@ document.addEventListener('keydown',e=>{
 function atSt(id,txt,cls){const e=document.getElementById(id); if(!e) return; e.textContent=txt; e.className='at-st '+cls;}
 // Desde 16/12/2026 a situação vem da função hub-assistentes (o PC manda a cada 2 min), então funciona fora do PC.
 async function loadAtendimento(){
-  atSt('at-livia-st','verificando…',''); atSt('at-clara-st','verificando…','');
-  document.getElementById('at-livia-num').textContent=''; document.getElementById('at-clara-num').textContent='';
+  ['livia','clara','duda'].forEach(n=>{atSt(`at-${n}-st`,'verificando…','');document.getElementById(`at-${n}-num`).textContent='';});
   let d;
   try{ d=await hubFetch('hub-assistentes',{},20000); }
-  catch(e){ atSt('at-livia-st','sem leitura: '+e.message,'off'); atSt('at-clara-st','sem leitura: '+e.message,'off'); return; }
+  catch(e){ ['livia','clara','duda'].forEach(n=>atSt(`at-${n}-st`,'sem leitura: '+e.message,'off')); return; }
   const agora=Date.parse(d.agora)||Date.now();
   const min=x=>x&&x.atualizado_em?Math.round((agora-Date.parse(x.atualizado_em))/60000):null;
   const quando=m=>m==null?'nunca':m<1?'agora':m<60?`há ${m} min`:m<2880?`há ${Math.round(m/60)} h`:`há ${Math.round(m/1440)} dias`;
-  const mostra=(id,x,nomeSist)=>{
+  const mostra=(id,x,nomeSist,origem='PC',motivo='PC desligado ou Lívia parada: é ela quem manda')=>{
     const m=min(x);
-    if(m==null){ atSt(id,'sem notícia do PC','off'); return false; }
-    if(m>6){ atSt(id,`sem notícia ${quando(m)} (PC desligado ou Lívia parada: é ela quem manda)`,'off'); return true; }
+    if(m==null){ atSt(id,`sem notícia ${origem==='PC'?'do PC':'da nuvem'}`,'off'); return false; }
+    if(m>6){ atSt(id,`sem notícia ${quando(m)} (${motivo})`,'off'); return true; }
     if(x.sistema===false){ atSt(id,`${nomeSist} fora do ar`,'off'); return true; }
     const ok=x.estado==='conectado';
     atSt(id,ok?'conectada':('WhatsApp: '+(x.estado||'desconectado')),ok?'ok':'warn');
@@ -1828,6 +1827,15 @@ async function loadAtendimento(){
   if(mostra('at-clara-st',C,'Garimpo')) document.getElementById('at-clara-num').textContent=
     `Modo ${C.modo||'?'} · ${C.rascunhos??0} rascunho(s) esperando · ${C.respostasHoje??0} resposta(s) hoje`+
     (C.ultimaMensagem?` · última mensagem ${new Date(C.ultimaMensagem).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'')+` · atualizado ${quando(min(C))}`;
+  const U=d.duda;
+  if(mostra('at-duda-st',U,'Garimpo de Sites','nuvem','o painel dela no Render pode estar parado')) document.getElementById('at-duda-num').textContent=[
+    `Modo ${{rascunho:'aprovação (cada resposta espera o seu ok)',automatico:'automático',desligado:'desligado'}[U.modo]||U.modo||'?'}`,
+    U.ia===false?'falta a chave da IA: ela ainda não responde':'',
+    U.pausada?'envios automáticos pausados':'',
+    U.modoTeste?'modo teste ligado':'',
+    `${U.rascunhos??0} resposta(s) esperando aprovação`, `${U.duvidas??0} dúvida(s) para você`, `${U.respostasHoje??0} resposta(s) hoje`,
+    U.ultimaMensagem?`última mensagem recebida ${new Date(U.ultimaMensagem).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}`:'',
+    `atualizado ${quando(min(U))}`].filter(Boolean).join(' · ');
 }
 
 // Tema claro / escuro

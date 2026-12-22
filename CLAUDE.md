@@ -36,6 +36,13 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Duda na tela Atendimento do Hub (22/12/2026)
+- Hub → Atendimento mostra **Lívia, Clara e Duda**. A Duda (Meu Studio em Dia) roda no Garimpo de Sites (Render, repo `garimpo-sites`) e manda a própria
+  situação a cada 2 min (`src/lib/atendimento/hub.ts` lá); Lívia e Clara continuam saindo do PC. Só números e estados, sem conversa nem telefone.
+- Função `hub-assistentes` v2: uma chave por origem, e cada chave só grava as suas assistentes. A chave da Duda nasce no disco do Render (`dados/hub-chave`);
+  se o disco for trocado, copiar a nova impressão digital do registro do Render (linha `[hub]`) para `ORIGENS_CHAVE` e publicar a função de novo.
+- Módulo **Prompt IA** removido do Hub no mesmo dia.
+
 ## Onde paramos — Filtro por produto no Hub → Campanhas (21/12/2026)
 - **No ar:** filtro "Produto" (11 opções), produto em cada campanha e situação "Agendada"/"Preparando". Os totais de "Por campanha" seguem o filtro;
   o resumo de vendas do topo é sempre de todos os produtos, e a tela diz isso.
