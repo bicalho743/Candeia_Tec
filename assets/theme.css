@@ -282,11 +282,11 @@ html,body{background:radial-gradient(1100px 520px at 72% -8%,rgba(234,162,60,.13
 ::selection{background:rgba(234,162,60,.35);color:#fff}
 ::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#3A3227}
 .pt{color:#FFF6E6}
-.add-t button,.copy-btn,.step-num{background:var(--acc)!important;color:var(--on-acc)!important}
-.add-t button:hover,.copy-btn:hover{background:var(--acc2)!important}
+.add-t button,.step-num{background:var(--acc)!important;color:var(--on-acc)!important}
+.add-t button:hover{background:var(--acc2)!important}
 .copy-cell-btn:hover{background:var(--acc)!important;color:var(--on-acc)!important}
 .tinput,.tool-detail,.profile-detail,.network-edit-grid{background:var(--bg2)!important;color:var(--tx)}
-.finput,.fsel,.fta,.prompt-sel{background:var(--bg2);color:var(--tx);border-color:var(--border)}
+.finput,.fsel,.fta{background:var(--bg2);color:var(--tx);border-color:var(--border)}
 .finput:focus,.fsel:focus,.fta:focus,.mc-in:focus,.mc-money:focus-within,.email-cell-input:focus{background:var(--bg3)!important}
 .fsel option,select option{background:var(--bg1);color:var(--tx)}
 .sc{background:var(--bg1)!important;border:1px solid var(--border)!important}
