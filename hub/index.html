@@ -140,8 +140,8 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .fn-n{font-weight:700}
 .fn-comp .fn-row{grid-template-columns:minmax(100px,150px) 1fr 44px 60px 70px;font-size:12.5px;padding:5px 0}
 .fn-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.at-card{padding:18px 20px}.at-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.at-nome{font-size:18px;font-weight:700}.at-marca{font-size:13px;color:var(--tx3)}
-.at-st{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg2,var(--blue-bg));color:var(--tx2,var(--blue-tx));white-space:nowrap}.at-st.ok{background:var(--green-bg);color:var(--green-tx)}.at-st.warn{background:var(--amber-bg);color:var(--amber-tx)}.at-st.off{background:var(--red-bg);color:var(--red-tx)}
+.at-card{padding:18px 20px}.at-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}.at-nome{font-size:18px;font-weight:700}.at-marca{font-size:13px;color:var(--tx3)}
+.at-st{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg2,var(--blue-bg));color:var(--tx2,var(--blue-tx));max-width:100%}.at-st.ok{background:var(--green-bg);color:var(--green-tx)}.at-st.warn{background:var(--amber-bg);color:var(--amber-tx)}.at-st.off{background:var(--red-bg);color:var(--red-tx)}
 .at-num{font-size:13px;margin:10px 0 0;color:var(--tx2,inherit)}.at-lista{margin:12px 0;padding-left:18px;font-size:14px;line-height:1.6}.at-acoes{display:flex;gap:8px;flex-wrap:wrap}
 .fn-grp{padding:6px 0 10px;border-bottom:1px dashed var(--border)}
 .fn-grp:last-child{border-bottom:none}
@@ -1037,10 +1037,10 @@ window.db   = firebase.firestore();
 <!-- ATENDIMENTO (assistentes de WhatsApp) -->
 <div class="page" id="page-atendimento">
   <div class="ph">
-    <div><div class="pt">Atendimento</div><div class="ps">As assistentes virtuais de WhatsApp: Clara (Planner) e Lívia (Tâmara)</div></div>
+    <div><div class="pt">Atendimento</div><div class="ps">As assistentes virtuais de WhatsApp: Lívia (Tâmara), Clara (Planner) e Duda (Meu Studio)</div></div>
     <div class="pa ld-pa"><button class="btn btn-p btn-sm" onclick="loadAtendimento()">Atualizar</button></div>
   </div>
-  <div class="ld-msg info">Área exclusiva. As duas assistentes rodam no PC do Solano, que manda a situação delas para cá a cada 2 minutos: dá para ver de qualquer lugar. Os botões "Abrir" funcionam no próprio PC ou pelo Tailscale. Nenhuma conversa ou número de cliente fica aqui.</div>
+  <div class="ld-msg info">Área exclusiva. Lívia e Clara rodam no PC do Solano, que manda a situação delas para cá a cada 2 minutos; os botões "Abrir" das duas funcionam no próprio PC ou pelo Tailscale. A Duda roda na nuvem, e o painel dela abre de qualquer lugar. Nenhuma conversa ou número de cliente fica aqui.</div>
   <div class="fn-2col">
     <div class="ld-card at-card">
       <div class="at-top"><div><div class="at-nome">Lívia</div><div class="at-marca">Tâmara Cavalcante · Personal Organizer</div></div><span class="at-st" id="at-livia-st">verificando…</span></div>
@@ -1066,11 +1066,23 @@ window.db   = firebase.firestore();
       <div class="at-acoes"><a class="btn btn-p btn-sm" href="http://127.0.0.1:3000/atendimento" target="_blank" rel="noopener">Abrir atendimento</a><a class="btn btn-g btn-sm" href="http://127.0.0.1:3000" target="_blank" rel="noopener">Abrir Garimpo</a></div>
       <p class="ld-foot">Configuração no próprio Garimpo (INFRA/garimpo). Para desligar: pausar o atendimento no painel do Garimpo.</p>
     </div>
+    <div class="ld-card at-card">
+      <div class="at-top"><div><div class="at-nome">Duda</div><div class="at-marca">Meu Studio em Dia · Garimpo de Sites</div></div><span class="at-st">situação só no painel</span></div>
+      <div class="at-num">Em 21/12/2026: WhatsApp conectado, cada resposta espera aprovação e a prospecção está parada. Esta linha não se atualiza sozinha.</div>
+      <ul class="at-lista">
+        <li>WhatsApp: (31) 3157-9331</li>
+        <li>Atende quem usa ou quer conhecer o aplicativo e quem quer o site para o studio</li>
+        <li>Pode falar preço: site R$ 497; Pro R$ 29,90 por mês ou R$ 199,90 por ano</li>
+        <li>Não manda link de pagamento nem dá desconto: chama a equipe</li>
+      </ul>
+      <div class="at-acoes"><a class="btn btn-p btn-sm" href="https://garimpo-sites-4j5h.onrender.com/atendimento" target="_blank" rel="noopener">Abrir atendimento da Duda</a></div>
+      <p class="ld-foot">Bíblia: marca/biblia-duda.md no repositório garimpo-sites. Para desligar: modo "desligado" no menu Atendimento do painel.</p>
+    </div>
   </div>
-  <p class="ld-sect">Regras das duas</p>
+  <p class="ld-sect">Regras das assistentes</p>
   <div class="ld-card at-card"><ul class="at-lista">
     <li>Sempre se apresentam como assistente virtual</li>
-    <li>Nunca falam preço nem confirmam horário sozinhas</li>
+    <li>Lívia e Clara nunca falam preço nem confirmam horário sozinhas; a Duda fala só os preços da bíblia dela</li>
     <li>Cada uma com seu número, sua bíblia e seus contatos; nada se mistura</li>
     <li>O agente “Supervisor de Atendimento” do OpenBot só lê e resume; não envia nada</li>
   </ul></div>
@@ -1744,7 +1756,7 @@ document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggl
 
 // Buscar tela: atalho "/" ou o botão no alto do menu
 const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
-  atendimento:'whatsapp lívia clara',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
+  atendimento:'whatsapp lívia clara duda studio',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
   metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',marketing:'plano marketing',
   portfolio:'produtos apps canais',lojas:'app store play google apple',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
   contas:'contas logins acessos',ferramentas:'ferramentas catálogo',pastas:'pastas pc arquivos',planilha:'planilha do time sheets abas semáforo',log:'histórico atividade',add:'adicionar novo',hoje:'início hoje',
