@@ -3131,7 +3131,7 @@ function ldMsg(t){const el=document.getElementById('ld-msg');if(!el)return;el.hi
 async function loadLeads(force){
   if(ldLoading||(LD&&!force)) return renderLeads();
   const user=window.auth&&auth.currentUser;
-  if(!user){ldMsg('Entre no Hub para ver os leads.');return;}
+  if(!user){ldMsg('Entre no Hub para ver os leads.');if(window.auth)showLogin();return;}
   ldLoading=true;ldMsg('Carregando os leads...');
   try{
     const tk=await user.getIdToken();
