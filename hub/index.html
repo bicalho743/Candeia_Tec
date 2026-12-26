@@ -3338,7 +3338,11 @@ function renderLeads(){
 const HUB_FN='https://zottntimhhsgwsgtvguz.supabase.co/functions/v1/';
 async function hubFetch(fn,params,timeoutMs){
   const user=window.auth&&auth.currentUser;
-  if(!user) throw new Error('entre no Hub primeiro');
+  if(!user){
+    // Login perdido com o Hub aberto: volta para a tela de entrada em vez de deixar as telas vazias.
+    if(window.auth) showLogin();
+    throw new Error('entre no Hub primeiro');
+  }
   const tk=await user.getIdToken();
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),timeoutMs||30000);
   try{
@@ -3688,6 +3692,8 @@ function renderCampanhas(){
 
 // ── FIREBASE AUTH + FIRESTORE SYNC ─────────────────────────────────────────
 // candeiatec.app é o novo nome de corujalabs.dev, que foi desativado em 14/12/2026
+let _popupInFlight = false;
+let _enteredUID = null;
 const ALLOWED_EMAILS = ['candeiatec.app@gmail.com','solanobicalho@gmail.com'];
 
 function signIn(){
@@ -3701,7 +3707,10 @@ function signIn(){
     .then(res=>{
       _popupInFlight = false;
       try{sessionStorage.setItem('cl_auth_chosen','1');}catch(e){}
-      if(res && res.user) enterApp(res.user);
+      if(!res || !res.user) return;
+      // O Firebase pode apagar o usuário logo depois do popup (evento atrasado da sessão antiga).
+      const pronto = auth.currentUser ? Promise.resolve() : auth.updateCurrentUser(res.user);
+      return pronto.then(()=>enterApp(res.user));
     })
     .catch(e=>{
       _popupInFlight = false;
@@ -3719,6 +3728,7 @@ function signOut(){
 }
 
 function showLogin(){
+  _enteredUID = null; // sem isto, entrar de novo com a mesma conta não reabria o Hub
   document.getElementById('login-screen').style.display='flex';
   document.getElementById('app-shell').style.display='none';
 }
@@ -3822,8 +3832,6 @@ function seedTools(){
   try{localStorage.setItem(SK,JSON.stringify(D));}catch(e){}
 }
 
-let _popupInFlight = false;
-let _enteredUID = null;
 async function enterApp(user){
   if(!user || _enteredUID===user.uid) return;
   if(!ALLOWED_EMAILS.includes((user.email||'').toLowerCase())){
