@@ -36,6 +36,17 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Faturamento por produto no Hub (27/12/2026)
+- **Hub → Dinheiro → Faturamento por produto** (`hub/#faturamento`): vendido, taxas e reembolsos e o que sobrou, por produto, com infoprodutos e apps juntos, em reais.
+  Função `hub-faturamento` + migração `20261227_faturamento_produto.sql` (tabela `faturamento_dia`, função `faturamento_produtos`). Só totais, nada de comprador.
+- **Kiwify:** sai de `eventos` (n8n), que já guarda o valor depois da taxa. O preço cheio é calculado pela tarifa (`kiwify_bruto`: 8,99% + R$ 2,49 no principal, 8,99% no adicional);
+  se a Kiwify mudar a tarifa, trocar ali. Vendas de antes de 23/11/2026 estão em `faturamento_dia`; de 23/11 em diante a tabela recusa linha da Kiwify, para não contar em dobro.
+- **Apps:** gráfico "Revenue" da RevenueCat, de hora em hora (pg_cron `hub-faturamento`) e ao clicar em Atualizar. **Pendente do Solano:** `REVENUECAT_API_KEY` nos Secrets do CRM (só leitura,
+  todos os projetos; a mesma chave completa o Premium do Funil do Enxoval). Com a chave salva,
+  aplicar `20261227_faturamento_agenda.sql`. Até lá valem os números carregados em 27/12. App novo: incluir em `APPS` de `revenuecat.ts`.
+- **Compra de teste:** contato com a tag `interno` no CRM ou `utm_source` começando com `teste`. Aparece à parte, fora das somas. Campanhas ainda soma as compras de teste.
+- Fora da tela: assinaturas do Planner pelo site (Stripe).
+
 ## Onde paramos — Hub instalável pelo Chrome (27/12/2026)
 - `hub/manifest.webmanifest` + ícones `assets/hub-icon-*.png` (feitos de `candeia-tec-logo.svg`): o Chrome oferece "Instalar app" em `candeiatec.com.br/hub/`.
 - **Sem service worker, de propósito:** o Chrome não exige, e assim o Hub nunca abre versão antiga nem guarda dados. O login continua valendo só enquanto a janela está aberta.

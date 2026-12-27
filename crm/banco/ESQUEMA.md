@@ -14,6 +14,7 @@ Atualizado em 24/11/2026. Todas as tabelas têm RLS ligado e nenhuma regra públ
 | `tarefas` | `contato_id`, `tipo`, `motivo`, `prioridade`, `prazo`, `status`, `responsavel` | Casos para humano |
 | `envios_programados` | `contato_id`, `evento_id`, `fluxo`, `canal`, `modelo`, `agendado_para`, `status` | Fila de lembretes e sequências |
 | `gastos_campanha` | PK (`plataforma`, `dia`, `campanha_id`, `anuncio_id`); `campanha`, `conjunto`, `anuncio`, `gasto`, `impressoes`, `cliques`, `resultados` | Gasto diário. `anuncio_id = ''` quando o dado é só por campanha |
+| `faturamento_dia` | PK (`fonte`, `produto`, `item`, `dia`, `teste`); `vendas`, `bruto`, `reembolsado`, `liquido` | Apps (RevenueCat) por dia e vendas da Kiwify anteriores a 23/11/2026 |
 | `cache_externo` | `chave`, `dados`, `atualizado_em` | Cache de 10 min (funil do Planner) |
 | `vw_leads` (visão) | contato + último evento + tarefas abertas + total comprado | Tela Leads e aba Leads da planilha |
 
@@ -29,6 +30,7 @@ assinatura_ativa, assinatura_renovada, assinatura_cancelada, comentario_instagra
 | `upsert_contato(...)` | Cria ou atualiza o contato; junta telefone e e-mail que estavam separados |
 | `mesclar_contatos(p_manter, p_remover)` | Junta dois contatos com todo o histórico |
 | `normalizar_telefone(p)` | Deixa só dígitos com 55 |
+| `faturamento_produtos(p_de, p_ate)` | Vendido, reembolsado e o que sobrou por produto e item, Kiwify + RevenueCat, com as compras de teste separadas (Hub → Faturamento) |
 | `vendas_resumo(p_dias)` | Totais e ritmo por dia de vendas, cadastros, leads, gasto e reembolsos; cadastros por app; por origem (Resumo em Hub → Campanhas) |
 | `campanhas_resumo(p_dias)` | Gasto × leads × checkouts × vendas × receita por campanha e variante (tela Campanhas) |
 | gatilhos `tg_evento_aplicar`, `tg_atualizado_em` | Mudam a etapa do contato a cada evento; compra, reembolso ou chargeback cancelam lembretes pendentes |

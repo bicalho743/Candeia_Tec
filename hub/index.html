@@ -611,6 +611,34 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
   .content{padding:16px}.stats{grid-template-columns:1fr 1fr}.pgrid{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.fgrp.s2{grid-column:span 1}
 }
 
+/* FATURAMENTO POR PRODUTO */
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:6px}
+.ft-grid .sc{padding:14px 16px}.ft-grid .sv{font-size:26px;overflow-wrap:anywhere}
+.ft-l{display:grid;grid-template-columns:minmax(0,1fr) 84px 118px 128px 118px;gap:12px;align-items:center}
+.ft-h{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.ft-p{border-bottom:1px solid var(--border)}.ft-p:last-child{border-bottom:none}
+.ft-p>summary,.ft-p>.ft-s{list-style:none;padding:13px 16px}
+.ft-p>summary{cursor:pointer}.ft-p>summary::-webkit-details-marker{display:none}
+.ft-p>summary:hover{background:var(--bg2)}.ft-p>summary:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.ft-n{font-weight:700;overflow-wrap:anywhere}.ft-n small{display:block;font-weight:500;font-size:12px;color:var(--tx3)}
+.ft-p>summary .ft-n small::after{content:' · ver itens';color:var(--acc)}.ft-p[open]>summary .ft-n small::after{content:' · fechar'}
+.ft-v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ft-v i{display:none;font-style:normal;color:var(--tx3);font-size:12px}
+.ft-sobra{font-weight:800;color:var(--green-tx)}.ft-zero .ft-v,.ft-zero .ft-sobra{color:var(--tx3);font-weight:500}
+.ft-i{padding:8px 16px;font-size:13px;color:var(--tx2);background:var(--bg2);border-top:1px solid var(--border)}
+.ft-i .ft-sobra{font-weight:600}.ft-teste{margin-top:14px}
+.ft-meses{padding:12px 16px}.ft-m{display:grid;grid-template-columns:64px 1fr 100px;gap:12px;align-items:center;padding:6px 0;font-size:13px}
+.ft-tr{display:flex;gap:2px;height:14px;background:var(--bg3);border-radius:6px;overflow:hidden}.ft-tr b{display:block;height:100%}
+.ft-k{background:#0F9D74}.ft-a{background:#4F6EF7}
+.ft-notas{margin:14px 0 0;padding-left:18px;font-size:12.5px;color:var(--tx2)}.ft-notas li{margin-bottom:5px}
+@media(max-width:760px){
+  .ft-h{display:none}.ft-grid{grid-template-columns:1fr 1fr}.ft-grid .sc:first-child,.ft-grid .sc:last-child{grid-column:span 2}.ft-grid .sv{font-size:21px}.ft-grid .sc:first-child .sv{font-size:30px}
+  .ft-l{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .ft-l .ft-n{grid-column:1;grid-row:1}.ft-l .ft-sobra{grid-column:2;grid-row:1;font-size:16px}
+  .ft-l .ft-q{grid-column:1;grid-row:2;text-align:left;font-size:12.5px;color:var(--tx2)}.ft-l .ft-b{grid-column:2;grid-row:2;font-size:12.5px;color:var(--tx2)}
+  .ft-l .ft-d{grid-column:1/-1;text-align:left;font-size:12.5px;color:var(--tx2)}.ft-l .ft-d.nada{display:none}.ft-v i{display:inline}
+  .ft-i .ft-sobra{font-size:14px}.ft-m{grid-template-columns:52px 1fr 88px;gap:8px}
+}
+
 /* EMPRESA PAGE */
 .sec-lbl{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.09em;font-family:var(--mono);margin-bottom:12px}
 .info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:4px}
@@ -873,6 +901,10 @@ window.db   = firebase.firestore();
       </div>
     </div></details>
     <details class="hub-nav-group" data-grupo="Dinheiro"><summary class="ni" title="Dinheiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 6H9a3 3 0 000 6h6a3 3 0 010 6H7"/></svg><span>Dinheiro</span></summary><div class="hub-nav-sub">
+      <div class="ni" onclick="go('faturamento')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M7 16v-4M12 16V6M17 16V9"/></svg>
+      <span>Faturamento por produto</span>
+      </div>
       <div class="ni" onclick="go('financeiro')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span>Visão financeira</span>
@@ -1350,6 +1382,19 @@ window.db   = firebase.firestore();
 </div>
 
 <!-- FINANCEIRO -->
+<!-- FATURAMENTO POR PRODUTO (pedido do Solano, 27/12/2026): Kiwify + RevenueCat, função hub-faturamento, só totais -->
+<div class="page" id="page-faturamento">
+  <div class="ph">
+    <div><div class="pt">Faturamento por produto</div><div class="ps">Infoprodutos da Kiwify e assinaturas dos apps, em reais</div></div>
+    <div class="pa ld-pa">
+      <select id="ft-per" class="ld-in" onchange="loadFaturamento(false)" aria-label="Período"><option value="mes" selected>Este mês</option><option value="passado">Mês passado</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="tudo">Desde o início</option></select>
+      <button class="btn btn-p btn-sm" onclick="loadFaturamento(true)">Atualizar</button>
+    </div>
+  </div>
+  <div id="ft-msg" class="ld-msg" hidden></div>
+  <div id="ft-corpo"></div>
+</div>
+
 <div class="page" id="page-financeiro">
   <div class="ph">
     <div><div class="pt">Painel Financeiro</div><div class="ps">Saúde da operação, queima de caixa e distribuição de gastos</div></div>
@@ -1788,6 +1833,7 @@ function go(p, opts){
   if(p.startsWith('funil-')) loadFunilApp(p.slice(6),false);
   if(p==='atendimento') loadAtendimento();
   if(p==='ativos') loadAtivos(false);
+  if(p==='faturamento') loadFaturamento(false);
   crmTabsSync();
 }
 function telaDoEndereco(){
@@ -1807,7 +1853,7 @@ document.querySelectorAll('.hub-nav-group').forEach(g=>g.addEventListener('toggl
 }));
 
 // Buscar tela: atalho "/" ou o botão no alto do menu
-const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
+const BUSCA_EXTRA={leads:'crm leads funil contatos clientes enxoval studio frei miguel',campanhas:'anúncios meta ads roas resumo vendas',financeiro:'dinheiro receita gasto lucro',faturamento:'dinheiro receita vendas kiwify revenuecat assinaturas líquido reembolso taxa app store google play',custos:'custo despesas assinaturas',mensal:'custo mensal recorrente',
   atendimento:'whatsapp lívia clara duda studio',operacao:'alertas hoje falhas decisões',agenda:'posts agendados upload-post publicações',videos:'vídeos biblioteca estúdio',
   metricas:'métricas visualizações curtidas',perfis:'instagram tiktok redes',conexoes:'upload-post conexões perfis',marketing:'plano marketing',
   portfolio:'produtos apps canais',lojas:'app store play google apple',infoprodutos:'kiwify ebooks',sites:'sites domínios',empresa:'candeia tec cnpj',empresas:'empresas',
@@ -1912,7 +1958,7 @@ const PAGE_COLORS={
   leads:['#22C55E','#4F6EF7'], funil:['#8B5CF6','#4F6EF7'], campanhas:['#F59E0B','#EF4444'], empresa:['#16A34A','#14B8A6'],
   perfis:['#EC4899','#8B5CF6'],
   prontos:['#22C55E','#14B8A6'], contas:['#E1306C','#8134AF'], ferramentas:['#0EA5E9','#64748B'],
-  custos:['#EF4444','#F59E0B'], mensal:['#6366F1','#EC4899'], financeiro:['#14B8A6','#22C55E'],
+  custos:['#EF4444','#F59E0B'], mensal:['#6366F1','#EC4899'], financeiro:['#14B8A6','#22C55E'], faturamento:['#16A34A','#14B8A6'],
   log:['#6366F1','#EC4899'], add:['#4F6EF7','#22C55E'],
   atendimento:['#22C55E','#0EA5E9'],
 };
@@ -3560,6 +3606,96 @@ function renderFunilApp(app){
     dias.map(x=>`<tr><td>${fnDia(x.data)}</td>${et.map(e=>`<td class="ld-num">${x.total[e.chave]?hubNum(x.total[e.chave]):'<span class="ld-sub">–</span>'}</td>`).join('')}</tr>`).join('')
   }</tbody></table></div>`:'<div class="ld-vazio">Nada no período.</div>'}</div>
   <p class="ld-foot">${(d.notas||[]).map(safeText).join(' ')}${d._cache?` Leitura de ${ldData(d._cache.em)}${d._cache.fresco?'':' (antiga)'}.`:''}</p>`;
+}
+
+// ---------- Faturamento por produto (função "hub-faturamento": Kiwify pelos eventos do CRM + RevenueCat; só totais) ----------
+let FT={}, _ftPed=0;
+const FT_MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function ftPeriodo(k){
+  // "Hoje" no horário de Brasília, mesmo com o celular em outro fuso
+  const hoje=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}), [a,m]=hoje.split('-').map(Number);
+  const iso=d=>d.toISOString().slice(0,10), utc=(x,y,z)=>new Date(Date.UTC(x,y,z));
+  if(k==='mes') return [hoje.slice(0,8)+'01',hoje];
+  if(k==='passado') return [iso(utc(a,m-2,1)),iso(utc(a,m-1,0))];
+  if(k==='tudo') return ['2026-01-01',hoje];
+  const d=new Date(hoje+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()-(Number(k)-1)); return [iso(d),hoje];
+}
+async function loadFaturamento(force){
+  const k=document.getElementById('ft-per').value;
+  if(FT[k]&&!force){hubMsg('ft-msg','');return renderFaturamento();}
+  const ped=++_ftPed, [de,ate]=ftPeriodo(k);
+  hubMsg('ft-msg','Carregando o faturamento…','info');
+  if(!FT[k]) document.getElementById('ft-corpo').innerHTML='';
+  try{
+    const d=await hubFetch('hub-faturamento',force?{de,ate,atualizar:'1'}:{de,ate},90000);
+    if(force) FT={};
+    FT[k]=d; if(ped!==_ftPed) return; hubMsg('ft-msg','');
+  }catch(e){if(ped!==_ftPed) return; hubMsg('ft-msg','Não foi possível ler o faturamento: '+e.message); if(!FT[k]) return;}
+  renderFaturamento();
+}
+function ftGrupos(linhas,apps,testes){
+  const m=new Map(), zero=()=>({vendas:0,bruto:0,reembolsos:0,reembolsado:0,liquido:0});
+  // Os apps ativos aparecem mesmo sem venda no período
+  (apps||[]).forEach(a=>m.set(a.produto,{produto:a.produto,app:true,hoje:a.lido_em?a:null,itens:[],...zero()}));
+  // Produto que só teve compra de teste aparece zerado, para não parecer esquecido
+  (testes||[]).forEach(l=>{if(!m.has(l.produto)) m.set(l.produto,{produto:l.produto,app:false,itens:[],...zero()});});
+  linhas.forEach(l=>{
+    if(!m.has(l.produto)) m.set(l.produto,{produto:l.produto,app:l.fonte==='revenuecat',itens:[],...zero()});
+    const g=m.get(l.produto); g.itens.push(l); Object.keys(zero()).forEach(c=>g[c]+=Number(l[c])||0);
+  });
+  return [...m.values()].sort((a,b)=>b.liquido-a.liquido||b.bruto-a.bruto||a.produto.localeCompare(b.produto,'pt-BR'));
+}
+const ftDesc=x=>(Number(x.bruto)||0)-(Number(x.liquido)||0);
+function ftCelulas(x,nome){
+  const d=ftDesc(x), n=Number(x.vendas)||0, ass=x.app||x.fonte==='revenuecat';
+  return `<div class="ft-n">${nome}</div><div class="ft-v ft-q">${hubNum(n)}<i> ${ass?(n===1?'cobrança':'cobranças'):(n===1?'venda':'vendas')}</i></div><div class="ft-v ft-b"><i>vendido </i>${ldBRL(x.bruto)}</div>
+    <div class="ft-v ft-d${d>=.005?'':' nada'}"><i>taxas e reembolsos </i>${d>=.005?'− '+ldBRL(d):'—'}</div><div class="ft-v ft-sobra">${ldBRL(x.liquido)}</div>`;
+}
+function ftLinha(g){
+  const h=g.hoje, tipo=g.app?(h?`App · hoje: ${hubNum(h.assinaturas)} pagando, ${hubNum(h.testes)} em teste grátis`:'App · assinatura'):'Infoproduto · compra única', dev=Number(g.reembolsado)>0?` · ${ldBRL(g.reembolsado)} devolvido`:'';
+  const cab=ftCelulas(g,`${safeText(g.produto)}<small>${tipo}${dev}</small>`), z=g.vendas?'':' ft-zero';
+  if(!g.itens.length||(g.itens.length===1&&!g.app)) return `<div class="ft-p${z}"><div class="ft-s ft-l">${cab}</div></div>`;
+  return `<details class="ft-p${z}"><summary class="ft-l">${cab}</summary>${g.itens.map(i=>`<div class="ft-i ft-l">${ftCelulas(i,safeText(i.item))}</div>`).join('')}</details>`;
+}
+function renderFaturamento(){
+  const d=FT[document.getElementById('ft-per').value], box=document.getElementById('ft-corpo'); if(!d){box.innerHTML='';return;}
+  const dia=s=>s?s.split('-').reverse().join('/'):'—', todas=d.linhas||[], reais=todas.filter(l=>!l.teste), testes=todas.filter(l=>l.teste);
+  const grupos=ftGrupos(reais,d.apps,testes), soma=(l,c)=>l.reduce((t,x)=>t+(Number(x[c])||0),0);
+  const bruto=soma(reais,'bruto'), liq=soma(reais,'liquido'), dev=soma(reais,'reembolsado'), n=soma(reais,'vendas');
+  const apps=d.apps||[], ass=soma(apps,'assinaturas'), mes=soma(apps,'por_mes'), tri=soma(apps,'testes');
+  const card=(c,l,v,s)=>`<div class="sc ${c}"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${safeText(s)}</div></div>`;
+  let h=`<p class="ld-sect">De ${dia(d.de<d.inicio?d.inicio:d.de)} a ${dia(d.ate)}</p><div class="ft-grid">${[
+    card('c2','Sobrou',ldBRL(liq),'depois de taxas e reembolsos, antes dos anúncios'),
+    card('c1','Vendido',ldBRL(bruto),`${hubNum(n)} ${n===1?'pagamento':'pagamentos'}`),
+    card('c4','Taxas e reembolsos',ldBRL(bruto-liq),dev?`${ldBRL(dev)} devolvidos a clientes`:'nenhum reembolso'),
+    card('c3','Assinantes pagando hoje',hubNum(ass),`${ldBRL(mes)} por mês · ${hubNum(tri)} em teste grátis`),
+  ].join('')}</div>
+  <p class="ld-sect">Por produto</p>
+  <div class="ld-card"><div class="ft-l ft-h"><span>Produto</span><span class="ft-v">Vendas</span><span class="ft-v">Vendido</span><span class="ft-v">Taxas e reemb.</span><span class="ft-v">Sobrou</span></div>${grupos.map(ftLinha).join('')||'<div class="ld-vazio">Nenhuma venda no período.</div>'}</div>`;
+  if(testes.length){
+    const nt=soma(testes,'vendas'), ti=new Map();
+    testes.forEach(l=>{const o=ti.get(l.item)||{item:l.item,vendas:0,bruto:0,liquido:0};['vendas','bruto','liquido'].forEach(c=>o[c]+=Number(l[c])||0);ti.set(l.item,o);});
+    h+=`<div class="ld-card ft-teste"><details class="ft-p"><summary class="ft-l">${ftCelulas({vendas:nt,bruto:soma(testes,'bruto'),liquido:soma(testes,'liquido')},'Compras de teste<small>Feitas por vocês, fora das somas acima</small>')}</summary>${
+      [...ti.values()].sort((a,b)=>b.bruto-a.bruto).map(i=>`<div class="ft-i ft-l">${ftCelulas(i,safeText(i.item))}</div>`).join('')}</details></div>`;
+  }
+  // Mês a mês: o que sobrou, dos meses com venda e dos que ficam entre eles
+  const M=new Map(); (d.meses||[]).forEach(x=>{const o=M.get(x.mes)||{kiwify:0,revenuecat:0};o[x.fonte]+=Number(x.liquido)||0;M.set(x.mes,o);});
+  const chaves=[...M.keys()].sort(), linhaM=[];
+  if(chaves.length){let [a,m]=chaves[0].split('-').map(Number); const fim=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}).slice(0,7);
+    for(let k=chaves[0];k<=fim;){linhaM.push([k,M.get(k)||{kiwify:0,revenuecat:0}]);m++;if(m>12){m=1;a++;}k=a+'-'+String(m).padStart(2,'0');}}
+  const ult=linhaM.slice(-12), max=Math.max(1,...ult.map(([,o])=>o.kiwify+o.revenuecat));
+  if(ult.length) h+=`<p class="ld-sect">O que sobrou, mês a mês</p><div class="ld-card"><div class="rs-leg"><span><i class="ft-k"></i>Infoprodutos</span><span><i class="ft-a"></i>Apps</span></div><div class="ft-meses">${ult.map(([k,o])=>{
+    const t=o.kiwify+o.revenuecat, w=v=>`<b style="width:${Math.max(0,v/max*100)}%"`;
+    return `<div class="ft-m" title="Infoprodutos ${ldBRL(o.kiwify)} · apps ${ldBRL(o.revenuecat)}"><span>${FT_MES[+k.slice(5)-1]}/${k.slice(2,4)}</span><div class="ft-tr">${o.kiwify>0?w(o.kiwify)+' class="ft-k"></b>':''}${o.revenuecat>0?w(o.revenuecat)+' class="ft-a"></b>':''}</div><span class="ft-v">${ldBRL(t)}</span></div>`;}).join('')}</div></div>`;
+  const lidos=apps.map(a=>a.lido_em).filter(Boolean).sort(), erros=apps.filter(a=>a.erro).map(a=>`${a.produto}: ${a.erro}`);
+  if(!d.chave_ok) h+='<div class="ld-msg" style="margin:16px 0 0">Os apps não estão se atualizando sozinhos: falta salvar a chave da RevenueCat (REVENUECAT_API_KEY) nos segredos do banco.</div>';
+  else if(erros.length) h+=`<div class="ld-msg" style="margin:16px 0 0">Leitura incompleta dos apps. ${erros.map(safeText).join('; ')}. Vale a última leitura boa.</div>`;
+  h+=`<ul class="ft-notas">
+    <li><b>Kiwify:</b> cada venda entra na hora em que é paga. Último aviso recebido em ${ldData(d.kiwify_ultimo_aviso)}. O adicional do carrinho soma no produto principal.</li>
+    <li><b>RevenueCat:</b> ${d.chave_ok?'lida de hora em hora. ':''}Última leitura em ${ldData(lidos[0])}. O que sobra é a estimativa dela, depois da parte da Apple ou do Google e dos impostos; os dias fecham às 21h de Brasília.</li>
+    <li><b>Dólar e outras moedas</b> já aparecem convertidos em reais.</li>
+    <li><b>Fora daqui:</b> assinaturas e testes do Planner feitos pelo site (Stripe). O gasto com anúncios está em Campanhas, que ainda soma as compras de teste.</li></ul>`;
+  box.innerHTML=h;
 }
 
 // ---------- Campanhas ----------
