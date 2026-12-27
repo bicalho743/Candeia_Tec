@@ -36,6 +36,10 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Hub instalável pelo Chrome (27/12/2026)
+- `hub/manifest.webmanifest` + ícones `assets/hub-icon-*.png` (feitos de `candeia-tec-logo.svg`): o Chrome oferece "Instalar app" em `candeiatec.com.br/hub/`.
+- **Sem service worker, de propósito:** o Chrome não exige, e assim o Hub nunca abre versão antiga nem guarda dados. O login continua valendo só enquanto a janela está aberta.
+
 ## Onde paramos — Módulo Ativos no Hub (22/12/2026)
 - Pedido do CEO pelo Diretor Geral. **Hub → Empresa → Ativos** (`hub/#ativos`), só leitura: semáforo no topo, lista "Depende do CEO" e 4 abas
   (Perfis, Contas de anúncio, Pixels e apps, Lojas e checkouts) com filtros por cor, produto e fase, e o motivo de cada cor.
