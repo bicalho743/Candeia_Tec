@@ -3704,11 +3704,12 @@ function renderFaturamento(){
     const t=o.kiwify+o.revenuecat, w=v=>`<b style="width:${Math.max(0,v/max*100)}%"`;
     return `<div class="ft-m" title="Infoprodutos ${ldBRL(o.kiwify)} · apps ${ldBRL(o.revenuecat)}"><span>${FT_MES[+k.slice(5)-1]}/${k.slice(2,4)}</span><div class="ft-tr">${o.kiwify>0?w(o.kiwify)+' class="ft-k"></b>':''}${o.revenuecat>0?w(o.revenuecat)+' class="ft-a"></b>':''}</div><span class="ft-v">${ldBRL(t)}</span></div>`;}).join('')}</div></div>`;
   const lidos=apps.map(a=>a.lido_em).filter(Boolean).sort(), erros=apps.filter(a=>a.erro).map(a=>`${a.produto}: ${a.erro}`);
-  if(!d.chave_ok) h+='<div class="ld-msg" style="margin:16px 0 0">Os apps não estão se atualizando sozinhos: falta salvar a chave da RevenueCat (REVENUECAT_API_KEY) nos segredos do banco.</div>';
+  // Sem chave no banco, uma tarefa agendada lê a RevenueCat todo dia de manhã: só avisa se ela falhou
+  if(!lidos.length||Date.now()-Date.parse(lidos[0])>30*36e5) h+=`<div class="ld-msg" style="margin:16px 0 0">As vendas dos apps estão paradas desde ${ldData(lidos[0])}. A leitura da RevenueCat não rodou.</div>`;
   else if(erros.length) h+=`<div class="ld-msg" style="margin:16px 0 0">Leitura incompleta dos apps. ${erros.map(safeText).join('; ')}. Vale a última leitura boa.</div>`;
   h+=`<ul class="ft-notas">
     <li><b>Kiwify:</b> cada venda entra na hora em que é paga. Último aviso recebido em ${ldData(d.kiwify_ultimo_aviso)}. O adicional do carrinho soma no produto principal.</li>
-    <li><b>RevenueCat:</b> ${d.chave_ok?'lida de hora em hora. ':''}Última leitura em ${ldData(lidos[0])}. O que sobra é a estimativa dela, depois da parte da Apple ou do Google e dos impostos; os dias fecham às 21h de Brasília.</li>
+    <li><b>RevenueCat:</b> lida ${d.chave_ok?'de hora em hora':'uma vez por dia, de manhã'}. Última leitura em ${ldData(lidos[0])}. O que sobra é a estimativa dela, depois da parte da Apple ou do Google e dos impostos; os dias fecham às 21h de Brasília.</li>
     <li><b>Dólar e outras moedas</b> já aparecem convertidos em reais.</li>
     <li><b>Fora daqui:</b> assinaturas e testes do Planner feitos pelo site (Stripe). O gasto com anúncios está em Campanhas, que ainda soma as compras de teste.</li></ul>`;
   box.innerHTML=h;

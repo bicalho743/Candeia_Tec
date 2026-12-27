@@ -50,9 +50,9 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   Função `hub-faturamento` + migração `20261227_faturamento_produto.sql` (tabela `faturamento_dia`, função `faturamento_produtos`). Só totais, nada de comprador.
 - **Kiwify:** sai de `eventos` (n8n), que já guarda o valor depois da taxa. O preço cheio é calculado pela tarifa (`kiwify_bruto`: 8,99% + R$ 2,49 no principal, 8,99% no adicional);
   se a Kiwify mudar a tarifa, trocar ali. Vendas de antes de 23/11/2026 estão em `faturamento_dia`; de 23/11 em diante a tabela recusa linha da Kiwify, para não contar em dobro.
-- **Apps:** gráfico "Revenue" da RevenueCat, de hora em hora (pg_cron `hub-faturamento`) e ao clicar em Atualizar. **Pendente do Solano:** `REVENUECAT_API_KEY` nos Secrets do CRM (só leitura,
-  todos os projetos; a mesma chave completa o Premium do Funil do Enxoval). Com a chave salva,
-  aplicar `20261227_faturamento_agenda.sql`. Até lá valem os números carregados em 27/12. App novo: incluir em `APPS` de `revenuecat.ts`.
+- **Apps:** gráfico "Revenue" da RevenueCat. Uma tarefa agendada do Claude lê pelo conector todo dia às 7h07 e grava com `faturamento_gravar_app` e `cache_externo` (`faturamento_apps`), sem chave no banco.
+  Opcional: com `REVENUECAT_API_KEY` nos Secrets do CRM, a função `hub-faturamento` lê de hora em hora (aplicar `20261227_faturamento_agenda.sql`) e a tarefa agendada para sozinha.
+  A tela avisa se a última leitura tiver mais de 30 horas. App novo: incluir em `APPS` de `revenuecat.ts` e na tarefa agendada.
 - **Compra de teste:** contato com a tag `interno` no CRM ou `utm_source` começando com `teste`. Aparece à parte, fora das somas. Campanhas ainda soma as compras de teste.
 - Fora da tela: assinaturas do Planner pelo site (Stripe).
 
