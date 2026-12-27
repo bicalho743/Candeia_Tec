@@ -679,6 +679,22 @@ html,body{height:100%;background:var(--bg);color:var(--tx);font-family:var(--san
 .fin-bar-fill{height:18px;border-radius:20px;transition:width .6s;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:700;color:#fff;white-space:nowrap}
 .fin-bar-val{font-size:12px;font-family:var(--mono);font-weight:700;color:var(--tx);min-width:80px;text-align:right}
 .fin-bar-pct{font-size:11px;color:var(--tx3);min-width:36px;text-align:right}
+.fg-m{display:grid;grid-template-columns:52px minmax(0,1fr) 108px 108px 112px;gap:12px;align-items:center;width:100%;padding:8px 16px;border:0;border-bottom:1px solid var(--border);background:none;font:inherit;font-size:13px;color:var(--tx);text-align:right;cursor:pointer;font-variant-numeric:tabular-nums}
+.fg-m:last-child{border-bottom:0}.fg-m:hover,.fg-m.on{background:var(--bg2)}.fg-m:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.fg-m>:first-child{text-align:left;font-weight:600}.fg-m.fg-h{cursor:default;background:var(--bg2);font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono)}
+.fg-bs{display:flex;flex-direction:column;gap:2px}.fg-bs b{display:block;height:8px;border-radius:0 4px 4px 0;min-width:0}
+.fg-g{background:#4F6EF7}.fg-r{background:#0F9D74}.fg-neg{color:var(--red-tx);font-weight:700}.fg-pos{color:var(--green-tx);font-weight:700}
+.fg-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}.fg-2col>*{min-width:0}
+#fin-kpis .kpi-val{white-space:nowrap}
+@media(max-width:760px){.fg-2col{grid-template-columns:minmax(0,1fr)}
+  .fg-m{grid-template-columns:1fr 1fr;gap:6px 10px;padding:11px 14px}.fg-m.fg-h{display:none}.fg-m>:nth-child(2){grid-column:1/-1;grid-row:2}
+  .fg-m>:nth-child(3){grid-row:3;text-align:left}.fg-m>:nth-child(4){grid-row:3}.fg-m>:nth-child(5){grid-column:2;grid-row:1}
+  .fg-m>:nth-child(3),.fg-m>:nth-child(4){font-size:12.5px;color:var(--tx2)}.fg-m>:nth-child(3)::before{content:"gasto "}.fg-m>:nth-child(4)::before{content:"receita "}
+  #fin-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}#fin-kpis .kpi-card{padding:12px}#fin-kpis .kpi-val{font-size:18px}#fin-kpis .kpi-card:last-child{grid-column:1/-1}
+  #page-financeiro .pa{flex-wrap:wrap;flex-shrink:1}#page-financeiro .fcard{padding:16px}#fin-receita{width:110px!important}
+  #page-financeiro .fin-bar-label{min-width:0;width:104px}#page-financeiro .fin-bar-val{min-width:74px}#page-financeiro .fin-bar-pct{display:none}
+  #fin-roi-table :is(th,td):nth-child(n+2):not(:nth-child(4)){display:none}#fin-roi-table :is(th,td):nth-child(4){text-align:right}}
+@media(max-width:360px){#fin-kpis{grid-template-columns:minmax(0,1fr)!important}}
 .kpi-card{background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:14px 16px;box-shadow:var(--shadow)}
 .kpi-label{font-size:10px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.07em;font-family:var(--mono);margin-bottom:6px}
 .kpi-val{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1}
@@ -1382,7 +1398,7 @@ window.db   = firebase.firestore();
 </div>
 
 <!-- FINANCEIRO -->
-<!-- FATURAMENTO POR PRODUTO (pedido do Solano, 27/12/2026): Kiwify + RevenueCat, função hub-faturamento, só totais -->
+<!-- FATURAMENTO POR PRODUTO: Kiwify + RevenueCat, função hub-faturamento, só totais -->
 <div class="page" id="page-faturamento">
   <div class="ph">
     <div><div class="pt">Faturamento por produto</div><div class="ps">Infoprodutos da Kiwify e assinaturas dos apps, em reais</div></div>
@@ -1397,23 +1413,31 @@ window.db   = firebase.firestore();
 
 <div class="page" id="page-financeiro">
   <div class="ph">
-    <div><div class="pt">Painel Financeiro</div><div class="ps">Saúde da operação, queima de caixa e distribuição de gastos</div></div>
+    <div><div class="pt">Painel Financeiro</div><div class="ps">Gasto e receita da Candeia, mês a mês</div></div>
     <div class="pa">
       <select id="fin-month" onchange="renderFinanceiro()" style="background:var(--bg1);border:1.5px solid var(--border);border-radius:var(--r2);padding:8px 13px;font-size:13px;font-family:var(--mono);color:var(--tx2);outline:none">
         <option value="">Todos os meses</option>
       </select>
+      <button class="btn btn-p btn-sm" onclick="loadPainel(true)">Atualizar</button>
     </div>
   </div>
 
+  <div id="fin-msg" class="ld-msg" hidden></div>
+
   <!-- KPI CARDS -->
   <div id="fin-kpis" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px"></div>
+
+  <!-- GASTO E RECEITA, MÊS A MÊS -->
+  <p class="ld-sect">Mês a mês</p>
+  <div class="ld-card" id="fin-timeline"></div>
+  <ul class="ft-notas" id="fin-notas" style="margin-bottom:20px"></ul>
 
   <!-- RECEITA INPUT -->
   <div class="fcard" style="margin-bottom:20px;padding:16px 20px">
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
       <div>
-        <div style="font-size:14px;font-weight:700;color:var(--tx)">Receita do mês</div>
-        <div style="font-size:12px;color:var(--tx3);margin-top:2px">Informe a receita para calcular lucro e runway</div>
+        <div style="font-size:14px;font-weight:700;color:var(--tx)">Receita do mês <span id="fin-receita-mes" style="font-weight:400;color:var(--tx2)"></span></div>
+        <div id="fin-receita-sub" style="font-size:12px;color:var(--tx3);margin-top:2px"></div>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
         <span style="font-size:13px;font-weight:600;color:var(--tx2)">R$</span>
@@ -1423,7 +1447,7 @@ window.db   = firebase.firestore();
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+  <div class="fg-2col">
     <!-- DISTRIBUIÇÃO POR CATEGORIA -->
     <div class="fcard">
       <div style="font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px">
@@ -1451,18 +1475,9 @@ window.db   = firebase.firestore();
     <div id="fin-proj-chart"></div>
   </div>
 
-  <!-- LINHA DO TEMPO MENSAL -->
-  <div class="fcard" style="margin-bottom:20px">
-    <div style="font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:6px">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      Gastos mensais
-    </div>
-    <div id="fin-timeline"></div>
-  </div>
-
   <!-- TABELA ROI por ferramenta -->
   <div class="fcard">
-    <div style="font-size:14px;font-weight:700;margin-bottom:14px">ROI por ferramenta / serviço</div>
+    <div style="font-size:14px;font-weight:700;margin-bottom:14px">Gasto por ferramenta ou serviço</div>
     <div id="fin-roi-table"></div>
   </div>
 </div>
@@ -1834,6 +1849,7 @@ function go(p, opts){
   if(p==='atendimento') loadAtendimento();
   if(p==='ativos') loadAtivos(false);
   if(p==='faturamento') loadFaturamento(false);
+  if(p==='financeiro') loadPainel(false);
   crmTabsSync();
 }
 function telaDoEndereco(){
@@ -4063,51 +4079,101 @@ function saveReceita(){
 const CAT_COLORS={'Ferramentas IA':'#6366F1','Infraestrutura':'#22C55E','Marketing':'#F59E0B','Conteúdo':'#EC4899','SaaS / Assinaturas':'#3B82F6','Freelancers':'#8B5CF6','Administrativo':'#14B8A6','Operacional':'#6B7280','IOF / Taxas':'#9CA3AF','Loja':'#60A5FA',''  :'#9CA3AF'};
 const NAT_COLORS={'Operacional':'#3B82F6','Investimento':'#8B5CF6','Marketing':'#F59E0B','Cliente':'#22C55E','Administrativo':'#14B8A6',''  :'#9CA3AF'};
 
+// De junho/2026 em diante o gasto vem do Financeiro (compras no cartão, já com os anúncios) e a receita, da tela Faturamento.
+// Antes disso vale a lista lançada à mão em Custos. Cada mês tem uma fonte só: as duas trazem as mesmas compras.
+const FG_INICIO='2026-06';
+const FG_IA=['Ferramentas IA','Investimento'], FG_INFRA=['Infraestrutura','Investimento'], FG_MKT=['Marketing','Marketing'];
+const FG_SERV={'Anthropic / Claude':FG_IA,'OpenAI':FG_IA,'Fal.ai':FG_IA,'Replit':FG_IA,'HeyGen':FG_IA,'Kling AI':FG_IA,'ElevenLabs':FG_IA,'Midjourney':FG_IA,'Kairogen':FG_IA,'Masko':FG_IA,
+  'Render':FG_INFRA,'Railway':FG_INFRA,'Supabase':FG_INFRA,'Expo':FG_INFRA,'Locaweb':['Infraestrutura','Operacional'],'Meta Ads':FG_MKT,'Upload Post':FG_MKT,
+  'Manychat':['Automação','Investimento'],'Z-API':['Automação','Investimento'],'X (Twitter)':['SaaS / Assinaturas','Investimento'],'Google':['Operacional','Operacional'],'Apple':['Loja','Investimento'],
+  'IOF':['IOF / Taxas','Operacional'],'Compras na Kiwify':['Compras na Kiwify','Operacional']};
+let FG=null, _fgEm=0, _fgPed=0;
+const fgHoje=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});
+const fgMes=(m,o)=>new Date(m+'-01T12:00:00').toLocaleDateString('pt-BR',o||{month:'long',year:'numeric'});
+async function loadPainel(force){
+  if(FG&&!force&&Date.now()-_fgEm<600000){hubMsg('fin-msg','');return renderFinanceiro();}
+  const ped=++_fgPed;
+  hubMsg('fin-msg','Carregando os gastos e a receita…','info'); renderFinanceiro();
+  try{
+    const d=await hubFetch('hub-faturamento',{de:'2026-01-01',ate:fgHoje(),painel:'1',...(force?{atualizar:'1'}:{})},90000);
+    if(!Array.isArray(d.gastos)) throw new Error('a leitura veio sem os gastos');
+    if(ped!==_fgPed) return; FG=d; _fgEm=Date.now(); hubMsg('fin-msg','');
+  }catch(e){if(ped!==_fgPed) return; hubMsg('fin-msg',FG?'Não foi possível atualizar: '+e.message+'. Os números são da leitura anterior.':'Não foi possível ler os gastos do Financeiro: '+e.message+'. Por enquanto aparece só o que foi lançado à mão.');}
+  renderFinanceiro();
+}
+function fgCustos(){
+  if(!FG) return D.costs;
+  return D.costs.filter(c=>!c.date||c.date.slice(0,7)<FG_INICIO).concat(FG.gastos.filter(g=>g.mes>=FG_INICIO).map(g=>{
+    const [cat,nature]=FG_SERV[g.servico]||['',''];
+    return {service:g.servico,val:Number(g.valor)||0,cur:'BRL',freq:'',date:g.mes+'-01',cat,nature,proj:'',itens:Number(g.itens)||1,auto:true};}));
+}
+// Receita digitada pela pessoa vale mais que a automática; zero ou vazio volta para a automática.
+function fgReceita(m){
+  const auto=FG?(FG.meses||[]).filter(x=>x.mes===m).reduce((s,x)=>s+(Number(x.liquido)||0),0):0, mao=Number(receitaData[m])||0;
+  return {v:mao||auto,auto,mao};
+}
+
+// Do primeiro ao último mês, sem pular mês vazio; com a leitura feita, vai até o mês de hoje
+function fgMeses(todos){
+  const ms=todos.filter(c=>c.date).map(c=>c.date.slice(0,7)); if(FG) ms.push(fgHoje().slice(0,7));
+  if(!ms.length) return [];
+  ms.sort(); const r=[], fim=ms[ms.length-1]; let [a,m]=ms[0].split('-').map(Number);
+  for(let k=ms[0];k<=fim&&r.length<240;){r.push(k); if(++m>12){m=1;a++;} k=a+'-'+String(m).padStart(2,'0');}
+  return r;
+}
+function fgEscolhe(m){const s=document.getElementById('fin-month'); s.value=s.value===m?'':m; renderFinanceiro();}
+
 function renderFinanceiro(){
-  console.log('renderFinanceiro: costs=', D.costs.length);
-  
+  const todos=fgCustos();
+
   const msel=document.getElementById('fin-month');
   if(msel){
     const cur=msel.value;
-    const months=[...new Set(D.costs.filter(c=>c.date).map(c=>c.date.slice(0,7)))].sort().reverse();
+    const months=fgMeses(todos).reverse();
     msel.innerHTML='<option value="">Todos os meses</option>'+months.map(m=>{
-      const label=new Date(m+'-01T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+      const label=fgMes(m);
       return `<option value="${m}"${m===cur?' selected':''}>${label}</option>`;
     }).join('');
     if(cur) msel.value=cur;
   }
 
   const monthF=document.getElementById('fin-month')?.value||'';
-  let costs=D.costs.filter(c=>c.freq!=='%');
+  let costs=todos.filter(c=>c.freq!=='%');
   if(monthF) costs=costs.filter(c=>c.date&&c.date.startsWith(monthF));
 
   const totalBRL=costs.filter(c=>c.cur!=='USD').reduce((a,c)=>a+(parseFloat(c.val)||0),0);
   const totalUSD=costs.filter(c=>c.cur==='USD').reduce((a,c)=>a+(parseFloat(c.val)||0),0);
-  const curMonth=monthF||new Date().toISOString().slice(0,7);
-  const receita=receitaData[curMonth]||0;
+  const curMonth=monthF||fgHoje().slice(0,7), meses=fgMeses(todos), rc=fgReceita(curMonth);
+  const receita=monthF?rc.v:meses.reduce((s,m)=>s+fgReceita(m).v,0);
   const lucro=receita-totalBRL;
-  const burnRate=totalBRL>0?(totalBRL/30):0;
+  // Dias do período: o mês corrente conta só até hoje
+  const diasDe=m=>m===fgHoje().slice(0,7)?Number(fgHoje().slice(8)):new Date(+m.slice(0,4),+m.slice(5),0).getDate();
+  const dias=(monthF?[monthF]:meses).reduce((s,m)=>s+diasDe(m),0)||30;
+  const burnRate=totalBRL>0?(totalBRL/dias):0;
   const investimento=costs.filter(c=>c.nature==='Investimento'&&c.cur!=='USD').reduce((a,c)=>a+(parseFloat(c.val)||0),0);
-  const runway=burnRate>0?Math.floor(receita/burnRate):0;
+  const itens=costs.reduce((s,c)=>s+(c.itens||1),0);
 
   const ri=document.getElementById('fin-receita');
-  if(ri) ri.value=receitaData[curMonth]||'';
+  if(ri){ri.value=rc.mao||'';ri.placeholder=rc.auto?rc.auto.toFixed(2):'0.00';}
+  const rm=document.getElementById('fin-receita-mes'), rs=document.getElementById('fin-receita-sub');
+  if(rm) rm.textContent='· '+fgMes(curMonth);
+  if(rs) rs.textContent=rc.mao?`Valor digitado à mão.${rc.auto?' A Kiwify e os apps somam '+ldBRL(rc.auto)+'.':''} Apague e salve para voltar ao automático.`
+    :rc.auto?`${ldBRL(rc.auto)}, lidos da Kiwify e dos apps, já sem as taxas. Digite só se quiser trocar.`:'Sem venda na Kiwify nem nos apps neste mês. Se houve outra receita, digite aqui.';
 
   const kpisEl=document.getElementById('fin-kpis');
   if(kpisEl) kpisEl.innerHTML=[
-    {l:'Receita',v:'R$ '+receita.toFixed(2),s:'m\u00eas atual',cls:receita>0?'kpi-good':''},
-    {l:'Total gasto',v:'R$ '+totalBRL.toFixed(2),s:costs.length+' lan\u00e7amentos',cls:''},
-    {l:'Resultado',v:'R$ '+lucro.toFixed(2),s:lucro>=0?'positivo':'negativo',cls:lucro>=0?'kpi-good':'kpi-alert'},
-    {l:'Burn rate',v:'R$ '+burnRate.toFixed(2)+'/dia',s:'custo di\u00e1rio',cls:''},
-    {l:'Investimento',v:'R$ '+investimento.toFixed(2),s:'em produtos',cls:''},
-    {l:'Runway',v:runway>0?(runway+' dias'):'—',s:'com receita atual',cls:runway>0&&runway<60?'kpi-alert':runway>=60?'kpi-good':''},
+    {l:'Receita',v:ldBRL(receita),s:monthF&&rc.mao?'digitada à mão':'já sem as taxas',cls:receita>0?'kpi-good':''},
+    {l:'Total gasto',v:ldBRL(totalBRL),s:hubNum(itens)+(itens===1?' compra':' compras')+(totalUSD?` · e US$ ${totalUSD.toFixed(2)}`:''),cls:''},
+    {l:'Resultado',v:ldBRL(lucro),s:lucro>=0?'positivo':'negativo',cls:lucro>=0?'kpi-good':'kpi-alert'},
+    {l:'Gasto por dia',v:ldBRL(burnRate),s:`média de ${hubNum(dias)} dias`,cls:''},
+    {l:'Investimento',v:ldBRL(investimento),s:'IA, servidores e apps',cls:''},
   ].map(k=>`<div class="kpi-card"><div class="kpi-label">${k.l}</div><div class="kpi-val ${k.cls}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
 
   function makeBar(label,val,max,col,pct){
     return `<div class="fin-bar-row">
       <div class="fin-bar-label" title="${label}">${label}</div>
       <div class="fin-bar-bg"><div class="fin-bar-fill" style="width:${Math.round(val/max*100)}%;background:${col}">${pct>8?pct+'%':''}</div></div>
-      <div class="fin-bar-val">R$ ${val.toFixed(2)}</div>
+      <div class="fin-bar-val">${ldBRL(val)}</div>
       <div class="fin-bar-pct">${pct}%</div>
     </div>`;
   }
@@ -4130,27 +4196,31 @@ function renderFinanceiro(){
 
   // By project
   const byProj={};
-  costs.filter(c=>c.cur!=='USD').forEach(c=>{const p=c.proj||'Empresa geral';byProj[p]=(byProj[p]||0)+(parseFloat(c.val)||0);});
+  costs.filter(c=>c.cur!=='USD').forEach(c=>{const p=c.auto?'Cartão, sem projeto':(c.proj||'Empresa geral');byProj[p]=(byProj[p]||0)+(parseFloat(c.val)||0);});
   const sortedProj=Object.entries(byProj).sort((a,b)=>b[1]-a[1]);
   const maxProj=sortedProj[0]?.[1]||1;
   const PCOLS=['#4F6EF7','#22C55E','#F59E0B','#EC4899','#8B5CF6','#14B8A6','#EF4444','#06B6D4'];
   const projEl=document.getElementById('fin-proj-chart');
-  if(projEl) projEl.innerHTML=sortedProj.map(([proj,val],i)=>makeBar(proj,val,maxProj,PCOLS[i%PCOLS.length],Math.round(val/totalBRL*100)||0)).join('');
+  if(projEl) projEl.innerHTML=costs.length&&costs.every(c=>c.auto)?'<div style="color:var(--tx3);font-size:13px;padding:8px">As compras do cartão vêm sem o projeto. A divisão por projeto existe só nos meses lançados à mão.</div>':sortedProj.map(([proj,val],i)=>makeBar(proj,val,maxProj,PCOLS[i%PCOLS.length],Math.round(val/totalBRL*100)||0)).join('');
 
-  // Monthly timeline
-  const byMonth={};
-  D.costs.filter(c=>c.freq!=='%'&&c.date&&c.cur!=='USD').forEach(c=>{const m=c.date.slice(0,7);byMonth[m]=(byMonth[m]||0)+(parseFloat(c.val)||0);});
-  const months=Object.keys(byMonth).sort();
-  const maxM=Math.max(...Object.values(byMonth),1);
+  // Gasto e receita, mês a mês (o mais novo em cima; tocar no mês filtra a tela)
   const tlEl=document.getElementById('fin-timeline');
-  if(tlEl) tlEl.innerHTML=months.length?`<div style="display:flex;align-items:flex-end;gap:6px;height:90px;padding:4px 0 0">${months.map(m=>{
-    const v=byMonth[m],h=Math.round(v/maxM*72),isCur=m===new Date().toISOString().slice(0,7);
-    const label=new Date(m+'-01T12:00:00').toLocaleDateString('pt-BR',{month:'short'});
-    return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0">
-      <div style="font-size:9px;font-family:var(--mono);color:var(--tx3)">${v>=1000?(v/1000).toFixed(1)+'k':v.toFixed(0)}</div>
-      <div style="width:100%;height:${h}px;background:${isCur?'var(--acc)':'var(--bg3)'};border-radius:4px 4px 0 0;min-height:3px" title="${m}: R$${v.toFixed(2)}"></div>
-      <div style="font-size:9px;font-family:var(--mono);color:${isCur?'var(--acc)':'var(--tx3)'};">${label}</div>
-    </div>`;}).join('')}</div>`:'<div style="color:var(--tx3);font-size:13px;padding:8px">Adicione datas nos custos.</div>';
+  if(tlEl){
+    const L=meses.map(m=>({m,g:todos.filter(c=>c.freq!=='%'&&c.cur!=='USD'&&c.date&&c.date.slice(0,7)===m).reduce((s,c)=>s+(parseFloat(c.val)||0),0),r:fgReceita(m).v})).reverse();
+    const mx=Math.max(1,...L.map(x=>Math.max(x.g,x.r))), w=v=>`style="width:${v>0?Math.max(.6,v/mx*100):0}%"`;
+    tlEl.innerHTML=L.length?`<div class="rs-leg" style="padding-bottom:10px"><span><i class="fg-g"></i>Gasto</span><span><i class="fg-r"></i>Receita</span></div><div class="fg-m fg-h"><span>Mês</span><span></span><span>Gasto</span><span>Receita</span><span>Resultado</span></div>${L.map(x=>{
+      const res=x.r-x.g; return `<button type="button" class="fg-m${x.m===monthF?' on':''}" aria-pressed="${x.m===monthF}" onclick="fgEscolhe('${x.m}')" title="${fgMes(x.m)}: gasto ${ldBRL(x.g)}, receita ${ldBRL(x.r)}"><span>${FT_MES[+x.m.slice(5)-1]}/${x.m.slice(2,4)}</span><span class="fg-bs"><b class="fg-g" ${w(x.g)}></b><b class="fg-r" ${w(x.r)}></b></span><span>${ldBRL(x.g)}</span><span>${x.r?ldBRL(x.r):'—'}</span><span class="${res<0?'fg-neg':'fg-pos'}">${ldBRL(res)}</span></button>`;}).join('')}`
+      :'<div class="ld-vazio">Nenhum gasto ainda.</div>';
+  }
+  const nt=document.getElementById('fin-notas');
+  if(nt){
+    const fora=D.costs.filter(c=>c.freq!=='%'&&c.cur!=='USD'&&c.date&&c.date.slice(0,7)>=FG_INICIO&&(!monthF||c.date.startsWith(monthF)));
+    const ini=fgMes(FG_INICIO,{month:'long'});
+    nt.innerHTML=FG?`<li><b>Gasto de ${ini} em diante:</b> compras marcadas como Candeia no Financeiro, com os anúncios da Meta. Última compra em ${FG.ultima_compra?FG.ultima_compra.slice(0,10).split('-').reverse().join('/'):'—'}. Compra nova aparece depois que o Financeiro é aberto.</li>
+      <li><b>Antes de ${ini}:</b> a lista lançada à mão, que continua em Custos.</li>
+      ${fora.length?`<li><b>Para não contar duas vezes:</b> ${hubNum(fora.length)} ${fora.length===1?'custo lançado':'custos lançados'} à mão ${monthF?'neste mês':'de '+ini+' em diante'} (${ldBRL(fora.reduce((s,c)=>s+(parseFloat(c.val)||0),0))}) ${fora.length===1?'ficou':'ficaram'} fora da soma, porque quase todas já vêm do cartão. Nada foi apagado de Custos.</li>`:''}
+      <li><b>Receita:</b> Kiwify e apps, sem as taxas e sem as compras de teste. Detalhes em Faturamento.</li>`:'';
+  }
 
   // ROI table
   const bySvc={};
@@ -4162,15 +4232,14 @@ function renderFinanceiro(){
       <td style="font-weight:700">${svc}</td>
       <td>${d.cat?`<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bg3);color:var(--tx2)">${d.cat}</span>`:''}</td>
       <td>${d.nat?`<span style="font-size:11px;padding:2px 8px;border-radius:20px;background:var(--acc-bg);color:var(--acc)">${d.nat}</span>`:''}</td>
-      <td style="font-family:var(--mono);font-weight:700">R$ ${d.total.toFixed(2)}</td>
+      <td style="font-family:var(--mono);font-weight:700;white-space:nowrap">${ldBRL(d.total)}</td>
       <td style="font-size:12px;color:var(--tx2)">${d.obs||'—'}</td>
     </tr>`).join('')
   }</tbody></table>`;
 
-  const hasF=monthF;
-  const lbl=monthF?`Total em ${new Date(monthF+'-01T12:00:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}`:'Total geral';
-  const totEl=document.getElementById('ctotal');
-  if(totEl&&!monthF) totEl.innerHTML=`<span class="ctlabel">${lbl} (${costs.length} items)</span><span class="ctval">R$ ${totalBRL.toFixed(2)} + US$ ${totalUSD.toFixed(2)}</span>`;
+  // Total da tela Custos: só o que foi lançado à mão
+  const totEl=document.getElementById('ctotal'), mao=D.costs.filter(c=>c.freq!=='%'), sm=usd=>mao.filter(c=>(c.cur==='USD')===usd).reduce((s,c)=>s+(parseFloat(c.val)||0),0).toFixed(2);
+  if(totEl&&!monthF) totEl.innerHTML=`<span class="ctlabel">Total geral (${mao.length} items)</span><span class="ctval">R$ ${sm(false)} + US$ ${sm(true)}</span>`;
 }
 
 </script>

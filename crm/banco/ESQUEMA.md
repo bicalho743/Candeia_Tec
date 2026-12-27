@@ -31,6 +31,7 @@ assinatura_ativa, assinatura_renovada, assinatura_cancelada, comentario_instagra
 | `mesclar_contatos(p_manter, p_remover)` | Junta dois contatos com todo o histórico |
 | `normalizar_telefone(p)` | Deixa só dígitos com 55 |
 | `faturamento_produtos(p_de, p_ate)` | Vendido, reembolsado e o que sobrou por produto e item, Kiwify + RevenueCat, com as compras de teste separadas (Hub → Faturamento) |
+| `painel_gastos()` | Gasto da Candeia por mês e serviço, só da categoria "Investimento Candeia Tec" do Financeiro (Hub → Visão financeira) |
 | `vendas_resumo(p_dias)` | Totais e ritmo por dia de vendas, cadastros, leads, gasto e reembolsos; cadastros por app; por origem (Resumo em Hub → Campanhas) |
 | `campanhas_resumo(p_dias)` | Gasto × leads × checkouts × vendas × receita por campanha e variante (tela Campanhas) |
 | gatilhos `tg_evento_aplicar`, `tg_atualizado_em` | Mudam a etapa do contato a cada evento; compra, reembolso ou chargeback cancelam lembretes pendentes |

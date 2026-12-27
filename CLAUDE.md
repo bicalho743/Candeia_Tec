@@ -36,6 +36,15 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - E-mails de boas-vindas: Planner Organiza usa o e-mail do backend do Planner (Brevo, lista 7). Os demais
   produtos ainda não têm texto (sairão pela Brevo com remetente Candeia Tec).
 
+## Onde paramos — Painel Financeiro em dia (27/12/2026)
+- **Hub → Dinheiro → Visão financeira** (`hub/#financeiro`): parava em julho porque só somava custos lançados à mão. Agora mostra gasto e receita de cada mês até hoje.
+- **Gasto de junho/2026 em diante** (`FG_INICIO`): função `painel_gastos()` (migração `20261227_painel_gastos.sql`), que lê do Financeiro **só a categoria "Investimento Candeia Tec"**,
+  somada por mês e serviço. O Financeiro é pessoal: descrição da compra, cartão e outras categorias não saem do banco. Serviço novo aparece como "Outros" até entrar na lista da função e em `FG_SERV`.
+- **Uma fonte por mês, para não contar em dobro:** os lançamentos à mão (`D.costs`, por login, no Firestore) valem até maio; de junho em diante ficam guardados em Custos, fora da soma.
+  Os anúncios da Meta já vêm como compra no cartão: não somar `gastos_campanha`.
+- **Receita:** a mesma da tela Faturamento (`hub-faturamento?painel=1`). O valor digitado no mês vale mais que o automático; apagado, volta o automático.
+- Compra nova no cartão só chega depois que o Financeiro é aberto, porque é ele que transforma o aviso do celular em lançamento.
+
 ## Onde paramos — Faturamento por produto no Hub (27/12/2026)
 - **Hub → Dinheiro → Faturamento por produto** (`hub/#faturamento`): vendido, taxas e reembolsos e o que sobrou, por produto, com infoprodutos e apps juntos, em reais.
   Função `hub-faturamento` + migração `20261227_faturamento_produto.sql` (tabela `faturamento_dia`, função `faturamento_produtos`). Só totais, nada de comprador.

@@ -2,6 +2,7 @@
 //
 // GET  (login do Hub): devolve só totais por produto, da função faturamento_produtos. ?de=AAAA-MM-DD&ate=AAAA-MM-DD
 //      Se a leitura dos apps tiver mais de 1 hora (ou com &atualizar=1, mais de 5 min), relê a RevenueCat antes.
+//      Com &painel=1 (Painel Financeiro) junta o gasto por mês e serviço, da função painel_gastos.
 // POST (pg_cron, de hora em hora): só relê a RevenueCat e responde "ok". Não devolve número nenhum, por isso não pede login;
 //      a trava de tempo impede que chamadas repetidas gastem o limite da RevenueCat (25 por minuto).
 //
@@ -73,5 +74,15 @@ Deno.serve(async (req) => {
     console.error("hub-faturamento", error);
     return json({ erro: "falha ao ler o CRM" }, 500, origin);
   }
-  return json({ ...data, apps: APPS.map((a) => ({ produto: a.produto, ...(sit.apps?.[a.produto] || {}) })), chave_ok: !!chave, gerado_em: new Date().toISOString() }, 200, origin);
+  // Painel Financeiro: o gasto de cada mês por serviço, só da categoria da Candeia no Financeiro.
+  let painel = {};
+  if (q.get("painel") === "1") {
+    const g = await sb.rpc("painel_gastos");
+    if (g.error) {
+      console.error("hub-faturamento painel", g.error);
+      return json({ erro: "falha ao ler os gastos" }, 500, origin);
+    }
+    painel = g.data;
+  }
+  return json({ ...data, ...painel, apps: APPS.map((a) => ({ produto: a.produto, ...(sit.apps?.[a.produto] || {}) })), chave_ok: !!chave, gerado_em: new Date().toISOString() }, 200, origin);
 });
